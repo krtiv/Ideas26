@@ -1,0 +1,4353 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr" data-theme="light" data-plan="free" data-sky="night" data-scale="100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muslims Day · Home Screen UI &amp; Interactive Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════════════════════════
+       0. BORNOMALA BENGALI TYPEFACE (Official App Font)
+    ═══════════════════════════════════════════════════════════════ */
+    @font-face {
+      font-family: 'Bornomala';
+      src: url('fonts/Bornomala-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Bornomala';
+      src: url('fonts/Bornomala-Regular.ttf') format('truetype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Bornomala';
+      src: url('fonts/Bornomala-Bold.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Bornomala';
+      src: url('fonts/Bornomala-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       1. SEMANTIC DESIGN TOKENS (High-Contrast Text + Bornomala)
+    ═══════════════════════════════════════════════════════════════ */
+    :root {
+      /* Brand */
+      --color-brand-primary: #059669;
+      --color-brand-primary-hover: #047857;
+      --color-brand-secondary: #1E352F;
+      --color-brand-primary-soft: #D6F5E8;
+
+      /* Surface */
+      --color-surface-base: #FFFFFF;
+      --color-surface-raised: #F2F6F4;
+      --color-surface-subtle: #F7FAF8;
+      --color-surface-overlay: #E6F8F0;
+      --color-surface-inverse: #1E352F;
+      --color-surface-header: #132A23;
+
+      /* High-Contrast Text (WCAG AAA 10:1–18:1 for crystal-clear Bangla reading) */
+      --color-text-primary: #0B1310;
+      --color-text-secondary: #1F2937;
+      --color-text-muted: #374151;
+      --color-text-brand: #047857;
+      --color-text-on-brand: #FFFFFF;
+      --color-text-inverse: #FFFFFF;
+      --color-text-inverse-muted: #E6F4EE;
+      --color-text-arabic: #0B1310;
+
+      /* Border */
+      --color-border-subtle: #E2E8F0;
+      --color-border-strong: #CBD5E1;
+
+      /* Status */
+      --color-status-success: #059669;
+      --color-status-warning: #B45309;
+      --color-status-warning-soft: #FEF3C7;
+      --color-status-danger: #B91C1C;
+      --color-status-danger-soft: #FEE2E2;
+      --color-status-info: #1D4ED8;
+      --color-status-info-soft: #DBEAFE;
+
+      /* Accent */
+      --color-accent-ramadan: #92400E;
+      --color-accent-timer: #6EE7B7;
+
+      /* Spacing Scale */
+      --space-xxs: 4px;
+      --space-xs: 8px;
+      --space-sm: 12px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-xxl: 48px;
+
+      /* Corner Radius Scale */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-full: 999px;
+
+      /* Elevation Scale */
+      --elevation-0: none;
+      --elevation-1: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --elevation-2: 0 4px 12px rgba(15, 23, 42, 0.11);
+      --elevation-3: 0 12px 28px rgba(15, 23, 42, 0.18);
+
+      /* Typography & Accessibility Text Scale (90% to 150%) */
+      --font-ui: 'Inter', 'Bornomala', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-bn: 'Bornomala', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-ar: 'Amiri', 'Traditional Arabic', Georgia, serif;
+      --ts: 1;
+
+      /* Motion */
+      --motion-fast: 100ms;
+      --motion-base: 150ms;
+      --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+      --preview-bg: #E5E9E7;
+    }
+
+    [data-theme="dark"] {
+      --color-brand-primary: #059669;
+      --color-brand-primary-hover: #10B981;
+      --color-brand-secondary: #1E352F;
+      --color-brand-primary-soft: #064E3B;
+
+      --color-surface-base: #122620;
+      --color-surface-raised: #0B1915;
+      --color-surface-subtle: #173028;
+      --color-surface-overlay: #19382E;
+      --color-surface-inverse: #18332B;
+      --color-surface-header: #091512;
+
+      --color-text-primary: #FFFFFF;
+      --color-text-secondary: #E5E7EB;
+      --color-text-muted: #D1D5DB;
+      --color-text-brand: #34D399;
+      --color-text-on-brand: #FFFFFF;
+      --color-text-inverse: #FFFFFF;
+      --color-text-inverse-muted: #E6F4EE;
+      --color-text-arabic: #FFFFFF;
+
+      --color-border-subtle: #213D33;
+      --color-border-strong: #2E5246;
+
+      --color-status-success: #34D399;
+      --color-status-warning: #FBBF24;
+      --color-status-warning-soft: #332711;
+      --color-status-danger: #F87171;
+      --color-status-danger-soft: #3B1818;
+      --color-status-info: #60A5FA;
+      --color-status-info-soft: #172554;
+
+      --color-accent-ramadan: #F59E0B;
+      --color-accent-timer: #6EE7B7;
+
+      --elevation-1: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --elevation-2: 0 4px 12px rgba(0, 0, 0, 0.45);
+      --preview-bg: #060E0C;
+    }
+
+    [data-scale="90"]  { --ts: 0.9; }
+    [data-scale="100"] { --ts: 1; }
+    [data-scale="125"] { --ts: 1.25; }
+    [data-scale="150"] { --ts: 1.5; }
+
+    /* Compact vertical rhythm at 150% scale so full Event Banner stays above Sticky Ad in 390×844 */
+    [data-scale="150"] .prayer-header { padding: 0 12px 24px; }
+    [data-scale="150"] .waqt-block { padding: 8px 0 2px; }
+    [data-scale="150"] .waqt-name { font-size: 26px; }
+    [data-scale="150"] .countdown-clock { font-size: 32px; }
+    [data-scale="150"] .waqt-sub { font-size: 16.5px; }
+    [data-scale="150"] .header-meta-bar { margin-top: 4px; }
+    [data-scale="150"] .hm-loc-row { padding: 4px 10px; }
+    [data-scale="150"] .sun-time-item { padding: 4px 6px; font-size: 17px; }
+    [data-scale="150"] .prayer-strip { margin: -16px 0 0; }
+    [data-scale="150"] .prayer-strip-row { padding: 5px 12px; min-height: 44px; }
+    [data-scale="150"] .strip-action-btn,
+    [data-scale="150"] .strip-expand { padding: 4px; font-size: 17px; }
+    [data-scale="150"] .event-banner { margin: 6px 12px 0; padding: 8px 12px; gap: 6px; }
+    [data-scale="150"] .eb-title { font-size: 19px; }
+    [data-scale="150"] .eb-sub { font-size: 15.5px; }
+
+    /* Premium User: Hide all 4 ad placements & premium upgrade promos */
+    [data-plan="premium"] .ad-surface,
+    [data-plan="premium"] .promo-surface {
+      display: none !important;
+    }
+
+    /* Hidden Module State */
+    .module-hidden {
+      display: none !important;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       2. BASE & SUBMISSION NAVIGATION BAR
+    ═══════════════════════════════════════════════════════════════ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--preview-bg);
+      font-family: var(--font-bn);
+      color: var(--color-text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 16px 64px;
+      gap: 16px;
+      transition: background var(--motion-base) var(--ease-out);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--color-brand-primary);
+      outline-offset: 2px;
+    }
+
+    /* Top Submission Suite Switcher */
+    .suite-nav {
+      width: 100%;
+      max-width: 1260px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--color-surface-base);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 10px 16px;
+      box-shadow: var(--elevation-1);
+    }
+
+    .suite-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--color-text-primary);
+    }
+
+    .suite-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: var(--color-brand-primary);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .suite-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .suite-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      color: var(--color-text-secondary);
+      transition: background var(--motion-fast), color var(--motion-fast);
+    }
+
+    .suite-link:hover {
+      background: var(--color-surface-raised);
+      color: var(--color-text-primary);
+    }
+
+    .suite-link.active {
+      background: var(--color-brand-primary-soft);
+      color: var(--color-text-brand);
+    }
+
+    /* Interactive Preview Toolbar */
+    .preview-toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 90;
+      background: var(--color-surface-base);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--elevation-2);
+      max-width: 1260px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .toolbar-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      padding: 0 4px;
+    }
+
+    .toolbar-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--color-border-subtle);
+      margin: 0 2px;
+    }
+
+    .tb-btn {
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background var(--motion-fast), color var(--motion-fast);
+    }
+
+    .tb-btn:hover {
+      background: var(--color-surface-raised);
+      color: var(--color-text-primary);
+    }
+
+    .tb-btn.active {
+      background: var(--color-brand-primary);
+      color: var(--color-text-on-brand);
+    }
+
+    .token-picker-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 8px;
+      height: 34px;
+      border-radius: var(--radius-full);
+      background: var(--color-surface-raised);
+      border: 1px solid var(--color-border-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .token-picker-wrap input[type="color"] {
+      width: 20px;
+      height: 20px;
+      border: none;
+      border-radius: 50%;
+      padding: 0;
+      cursor: pointer;
+      background: none;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       3. DEVICE FRAMES (390×844, 360×800 Compact, 800×1280 Tablet)
+    ═══════════════════════════════════════════════════════════════ */
+    .devices-stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 32px;
+      width: 100%;
+      max-width: 1280px;
+    }
+
+    .device-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .device-wrapper.hidden {
+      display: none;
+    }
+
+    .device-caption {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+    }
+
+    .phone-shell {
+      width: 390px;
+      max-width: 100%;
+      background: var(--color-surface-raised);
+      border-radius: 38px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.20);
+      border: 1px solid var(--color-border-subtle);
+      overflow: hidden;
+      position: relative;
+      transition: width var(--motion-base) var(--ease-out);
+    }
+
+    .phone-screen {
+      height: 844px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--color-surface-raised);
+      scrollbar-width: none;
+      position: relative;
+    }
+    .phone-screen::-webkit-scrollbar { display: none; }
+
+    /* 360 × 800 First-Screen Verification Mode */
+    .phone-shell.compact-360 {
+      width: 360px;
+    }
+    .phone-shell.compact-360 .phone-screen {
+      height: 800px;
+    }
+
+    .tablet-shell {
+      width: 800px;
+      max-width: 100%;
+      background: var(--color-surface-raised);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.20);
+      border: 1px solid var(--color-border-subtle);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .tablet-screen {
+      height: 1280px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--color-surface-raised);
+      scrollbar-width: none;
+      position: relative;
+    }
+    .tablet-screen::-webkit-scrollbar { display: none; }
+
+    @media (max-width: 640px) {
+      body { padding: 10px 8px 40px; }
+      .phone-shell, .phone-shell.compact-360 { width: 100%; border-radius: 24px; }
+      .phone-screen, .phone-shell.compact-360 .phone-screen { height: auto; max-height: 86vh; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       4. HERO SKY & MOSQUE SCENE (High Contrast Day & Night)
+    ═══════════════════════════════════════════════════════════════ */
+    .status-bar {
+      height: 54px;
+      background: transparent;
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    /* Dynamic 4-Phase Sky (Morning Golden Left -> Dhuhr Center-Right -> Maghrib Reddish Right -> Night Moon) */
+    .hero-sky {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #071915 0%, #0E2922 58%, #163B31 100%);
+      flex-shrink: 0;
+      transition: background 650ms var(--ease-out);
+    }
+
+    [data-sky="morning"] .hero-sky {
+      background: linear-gradient(180deg, #0B2A23 0%, #144033 54%, #2B4832 100%);
+    }
+
+    [data-sky="day"] .hero-sky {
+      background: linear-gradient(180deg, #093227 0%, #0E4436 55%, #145543 100%);
+    }
+
+    [data-sky="dusk"] .hero-sky {
+      background: linear-gradient(180deg, #162328 0%, #2B242B 52%, #4A2622 100%);
+    }
+
+    .mosque-scene {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .sky-celestial {
+      position: absolute;
+      inset: 0;
+      transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+    }
+
+    .sky-night {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    [data-sky="morning"] .sky-night,
+    [data-sky="day"] .sky-night,
+    [data-sky="dusk"] .sky-night {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .sky-day {
+      opacity: 0;
+    }
+    [data-sky="morning"] .sky-day,
+    [data-sky="day"] .sky-day,
+    [data-sky="dusk"] .sky-day {
+      opacity: 1;
+    }
+
+    /* Horizon Glow Cross-Fades */
+    .glow-morning,
+    .glow-day,
+    .glow-dusk {
+      opacity: 0;
+      transition: opacity 700ms var(--ease-out);
+    }
+    [data-sky="morning"] .glow-morning { opacity: 1; }
+    [data-sky="day"] .glow-day { opacity: 1; }
+    [data-sky="dusk"] .glow-dusk { opacity: 1; }
+
+    /* Sun Arc Trajectory across Mobile (390px) & Tablet (800px) */
+    .sun-mover-m,
+    .sun-mover-t {
+      transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms var(--ease-out);
+    }
+
+    /* Mobile Sun Arc: Left Morning (64,108) -> Dhuhr Slightly Right of Center (238,44) -> Right Maghrib (330,110) */
+    .sun-mover-m { transform: translate(238px, 44px); }
+    [data-sky="morning"] .sun-mover-m { transform: translate(64px, 108px); }
+    [data-sky="day"] .sun-mover-m     { transform: translate(238px, 44px); }
+    [data-sky="dusk"] .sun-mover-m    { transform: translate(330px, 110px); }
+    [data-sky="night"] .sun-mover-m   { transform: translate(352px, 148px); opacity: 0; }
+
+    /* Tablet Sun Arc: Left Morning (116,114) -> Dhuhr Slightly Right of Center (468,42) -> Right Maghrib (692,116) */
+    .sun-mover-t { transform: translate(468px, 42px); }
+    [data-sky="morning"] .sun-mover-t { transform: translate(116px, 114px); }
+    [data-sky="day"] .sun-mover-t     { transform: translate(468px, 42px); }
+    [data-sky="dusk"] .sun-mover-t    { transform: translate(692px, 116px); }
+    [data-sky="night"] .sun-mover-t   { transform: translate(730px, 156px); opacity: 0; }
+
+    /* Sun Core & Halo Tint per Time of Day */
+    .sun-halo { fill: #FEF08A; opacity: 0.16; transition: fill 650ms ease, opacity 650ms ease; }
+    .sun-core { fill: #FEF9C3; opacity: 0.38; transition: fill 650ms ease, opacity 650ms ease; }
+    [data-sky="morning"] .sun-halo { fill: #FACC15; opacity: 0.24; }
+    [data-sky="morning"] .sun-core { fill: #FDE047; opacity: 0.48; }
+    [data-sky="dusk"] .sun-halo    { fill: #EF4444; opacity: 0.26; }
+    [data-sky="dusk"] .sun-core    { fill: #FB923C; opacity: 0.50; }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.22; }
+      50% { opacity: 0.80; }
+    }
+
+    @keyframes gentleSunGlow {
+      0%, 100% { opacity: 0.88; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+
+    .star-1 { animation: starTwinkle 3.4s infinite ease-in-out; }
+    .star-2 { animation: starTwinkle 4.2s infinite ease-in-out 1.2s; }
+    .star-3 { animation: starTwinkle 3.8s infinite ease-in-out 2.1s; }
+    .day-sun-orb {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: gentleSunGlow 5s infinite ease-in-out;
+    }
+
+    .mosque-silhouette {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 142px;
+      opacity: 0.20;
+    }
+
+    [data-sky="morning"] .mosque-silhouette,
+    [data-sky="day"] .mosque-silhouette,
+    [data-sky="dusk"] .mosque-silhouette {
+      opacity: 0.18;
+    }
+
+    /* Prayer Header */
+    .prayer-header {
+      position: relative;
+      z-index: 2;
+      background: transparent;
+      padding: 2px var(--space-md) 34px;
+      flex-shrink: 0;
+    }
+
+    .date-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .date-info {
+      color: #F0FDF4;
+      font-size: calc(14px * var(--ts));
+      line-height: 1.45;
+    }
+
+    .date-info strong {
+      display: block;
+      color: #FFFFFF;
+      font-size: calc(15.5px * var(--ts));
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-full);
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--motion-fast);
+    }
+
+    .icon-btn:hover {
+      background: rgba(0, 0, 0, 0.42);
+    }
+
+    /* Breathing room between date/actions row and current waqt name */
+    .waqt-block {
+      text-align: center;
+      padding: 22px 0 8px;
+    }
+
+    .waqt-name {
+      color: #FFFFFF;
+      font-size: calc(22px * var(--ts));
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .countdown-clock {
+      color: var(--color-accent-timer);
+      font-family: var(--font-ui);
+      font-size: calc(30px * var(--ts));
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    /* Ensure >= 8:1 contrast across Morning, Day & Dusk skies */
+    [data-sky="morning"] .countdown-clock {
+      color: #FDE68A;
+    }
+    [data-sky="day"] .countdown-clock {
+      color: #A7F3D0;
+    }
+    [data-sky="dusk"] .countdown-clock {
+      color: #FED7AA;
+    }
+
+    .waqt-sub {
+      color: #ECFDF5;
+      font-size: calc(14px * var(--ts));
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* High-clarity Location + Explicit Sunrise/Sunset Capsule */
+    .header-meta-bar {
+      background: rgba(3, 15, 12, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .hm-loc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      gap: 8px;
+    }
+
+    .loc-name {
+      color: #FFFFFF;
+      font-size: calc(13.5px * var(--ts));
+      font-family: var(--font-ui);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .loc-badge {
+      font-family: var(--font-bn);
+      font-size: calc(13px * var(--ts));
+      color: #A7F3D0;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .hm-sun-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(0, 0, 0, 0.16);
+    }
+
+    .sun-time-item {
+      color: #FFFFFF;
+      font-size: calc(14.5px * var(--ts));
+      font-weight: 500;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sun-time-item + .sun-time-item {
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .sun-time-item svg {
+      color: #FDE68A;
+      flex-shrink: 0;
+    }
+
+    .sun-time-item strong {
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       5. COMPACT PRAYER STRIP & MANDATORY EVENT BANNER
+    ═══════════════════════════════════════════════════════════════ */
+    /* Full-width sheet that rises over the header with UPPER-ONLY curve (0 bottom radius, matching official app) */
+    .prayer-strip {
+      position: relative;
+      z-index: 3;
+      background: var(--color-surface-base);
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      margin: -22px 0 0;
+      border-bottom: 1px solid var(--color-border-subtle);
+      box-shadow: 0 -4px 14px rgba(3, 18, 14, 0.12);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .prayer-strip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 46px;
+      padding: 9px var(--space-md);
+      border-bottom: 1px solid var(--color-border-subtle);
+      width: 100%;
+      text-align: left;
+      gap: 8px;
+      transition: background var(--motion-fast);
+    }
+
+    .prayer-strip-row:hover {
+      background: var(--color-surface-subtle);
+    }
+
+    .prayer-strip-row.extra-waqt {
+      display: none;
+    }
+
+    .prayer-strip.expanded .prayer-strip-row.extra-waqt {
+      display: flex;
+    }
+
+    .prayer-strip-row.active {
+      background: var(--color-surface-overlay);
+    }
+
+    .p-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: calc(16.5px * var(--ts));
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .p-left svg {
+      color: var(--color-text-secondary);
+      flex-shrink: 0;
+    }
+
+    .prayer-strip-row.active .p-left {
+      color: var(--color-text-primary);
+      font-weight: 700;
+    }
+
+    .prayer-strip-row.active .p-left svg {
+      color: var(--color-brand-primary);
+    }
+
+    .p-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .p-time {
+      font-size: calc(16px * var(--ts));
+      color: var(--color-text-secondary);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prayer-strip-row.active .p-time {
+      color: var(--color-text-primary);
+      font-weight: 700;
+    }
+
+    .p-check {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-full);
+      border: 2px solid var(--color-border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: background var(--motion-fast), border-color var(--motion-fast);
+      flex-shrink: 0;
+    }
+
+    .prayer-strip-row.done .p-check {
+      background: var(--color-brand-primary);
+      border-color: var(--color-brand-primary);
+      color: var(--color-text-on-brand);
+    }
+
+    .all-done-pill {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px var(--space-md);
+      background: var(--color-brand-primary-soft);
+      color: var(--color-text-brand);
+      font-size: calc(14px * var(--ts));
+      font-weight: 700;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .all-done-pill.show {
+      display: flex;
+    }
+
+    /* Split Action Bar matching Real App (Alarm | Calendar | 5 Waqts Expand) */
+    .strip-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.15fr;
+      align-items: stretch;
+      background: var(--color-surface-base);
+    }
+
+    .strip-action-btn,
+    .strip-expand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 6px;
+      font-size: calc(14.5px * var(--ts));
+      color: var(--color-text-primary);
+      font-weight: 600;
+      transition: background var(--motion-fast), color var(--motion-fast);
+    }
+
+    .strip-action-btn + .strip-action-btn,
+    .strip-action-btn + .strip-expand {
+      border-left: 1px solid var(--color-border-subtle);
+    }
+
+    .strip-action-btn svg {
+      color: var(--color-text-secondary);
+      flex-shrink: 0;
+    }
+
+    .strip-expand {
+      color: var(--color-text-brand);
+      font-weight: 700;
+    }
+
+    .strip-action-btn:hover,
+    .strip-expand:hover {
+      background: var(--color-surface-subtle);
+    }
+
+    .strip-expand svg {
+      transition: transform var(--motion-base);
+      flex-shrink: 0;
+    }
+
+    .prayer-strip.expanded .strip-expand svg {
+      transform: rotate(180deg);
+    }
+
+    /* Mandatory Event Banner (Visible in First Viewport on Mobile 390, 360 & Tablet) */
+    .event-banner {
+      margin: 10px var(--space-md) 0;
+      background: var(--color-brand-secondary);
+      border-radius: var(--radius-lg);
+      padding: 12px var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .eb-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .eb-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.10);
+      color: #6EE7B7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .eb-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .eb-title {
+      font-size: calc(16px * var(--ts));
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.35;
+    }
+
+    .eb-sub {
+      font-size: calc(13.5px * var(--ts));
+      color: #E6F4EE;
+      line-height: 1.4;
+    }
+
+    .eb-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 44px;
+      background: var(--color-brand-primary);
+      color: var(--color-text-on-brand);
+      font-size: calc(14.5px * var(--ts));
+      font-weight: 700;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: background var(--motion-fast), transform var(--motion-fast);
+    }
+
+    .eb-cta:hover {
+      background: var(--color-brand-primary-hover);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       6. CONTENT MODULES (Zones B–F)
+    ═══════════════════════════════════════════════════════════════ */
+    .content-flow {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-md) var(--space-lg);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .s-title {
+      font-size: calc(18px * var(--ts));
+      font-weight: 700;
+      color: var(--color-text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .s-title svg {
+      color: var(--color-brand-primary);
+      flex-shrink: 0;
+    }
+
+    .s-link {
+      min-height: 44px;
+      padding: 0 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: calc(14.5px * var(--ts));
+      color: var(--color-text-brand);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--color-surface-base);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md);
+      box-shadow: var(--elevation-1);
+      border: 1px solid var(--color-border-subtle);
+    }
+
+    /* Daily Amal Tracker + Completed Congratulatory Banner */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .progress-label {
+      font-size: calc(14px * var(--ts));
+      font-weight: 600;
+      color: var(--color-text-secondary);
+    }
+
+    .progress-count {
+      font-size: calc(14px * var(--ts));
+      font-weight: 700;
+      color: var(--color-text-brand);
+      font-family: var(--font-ui);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-bar-track {
+      height: 7px;
+      background: var(--color-border-subtle);
+      border-radius: var(--radius-full);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--color-brand-primary);
+      border-radius: var(--radius-full);
+      width: 40%;
+      transition: width var(--motion-base) var(--ease-out);
+    }
+
+    .amal-congrats {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--color-brand-primary-soft);
+      color: var(--color-text-brand);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      font-size: calc(15px * var(--ts));
+      font-weight: 700;
+    }
+
+    .amal-tracker.all-complete .amal-congrats {
+      display: flex;
+    }
+
+    .amal-headline {
+      font-size: calc(20px * var(--ts));
+      font-weight: 700;
+      color: var(--color-text-primary);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .amal-sub {
+      font-size: calc(15px * var(--ts));
+      color: var(--color-text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .amal-icons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    [data-scale="150"] .amal-icons {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .amal-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 2px;
+      min-height: 44px;
+    }
+
+    .amal-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-full);
+      background: var(--color-surface-subtle);
+      border: 2px solid var(--color-border-strong);
+      color: var(--color-text-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
+    }
+
+    .amal-item.done .amal-circle {
+      background: var(--color-brand-primary);
+      border-color: var(--color-brand-primary);
+      color: var(--color-text-on-brand);
+    }
+
+    .amal-check-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 18px;
+      height: 18px;
+      border-radius: var(--radius-full);
+      background: var(--color-brand-primary);
+      color: #FFFFFF;
+      border: 2px solid var(--color-surface-base);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .amal-item.done .amal-check-badge {
+      display: flex;
+    }
+
+    .amal-label {
+      font-size: calc(14.5px * var(--ts));
+      font-weight: 600;
+      color: var(--color-text-primary);
+      text-align: center;
+    }
+
+    .amal-count {
+      font-size: calc(13px * var(--ts));
+      font-weight: 600;
+      color: var(--color-text-brand);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .amal-item:not(.done) .amal-count {
+      color: var(--color-text-muted);
+    }
+
+    .btn-primary {
+      margin-top: 14px;
+      width: 100%;
+      min-height: 46px;
+      background: var(--color-brand-primary);
+      color: var(--color-text-on-brand);
+      border-radius: var(--radius-full);
+      padding: 10px var(--space-md);
+      font-size: calc(15.5px * var(--ts));
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background var(--motion-fast);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-brand-primary-hover);
+    }
+
+    .amal-tracker.all-complete .btn-primary {
+      background: var(--color-brand-primary-soft);
+      color: var(--color-text-brand);
+      border: 1px solid var(--color-brand-primary);
+      cursor: default;
+    }
+
+    /* Continue Reading Quran (Surah Ibrahim 14:11 Rule Compliant) */
+    .quran-card {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .quran-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-full);
+      background: var(--color-brand-primary-soft);
+      color: var(--color-text-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quran-info {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .quran-surah {
+      font-size: calc(17px * var(--ts));
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+
+    .quran-ayah {
+      font-size: calc(14px * var(--ts));
+      color: var(--color-text-secondary);
+      margin-top: 2px;
+    }
+
+    .quran-progress {
+      font-size: calc(14px * var(--ts));
+      color: var(--color-text-brand);
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    .btn-sm-primary {
+      min-height: 44px;
+      background: var(--color-brand-primary);
+      color: var(--color-text-on-brand);
+      border-radius: var(--radius-md);
+      padding: 0 18px;
+      font-size: calc(15px * var(--ts));
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background var(--motion-fast);
+    }
+
+    .btn-sm-primary:hover {
+      background: var(--color-brand-primary-hover);
+    }
+
+    /* Daily Hadith & Dua (Sunan Ibn Majah 807 · Exact Arabic, Bangla & Grade) */
+    .dua-occasion {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: calc(14px * var(--ts));
+      color: var(--color-text-brand);
+      background: var(--color-brand-primary-soft);
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .dua-arabic {
+      font-family: var(--font-ar);
+      font-size: calc(22px * var(--ts));
+      line-height: 2.05;
+      text-align: right;
+      direction: rtl;
+      color: var(--color-text-arabic);
+      margin-bottom: 12px;
+    }
+
+    .dua-translation {
+      font-size: calc(15.5px * var(--ts));
+      color: var(--color-text-primary);
+      line-height: 1.72;
+      margin-bottom: 10px;
+    }
+
+    .dua-source {
+      font-size: calc(13.5px * var(--ts));
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      padding-top: 8px;
+      border-top: 1px solid var(--color-border-subtle);
+      line-height: 1.55;
+    }
+
+    .zone-divider {
+      height: 1px;
+      background: var(--color-border-subtle);
+      margin: 2px 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       7. MODERNIZED FASTING & PROHIBITED PRAYER TIMES (Zero AI-Slop!)
+       Clean surface card + live safe/prohibited status badge + 3 horizon slots
+    ═══════════════════════════════════════════════════════════════ */
+    .fasting-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .fasting-cell {
+      background: var(--color-surface-base);
+      border-radius: var(--radius-lg);
+      padding: 14px 12px;
+      box-shadow: var(--elevation-1);
+      border: 1px solid var(--color-border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fc-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-full);
+      background: var(--color-brand-primary-soft);
+      color: var(--color-text-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fc-body {
+      min-width: 0;
+    }
+
+    .fc-label {
+      font-size: calc(14px * var(--ts));
+      font-weight: 600;
+      color: var(--color-text-secondary);
+    }
+
+    .fc-time {
+      font-size: calc(20px * var(--ts));
+      font-weight: 700;
+      color: var(--color-text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .fc-countdown {
+      font-size: calc(13.5px * var(--ts));
+      color: var(--color-text-brand);
+      font-weight: 700;
+    }
+
+    /* Modern Prohibited Times Card (Replaces old yellow left-border box) */
+    .makruh-card {
+      background: var(--color-surface-base);
+      border-radius: var(--radius-lg);
+      padding: 14px 12px;
+      margin-top: 10px;
+      box-shadow: var(--elevation-1);
+      border: 1px solid var(--color-border-subtle);
+    }
+
+    .makruh-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .makruh-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: calc(16.5px * var(--ts));
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+
+    .makruh-title-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      background: var(--color-status-danger-soft);
+      color: var(--color-status-danger);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .makruh-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--color-brand-primary-soft);
+      color: var(--color-text-brand);
+      font-size: calc(13px * var(--ts));
+      font-weight: 700;
+    }
+
+    .makruh-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--color-brand-primary);
+    }
+
+    .makruh-slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    [data-scale="125"] .makruh-slots,
+    [data-scale="150"] .makruh-slots {
+      grid-template-columns: 1fr;
+    }
+
+    .makruh-slot {
+      background: var(--color-surface-subtle);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .ms-icon {
+      color: var(--color-status-warning);
+      display: inline-flex;
+    }
+
+    .ms-label {
+      font-size: calc(14.5px * var(--ts));
+      font-weight: 700;
+      color: var(--color-text-primary);
+      white-space: nowrap;
+    }
+
+    .ms-sub {
+      font-size: calc(12px * var(--ts));
+      color: var(--color-text-secondary);
+      white-space: nowrap;
+    }
+
+    .ms-time {
+      font-size: calc(13px * var(--ts));
+      font-weight: 700;
+      color: var(--color-status-danger);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    /* Nafl Times (Expandable Details) */
+    .nafl-block {
+      margin-top: 10px;
+      padding: 14px var(--space-md);
+    }
+
+    .nafl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--color-border-subtle);
+      font-size: calc(15px * var(--ts));
+      gap: 8px;
+    }
+
+    .nafl-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .nr-name {
+      color: var(--color-text-primary);
+      font-weight: 600;
+    }
+
+    .nr-time {
+      color: var(--color-text-secondary);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       8. QAZA TRACKER (Primary Action Button, No Checkmark Clutter)
+    ═══════════════════════════════════════════════════════════════ */
+    .qaza-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .qaza-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px var(--space-md);
+      background: var(--color-surface-overlay);
+      border-bottom: 1px solid var(--color-border-subtle);
+      gap: 8px;
+    }
+
+    .qs-total {
+      font-size: calc(16px * var(--ts));
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+
+    .qs-edit {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      background: var(--color-surface-base);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border-strong);
+      font-size: calc(14px * var(--ts));
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .qaza-edit-panel {
+      display: none;
+      padding: 12px var(--space-md);
+      background: var(--color-surface-subtle);
+      border-bottom: 1px solid var(--color-border-subtle);
+      font-size: calc(14px * var(--ts));
+      color: var(--color-text-secondary);
+      gap: 8px;
+      flex-direction: column;
+    }
+
+    .qaza-edit-panel.open {
+      display: flex;
+    }
+
+    .qaza-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 58px;
+      padding: 9px var(--space-md);
+      border-bottom: 1px solid var(--color-border-subtle);
+      gap: 8px;
+    }
+
+    .qaza-row:last-child {
+      border-bottom: none;
+    }
+
+    .qr-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .qr-name {
+      font-size: calc(16.5px * var(--ts));
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+
+    .qr-status {
+      font-size: calc(14px * var(--ts));
+      color: var(--color-status-warning);
+      font-weight: 700;
+    }
+
+    .qaza-row.clear .qr-status {
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    /* Primary Button per user direction · solid brand fill, no checkmark */
+    .qr-mark {
+      min-height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--color-brand-primary);
+      color: var(--color-text-on-brand);
+      font-size: calc(15px * var(--ts));
+      font-weight: 700;
+      padding: 0 18px;
+      white-space: nowrap;
+      transition: background var(--motion-fast), transform var(--motion-fast);
+    }
+
+    .qr-mark:hover {
+      background: var(--color-brand-primary-hover);
+    }
+
+    .qr-mark:active {
+      transform: scale(0.97);
+    }
+
+    .qr-done-badge {
+      display: none;
+      font-size: calc(14px * var(--ts));
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      padding: 8px 12px;
+      background: var(--color-surface-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .qaza-row.clear .qr-mark {
+      display: none;
+    }
+
+    .qaza-row.clear .qr-done-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Quick Shortcuts (Circular Soft-Mint Icons matching Official App Style) */
+    .shortcuts-card {
+      background: var(--color-surface-base);
+      border-radius: var(--radius-lg);
+      padding: 16px 12px;
+      box-shadow: var(--elevation-1);
+      border: 1px solid var(--color-border-subtle);
+    }
+
+    .shortcuts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px 10px;
+    }
+
+    [data-scale="150"] .shortcuts-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .shortcut-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+    }
+
+    .sc-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-full);
+      background: var(--color-brand-primary-soft);
+      color: var(--color-text-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--motion-fast), filter var(--motion-fast);
+    }
+
+    .shortcut-item:hover .sc-icon {
+      transform: translateY(-2px);
+      filter: brightness(0.96);
+    }
+
+    .sc-label {
+      font-size: calc(15px * var(--ts));
+      color: var(--color-text-primary);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Multi-Banner Stack (Demonstrates Stacked Banner Rule cleanly, zero left-stripe) */
+    .banner-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .general-banner {
+      background: var(--color-surface-base);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      box-shadow: var(--elevation-1);
+      border: 1px solid var(--color-border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .general-banner.dismissed {
+      display: none;
+    }
+
+    .general-banner.first-fold-banner {
+      margin: 10px var(--space-md) 0;
+      padding: 8px 6px 8px 12px;
+      flex-shrink: 0;
+    }
+
+    .gb-icon-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: var(--color-status-info-soft);
+      color: var(--color-status-info);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .gb-text {
+      flex: 1;
+      font-size: calc(14.5px * var(--ts));
+      font-weight: 500;
+      color: var(--color-text-primary);
+      line-height: 1.45;
+    }
+
+    .gb-close {
+      min-width: 44px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-secondary);
+      border-radius: var(--radius-full);
+    }
+
+    .promo-banner {
+      background: var(--color-brand-secondary);
+      border-radius: var(--radius-lg);
+      padding: 14px var(--space-md);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pb-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FBBF24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pb-text {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .pb-title {
+      font-size: calc(16px * var(--ts));
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .pb-sub {
+      font-size: calc(13.5px * var(--ts));
+      color: #E6F4EE;
+      margin-top: 2px;
+    }
+
+    .pb-cta {
+      min-height: 44px;
+      background: #FFFFFF;
+      color: #047857;
+      font-size: calc(14.5px * var(--ts));
+      font-weight: 700;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Featured Items */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    [data-scale="150"] .featured-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .featured-card {
+      background: var(--color-surface-base);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--elevation-1);
+      border: 1px solid var(--color-border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .fc-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-brand-primary);
+    }
+
+    .fc-title {
+      font-size: calc(15.5px * var(--ts));
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+
+    .fc-desc {
+      font-size: calc(14px * var(--ts));
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Event Countdown */
+    .countdown-card {
+      background: var(--color-brand-secondary);
+      border-radius: var(--radius-lg);
+      padding: 18px var(--space-md);
+      text-align: center;
+    }
+
+    .cc-title {
+      font-size: calc(16px * var(--ts));
+      color: #6EE7B7;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .countdown-digits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .countdown-unit {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-size: calc(24px * var(--ts));
+      font-weight: 700;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-label {
+      font-size: calc(13.5px * var(--ts));
+      color: #ECFDF5;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Asmaul Husna (Auto-rotating / Tappable) */
+    .asmaul-card {
+      text-align: center;
+      padding: 20px var(--space-md);
+      cursor: pointer;
+    }
+
+    .asmaul-arabic {
+      font-family: var(--font-ar);
+      font-size: calc(32px * var(--ts));
+      color: var(--color-text-brand);
+      font-weight: 700;
+      direction: rtl;
+      line-height: 1.85;
+      margin-bottom: 4px;
+    }
+
+    .asmaul-en {
+      font-family: var(--font-ui);
+      font-size: calc(15.5px * var(--ts));
+      color: var(--color-text-primary);
+      font-weight: 700;
+    }
+
+    .asmaul-bn {
+      font-size: calc(16px * var(--ts));
+      color: var(--color-text-secondary);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .asmaul-num {
+      font-size: calc(13.5px * var(--ts));
+      color: var(--color-text-muted);
+      margin-top: 10px;
+    }
+
+    /* Image Card (Surah Ibrahim 14:11 Official Text) */
+    .image-card {
+      background: linear-gradient(160deg, #132A23 0%, #1E352F 100%);
+      border-radius: var(--radius-lg);
+      padding: 20px var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ic-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ic-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: calc(14px * var(--ts));
+      font-weight: 700;
+      color: #6EE7B7;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+    }
+
+    .ic-arabic {
+      font-family: var(--font-ar);
+      font-size: calc(21px * var(--ts));
+      line-height: 2.05;
+      direction: rtl;
+      text-align: right;
+      color: #FFFFFF;
+    }
+
+    .ic-bn {
+      font-size: calc(15px * var(--ts));
+      line-height: 1.7;
+      color: #F0FDF4;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .ic-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 6px;
+      font-size: calc(14px * var(--ts));
+      font-weight: 700;
+      color: #6EE7B7;
+    }
+
+    /* Ad Surfaces (Clearly tagged, hidden for Premium) */
+    .ad-block {
+      background: var(--color-surface-base);
+      border: 1px dashed var(--color-border-strong);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--color-text-secondary);
+      font-size: 13px;
+      gap: 6px;
+      padding: 12px;
+    }
+
+    .ad-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border-strong);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Referral / Growth */
+    .referral-card {
+      text-align: center;
+    }
+
+    .rc-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .rc-stat-box {
+      background: var(--color-surface-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+    }
+
+    .rc-count {
+      font-size: calc(28px * var(--ts));
+      font-weight: 700;
+      color: var(--color-text-brand);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rc-label {
+      font-size: calc(14px * var(--ts));
+      font-weight: 700;
+      color: var(--color-text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Content Feed (Mahfil Video + Native Ad + Blog + Hikmah) */
+    .feed-card {
+      background: var(--color-surface-base);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--elevation-1);
+      border: 1px solid var(--color-border-subtle);
+    }
+
+    .feed-thumb {
+      height: 156px;
+      background: var(--color-brand-secondary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .feed-play-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-full);
+      background: var(--color-brand-primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feed-duration {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.82);
+      color: #FFFFFF;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .feed-info {
+      padding: 14px;
+    }
+
+    .feed-channel {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .channel-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-full);
+      background: var(--color-brand-primary-soft);
+      color: var(--color-text-brand);
+      font-family: var(--font-ui);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .channel-name {
+      font-size: calc(13.5px * var(--ts));
+      color: var(--color-text-secondary);
+      font-weight: 500;
+    }
+
+    .feed-title {
+      font-size: calc(16px * var(--ts));
+      font-weight: 700;
+      color: var(--color-text-primary);
+      line-height: 1.45;
+    }
+
+    .native-ad {
+      background: var(--color-surface-base);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--color-border-subtle);
+    }
+
+    .na-header {
+      padding: 10px 14px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .na-thumb {
+      height: 140px;
+      background: var(--color-surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-secondary);
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .na-info {
+      padding: 12px 14px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .na-title {
+      font-size: calc(15.5px * var(--ts));
+      font-weight: 700;
+      color: var(--color-text-primary);
+      line-height: 1.45;
+    }
+
+    .article-card {
+      background: var(--color-surface-base);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--elevation-1);
+      border: 1px solid var(--color-border-subtle);
+      display: flex;
+      align-items: stretch;
+    }
+
+    .article-thumb {
+      width: 88px;
+      background: var(--color-brand-secondary);
+      color: #6EE7B7;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .article-info {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .article-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-text-brand);
+    }
+
+    .article-title {
+      font-size: calc(15.5px * var(--ts));
+      font-weight: 700;
+      color: var(--color-text-primary);
+      line-height: 1.45;
+    }
+
+    /* Sticky Bottom Ad (320×50) & Bottom Navigation */
+    .sticky-ad {
+      background: var(--color-surface-base);
+      border-top: 1px solid var(--color-border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 50px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      gap: 8px;
+      position: sticky;
+      bottom: 62px;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .bottom-nav {
+      height: 62px;
+      background: var(--color-surface-base);
+      border-top: 1px solid var(--color-border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+      flex-shrink: 0;
+      padding: 0 4px;
+    }
+
+    .nav-item {
+      min-width: 58px;
+      min-height: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      position: relative;
+      transition: color var(--motion-fast);
+    }
+
+    .nav-item.active {
+      color: var(--color-brand-primary);
+      font-weight: 700;
+    }
+
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      width: 24px;
+      height: 3px;
+      border-radius: var(--radius-full);
+      background: var(--color-brand-primary);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       9. INTERACTIVE BOTTOM SHEETS (More Drawer, Tasbih, Module Hide)
+    ═══════════════════════════════════════════════════════════════ */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 21, 18, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 420px;
+      background: var(--color-surface-base);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--elevation-3);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+
+    .modal-close {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-full);
+      background: var(--color-surface-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tasbih-ring-btn {
+      width: 132px;
+      height: 132px;
+      margin: 6px auto;
+      border-radius: 50%;
+      background: var(--color-brand-primary);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: var(--elevation-2);
+      transition: transform 80ms;
+    }
+
+    .tasbih-ring-btn:active {
+      transform: scale(0.95);
+    }
+
+    .tasbih-num {
+      font-size: 34px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .module-toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .module-toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--color-surface-subtle);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .module-toggle-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--color-brand-primary);
+    }
+
+    /* Alarm & Calendar Modals */
+    .alarm-list,
+    .cal-event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .alarm-row,
+    .cal-event-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      background: var(--color-surface-subtle);
+      border: 1px solid var(--color-border-subtle);
+    }
+
+    .alarm-meta strong,
+    .cal-event-row strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+
+    .alarm-meta span,
+    .cal-event-row span {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .alarm-switch {
+      min-width: 68px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--color-surface-base);
+      color: var(--color-text-secondary);
+      border: 1px solid var(--color-border-strong);
+      transition: background var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast);
+    }
+
+    .alarm-switch[aria-pressed="true"] {
+      background: var(--color-brand-primary);
+      border-color: var(--color-brand-primary);
+      color: var(--color-text-on-brand);
+    }
+
+    .cal-today-card {
+      background: var(--color-brand-secondary);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cal-today-card strong {
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .cal-today-card span {
+      font-size: 13.5px;
+      color: #E6F4EE;
+    }
+
+    .cal-badge {
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--color-brand-primary-soft);
+      color: var(--color-text-brand);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       10. TABLET GRID OVERRIDES (800 × 1280 Portrait · 2-Column Grid)
+    ═══════════════════════════════════════════════════════════════ */
+    .tab-top-band {
+      position: relative;
+      z-index: 2;
+      background: transparent;
+      padding: 6px 24px 38px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .tab-top-band .prayer-header {
+      padding: 0;
+    }
+
+    .tab-top-band .waqt-block {
+      text-align: left;
+      padding: 20px 0 10px;
+    }
+
+    .tab-top-band .prayer-strip {
+      margin: 0;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--elevation-2);
+    }
+
+    /* Tablet upper-only curved sheet rising over the Mosque Header (mirrors Mobile) */
+    .tab-surface-sheet {
+      position: relative;
+      z-index: 3;
+      background: var(--color-surface-raised);
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      margin-top: -22px;
+      padding-top: 18px;
+      box-shadow: 0 -4px 14px rgba(3, 18, 14, 0.12);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .tab-top-banners {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      padding: 0 20px;
+      align-items: stretch;
+    }
+
+    [data-scale="150"] .tab-top-banners {
+      grid-template-columns: 1fr;
+    }
+
+    .tab-top-banners .event-banner,
+    .tab-top-banners .general-banner {
+      margin: 0;
+    }
+
+    .tab-content-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 16px 20px 24px;
+    }
+
+    .tab-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .tab-shortcuts-8 {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       UNIFIED FLATICON-STYLE MONOLINE SVG ICON SPRITE
+       Precision 24×24 rounded-stroke icons (Zero crude/sketchy shapes)
+  ═══════════════════════════════════════════════════════════════ -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="ico-dua" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="m19 13l-.658-.658a2 2 0 0 0-2.752-.073l-2.597 2.337a3 3 0 0 0-.993 2.23V21h2.687a3 3 0 0 0 2.204-.965l4.313-4.673A3 3 0 0 0 22 13.327V6h-1a2 2 0 0 0-2 2zm0 0l-3 3"/><path stroke-linejoin="round" d="m5 13l.658-.658a2 2 0 0 1 2.752-.073l2.597 2.337a3 3 0 0 1 .993 2.23V21H9.313a3 3 0 0 1-2.204-.965l-4.313-4.673A3 3 0 0 1 2 13.327V6h1a2 2 0 0 1 2 2zm0 0l3 3"/><path d="M15 7.434A3.23 3.23 0 1 1 10.566 3m3.559 1H14m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0Z"/></g></symbol>
+      <symbol id="ico-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 11.99v2.51c0 3.3 0 4.95 1.025 5.975S6.7 21.5 10 21.5h4c3.3 0 4.95 0 5.975-1.025S21 17.8 21 14.5v-2.51c0-1.682 0-2.522-.356-3.25s-1.02-1.244-2.346-2.276l-2-1.555C14.233 3.303 13.2 2.5 12 2.5s-2.233.803-4.298 2.409l-2 1.555C4.375 7.496 3.712 8.012 3.356 8.74S3 10.308 3 11.99"/></symbol>
+      <symbol id="ico-apps" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M13.69 19.457c-.19-.46-.19-1.042-.19-2.207s0-1.747.19-2.207a2.5 2.5 0 0 1 1.353-1.353c.46-.19 1.042-.19 2.207-.19s1.747 0 2.207.19a2.5 2.5 0 0 1 1.353 1.353c.19.46.19 1.042.19 2.207s0 1.747-.19 2.207a2.5 2.5 0 0 1-1.353 1.353c-.46.19-1.042.19-2.207.19s-1.747 0-2.207-.19a2.5 2.5 0 0 1-1.353-1.353Zm0-10.5c-.19-.46-.19-1.042-.19-2.207s0-1.747.19-2.207a2.5 2.5 0 0 1 1.353-1.353C15.503 3 16.085 3 17.25 3s1.747 0 2.207.19a2.5 2.5 0 0 1 1.353 1.353c.19.46.19 1.042.19 2.207s0 1.747-.19 2.207a2.5 2.5 0 0 1-1.353 1.353c-.46.19-1.042.19-2.207.19s-1.747 0-2.207-.19a2.5 2.5 0 0 1-1.353-1.353Zm-10.5 10.5C3 18.997 3 18.415 3 17.25s0-1.747.19-2.207a2.5 2.5 0 0 1 1.353-1.353c.46-.19 1.042-.19 2.207-.19s1.747 0 2.207.19a2.5 2.5 0 0 1 1.353 1.353c.19.46.19 1.042.19 2.207s0 1.747-.19 2.207a2.5 2.5 0 0 1-1.353 1.353c-.46.19-1.042.19-2.207.19s-1.747 0-2.207-.19a2.5 2.5 0 0 1-1.353-1.353Zm0-10.5C3 8.497 3 7.915 3 6.75s0-1.747.19-2.207A2.5 2.5 0 0 1 4.543 3.19C5.003 3 5.585 3 6.75 3s1.747 0 2.207.19a2.5 2.5 0 0 1 1.353 1.353c.19.46.19 1.042.19 2.207s0 1.747-.19 2.207a2.5 2.5 0 0 1-1.353 1.353c-.46.19-1.042.19-2.207.19s-1.747 0-2.207-.19A2.5 2.5 0 0 1 3.19 8.957Z"/></symbol>
+      <symbol id="ico-quran" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m19.648 5.437l-.659-1.043c-.364-.577-.546-.866-.785-.892c-.238-.027-.505.247-1.038.795c-1.722 1.77-3.444 1.508-5.166 4.691c-1.722-3.183-3.444-2.921-5.166-4.691c-.533-.548-.8-.822-1.038-.795c-.239.026-.421.315-.785.892l-.658 1.043c-.255.402-.382.604-.347.816c.034.212.217.357.584.647l6.182 4.898c.591.468.887.702 1.228.702s.637-.234 1.228-.702L19.41 6.9c.367-.29.55-.435.584-.647c.035-.212-.092-.414-.346-.816M22 8.5l-16 12v-4.696M2 8.5l16 12v-4.696"/></symbol>
+      <symbol id="ico-more" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M21 12a1.5 1.5 0 1 0-3 0a1.5 1.5 0 0 0 3 0Zm-7.5 0a1.5 1.5 0 1 0-3 0a1.5 1.5 0 0 0 3 0ZM6 12a1.5 1.5 0 1 0-3 0a1.5 1.5 0 0 0 3 0Z"/></symbol>
+      <symbol id="ico-tasbih" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.707 3.728a1.73 1.73 0 1 1-3.459.002a1.73 1.73 0 0 1 3.459-.002Zm-4.428 1.829a1.73 1.73 0 1 1-3.459.001a1.73 1.73 0 0 1 3.459-.001Zm-1.832 4.452a1.73 1.73 0 1 1-3.458.001a1.73 1.73 0 0 1 3.458-.001Zm1.813 4.436a1.73 1.73 0 1 1-3.458.002a1.73 1.73 0 0 1 3.459-.002Zm4.45 1.848a1.73 1.73 0 1 1-3.458.001a1.73 1.73 0 0 1 3.459-.001Zm4.451-1.848a1.73 1.73 0 1 1-3.459.002a1.73 1.73 0 0 1 3.46-.002Zm1.837-4.436a1.73 1.73 0 1 1-3.458 0a1.73 1.73 0 0 1 3.458 0Zm-1.837-4.438a1.73 1.73 0 1 1-3.459.002a1.73 1.73 0 0 1 3.46-.002Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m7.759 14.847l-4.872 2.454c-.727.395-1.16.852-.687 1.698c.2.37.622.992 1.23 1.603m5.717-4.368l-2.448 4.857c-.55 1.09-1.076.964-1.509.809a6.7 6.7 0 0 1-1.76-1.298m0 0l1.675-1.709"/></g></symbol>
+      <symbol id="ico-qibla" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 22V5.99c0-.732 0-1.099.204-1.367c.204-.27.556-.367 1.26-.563l7-1.949c.267-.074.4-.111.536-.111s.27.037.535.111l7 1.949c.705.196 1.057.294 1.261.563S21 5.258 21 5.99V22"/><path stroke-linecap="round" d="M2 22h20"/><path d="m3 9l8.566-1.951c.286-.065.582-.065.868 0L21 9"/><path stroke-linecap="round" d="M19.65 12.7L21 13m-5.4-1.2l.9.2m-3.6-.8L12 11l-.9.2m-6.75 1.5L3 13m5.4-1.2l-.9.2"/><path d="M12 7v15"/></g></symbol>
+      <symbol id="ico-tracker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 15v4m8-10v10m10 3H2m18-9v6"/><path d="M5.6 8.8a2 2 0 1 0-3.2 2.4a2 2 0 0 0 3.2-2.4Zm0 0l4.8-3.6m3.39-.305a2 2 0 1 0-3.578-1.79a2 2 0 0 0 3.577 1.79Zm0 0l4.42 2.21m0 0a2 2 0 1 0 3.578 1.79a2 2 0 0 0-3.577-1.79Z"/></g></symbol>
+      <symbol id="ico-ruqyah" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M20.992 11.183V8.28c0-1.64 0-2.46-.404-2.995s-1.318-.794-3.145-1.314a25 25 0 0 1-3.229-1.173C13.016 2.266 12.417 2 11.993 2s-1.023.266-2.222.798c-.88.39-1.98.818-3.228 1.173c-1.828.52-2.742.78-3.146 1.314c-.404.535-.404 1.355-.404 2.995v2.903c0 5.625 5.063 9 7.594 10.336c.607.32.91.481 1.406.481s.8-.16 1.406-.48c2.531-1.337 7.594-4.712 7.594-10.337Z"/><path stroke-linejoin="round" d="M8.492 11.833s.875 0 1.75 1.667c0 0 2.78-4.167 5.25-5"/></g></symbol>
+      <symbol id="ico-tilawat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20.085 17c.5-1.5.915-3.563.915-5a9 9 0 1 0-18 0c0 1.437.415 3.5.915 5"/><path d="m8.977 19.604l-1.738-4.991c-.186-.466-.777-.7-1.264-.583a2.9 2.9 0 0 0-1.828 3.66l.438 1.326a2.88 2.88 0 0 0 3.643 1.836c.461-.196.876-.762.749-1.248m6.047 0l1.737-4.991c.186-.466.777-.7 1.264-.583a2.9 2.9 0 0 1 1.828 3.66l-.438 1.326a2.88 2.88 0 0 1-3.643 1.836c-.461-.196-.876-.762-.748-1.248"/></g></symbol>
+      <symbol id="ico-book-mark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 14v4H6a2 2 0 0 0-2 2m6-18c-2.828 0-4.243 0-5.121.879C4 3.757 4 5.172 4 8v12m0 0a2 2 0 0 0 2 2h14M14 8.454V4.988c0-1.409 0-2.113.44-2.55C14.878 2 15.585 2 17 2s2.121 0 2.56.438c.44.437.44 1.141.44 2.55v3.466c0 .92 0 1.38-.288 1.514s-.643-.16-1.352-.75l-.72-.596c-.306-.255-.459-.382-.64-.382s-.334.127-.64.382l-.72.597c-.71.589-1.064.883-1.352.749S14 9.374 14 8.454"/><path d="M19.5 18s-1 .763-1 2s1 2 1 2"/></g></symbol>
+      <symbol id="ico-islamic-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.78 3.352c.563-.603.845-.905 1.146-1.073a2.2 2.2 0 0 1 2.148 0c.301.168.583.47 1.147 1.073c.254.272.38.408.522.517a2.2 2.2 0 0 0 1.067.442c.177.022.363.016.734.004c.826-.028 1.238-.042 1.57.052a2.21 2.21 0 0 1 1.52 1.52c.093.33.08.743.051 1.568c-.012.372-.018.558.004.735c.05.389.203.757.442 1.067c.11.141.245.268.517.522c.603.564.905.846 1.073 1.147c.372.668.372 1.48 0 2.148c-.168.301-.47.583-1.073 1.147c-.272.254-.408.38-.517.522a2.2 2.2 0 0 0-.442 1.067c-.022.177-.016.363-.004.734c.028.826.042 1.238-.052 1.57a2.2 2.2 0 0 1-1.52 1.52c-.33.093-.743.08-1.569.051c-.371-.012-.557-.018-.734.004c-.389.05-.757.203-1.067.442c-.141.11-.268.245-.522.517c-.564.603-.846.905-1.147 1.073a2.2 2.2 0 0 1-2.148 0c-.301-.168-.583-.47-1.147-1.073c-.254-.272-.38-.408-.522-.517a2.2 2.2 0 0 0-1.067-.442c-.177-.022-.363-.016-.735-.004c-.825.028-1.237.042-1.569-.052a2.2 2.2 0 0 1-1.52-1.52c-.093-.33-.08-.743-.051-1.569c.012-.371.018-.557-.004-.734a2.2 2.2 0 0 0-.442-1.067c-.11-.141-.245-.268-.517-.522c-.603-.564-.905-.846-1.073-1.147a2.2 2.2 0 0 1 0-2.148c.168-.301.47-.583 1.073-1.147c.272-.254.408-.38.517-.522a2.2 2.2 0 0 0 .442-1.067c.022-.177.016-.363.004-.735c-.028-.825-.042-1.237.052-1.569a2.2 2.2 0 0 1 1.52-1.52c.33-.093.743-.08 1.568-.051c.372.012.558.018.735-.004c.389-.05.757-.203 1.067-.442c.141-.11.268-.245.522-.517Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 10v6m-2.5-6v4.5a1.5 1.5 0 0 1-3 0m0-6.5v6.5m0 0V10m0 4.5a1.5 1.5 0 0 1-3 0V10S6 10.5 6 13"/></g></symbol>
+      <symbol id="ico-amal-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linejoin="round" d="M20 4.5L19.5 2L19 4.5l.5 2.5z"/><path stroke-linejoin="round" d="M22 4.5L19.5 4l-2.5.5l2.5.5z"/><path stroke-linecap="round" d="M3.25 20.083v1.334m1-.667a1 1 0 1 1-2 0a1 1 0 0 1 2 0Z"/><path d="m12.84 7.64l-.615-2.666a1.257 1.257 0 0 0-2.45 0L9.16 7.64c-.23.999-.346 1.498-.592 1.908a3 3 0 0 1-1.02 1.02c-.41.246-.909.362-1.908.592l-2.666.615a1.257 1.257 0 0 0 0 2.45l2.666.615c.999.23 1.498.346 1.908.592a3 3 0 0 1 1.02 1.02c.246.41.361.909.592 1.908l.615 2.666a1.257 1.257 0 0 0 2.45 0l.615-2.666c.23-.999.346-1.498.592-1.908a3 3 0 0 1 1.02-1.02c.41-.246.909-.362 1.908-.592l2.666-.615a1.257 1.257 0 0 0 0-2.45l-2.666-.615c-.999-.23-1.498-.346-1.908-.592a3 3 0 0 1-1.02-1.02c-.246-.41-.362-.909-.592-1.908Z"/></g></symbol>
+      <symbol id="ico-mosque" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M8.653 9C5.183 5.5 10.513 3.75 12 2c1.488 1.75 6.818 3.5 3.347 7zM18 12v-1c0-.943 0-1.414-.293-1.707S16.943 9 16 9H8c-.943 0-1.414 0-1.707.293S6 10.057 6 11v1m11 0H7c-1.414 0-2.121 0-2.56.44C4 12.878 4 13.585 4 15v4c0 1.414 0 2.121.44 2.56C4.878 22 5.585 22 7 22h10c1.414 0 2.121 0 2.56-.44c.44-.439.44-1.146.44-2.56v-4c0-1.414 0-2.121-.44-2.56C19.122 12 18.415 12 17 12"/><path d="M9.5 22v-3c-.017-3 2.5-4 2.5-4s2.517 1 2.5 4v3"/></g></symbol>
+      <symbol id="ico-crescent" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m17.742 2.25l.295.797c.387 1.044.58 1.566.96 1.947c.382.381.904.575 1.949.961l.796.295l-.796.295c-1.045.386-1.567.58-1.948.96c-.381.382-.575.904-.961 1.948l-.295.797l-.295-.797c-.386-1.044-.58-1.566-.96-1.947c-.381-.381-.904-.575-1.948-.961l-.797-.295l.797-.295c1.044-.386 1.567-.58 1.948-.96c.38-.382.574-.904.96-1.948zm3.5 12.078A8.557 8.557 0 0 1 9.664 2.75c-4.254.997-7.422 4.815-7.422 9.373a9.627 9.627 0 0 0 9.627 9.627c4.558 0 8.376-3.168 9.373-7.422"/></symbol>
+      <symbol id="ico-salawat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.694c0 4.34 5.59 9.164 8.41 11.274c.95.71 2.23.71 3.18 0C16.41 17.858 22 13.035 22 8.694C22 5.826 19.895 3.5 17 3.5c-1.5 0-3 .5-5 2.5c-2-2-3.5-2.5-5-2.5c-2.895 0-5 2.326-5 5.194"/></symbol>
+      <symbol id="ico-qaza" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M15 20.333s.875 0 1.75 1.667c0 0 2.78-4.167 5.25-5M12 8v4l2 2"/><path d="M21.95 13q.05-.493.05-1c0-5.523-4.477-10-10-10S2 6.477 2 12c0 5.185 3.947 9.449 9 9.95"/></g></symbol>
+      <symbol id="ico-sunrise" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="M9.5 6.5C9.992 5.994 11.3 4 12 4m2.5 2.5C14.008 5.994 12.7 4 12 4m0 0v6"/><path d="M18.363 10.636L16.95 12.05M3 17h2m.637-6.364L7.05 12.05M21 17h-2m2 3H3m13-3a4 4 0 0 0-8 0"/></g></symbol>
+      <symbol id="ico-sunset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="M9.5 7.5c.492.506 1.8 2.5 2.5 2.5m2.5-2.5c-.492.506-1.8 2.5-2.5 2.5m0 0V4"/><path d="M18.363 10.636L16.95 12.05M3 17h2m.637-6.364L7.05 12.05M21 17h-2m2 3H3m13-3a4 4 0 0 0-8 0"/></g></symbol>
+      <symbol id="ico-sun-zenith" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 12a5 5 0 1 1-10 0a5 5 0 0 1 10 0Z"/><path stroke-linecap="round" d="M12 2v1.5m0 17V22m7.07-2.929l-1.06-1.06M5.99 5.989L4.928 4.93M22 12h-1.5m-17 0H2m17.071-7.071l-1.06 1.06M5.99 18.011l-1.06 1.06"/></g></symbol>
+      <symbol id="ico-prohibited-time" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M21.9 10c-.927-4.564-4.962-8-9.8-8c-5.523 0-10 4.477-10 10s4.477 10 10 10a10 10 0 0 0 3-.458"/><path d="M12.1 8v4l2 2m6 4v-4m.125 7.75H20.1m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0"/></g></symbol>
+      <symbol id="ico-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 18.501L18.349 7.934a6.426 6.426 0 0 0-12.698 0L4 18.501"/><path d="M20 18.5c0-1.657-3.582-3-8-3s-8 1.343-8 3s3.582 3 8 3s8-1.343 8-3m-7 0h-2"/></g></symbol>
+      <symbol id="ico-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M21 6.5a3 3 0 1 1-6 0a3 3 0 0 1 6 0ZM9 12a3 3 0 1 1-6 0a3 3 0 0 1 6 0Zm12 5.5a3 3 0 1 1-6 0a3 3 0 0 1 6 0ZM8.729 10.75l6.5-3m-6.5 5.5l6.5 3"/></symbol>
+      <symbol id="ico-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13.618 21.367A2.37 2.37 0 0 1 12 22a2.37 2.37 0 0 1-1.617-.633C6.412 17.626 1.09 13.447 3.685 7.38C5.09 4.1 8.458 2 12.001 2s6.912 2.1 8.315 5.38c2.592 6.06-2.717 10.259-6.698 13.987Z"/><path d="M15.5 11a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0Z"/></g></symbol>
+      <symbol id="ico-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M16 2v4M8 2v4m5-2h-2C7.229 4 5.343 4 4.172 5.172S3 8.229 3 12v2c0 3.771 0 5.657 1.172 6.828S7.229 22 11 22h2c3.771 0 5.657 0 6.828-1.172S21 17.771 21 14v-2c0-3.771 0-5.657-1.172-6.828S16.771 4 13 4M3 10h18"/><path d="M12.126 14H12m.125 4H12m-4.376-4H7.5m.125 4H7.5m9.125-4H16.5m-4.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m0 4a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m-4.5-4a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m0 4a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m9-4a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0"/></g></symbol>
+      <symbol id="ico-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.3 0-4.95 1.025-5.975S5.7 4 9 4h1c3.3 0 4.95 0 5.975 1.025S17 7.7 17 11v2c0 3.3 0 4.95-1.025 5.975S13.3 20 10 20H9c-3.3 0-4.95 0-5.975-1.025S2 16.3 2 13z"/><path stroke-linecap="round" d="m17 8.906l.126-.104c2.116-1.746 3.174-2.619 4.024-2.197c.85.421.85 1.819.85 4.613v1.564c0 2.794 0 4.192-.85 4.613s-1.908-.451-4.024-2.197L17 15.094"/><circle cx="11.5" cy="9.5" r="1.5"/></g></symbol>
+      <symbol id="ico-crown" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M5 21h14m-6.875-8.25H12m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0"/><path d="m14.915 7.61l-1.107-2.228C13.019 3.794 12.625 3 12 3s-1.019.794-1.808 2.382L9.085 7.61C8.58 8.625 8.329 9.132 7.88 9.246a1 1 0 0 1-.095.02c-.458.07-.886-.3-1.741-1.037C4.012 6.476 2.997 5.6 2.38 5.949a1 1 0 0 0-.114.076c-.564.43-.17 1.716.616 4.29l1.166 3.813c.423 1.384.635 2.076 1.17 2.474S6.473 17 7.91 17h8.178c1.438 0 2.158 0 2.693-.398s.747-1.09 1.17-2.474l1.166-3.813c.787-2.574 1.18-3.86.616-4.29a1 1 0 0 0-.114-.076c-.617-.349-1.632.527-3.664 2.28c-.855.738-1.283 1.107-1.741 1.036a1 1 0 0 1-.095-.019c-.45-.114-.701-.621-1.205-1.635"/></g></symbol>
+      <symbol id="ico-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m.125-3.75H12m.25 0a.25.25 0 1 0-.5 0a.25.25 0 0 0 .5 0"/></g></symbol>
+      <symbol id="ico-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m5 14l3.5 3.5L19 6.5"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Submission Deliverables Suite Navigation -->
+  <nav class="suite-nav" aria-label="হ্যাকাথন সাবমিশন পেজসমূহ">
+    <div class="suite-brand">
+      <span class="suite-logo"><svg width="18" height="18"><use href="#ico-mosque"/></svg></span>
+      <span>Muslims Day · UI/UX Hackathon 2026</span>
+    </div>
+    <div class="suite-links">
+      <a class="suite-link active" href="final-ui.html">১. Home Screen & Prototype</a>
+      <a class="suite-link" href="design-system.html">২. Design System & Theme Guide</a>
+      <a class="suite-link" href="rationale.html">৩. Design Rationale (1-Page PDF)</a>
+    </div>
+  </nav>
+
+  <!-- Interactive Judges' Verification Toolbar -->
+  <div class="preview-toolbar" role="toolbar" aria-label="ডিজাইন ভেরিফিকেশন কন্ট্রোল">
+    <div class="toolbar-group" role="group" aria-label="ডিভাইস সাইজ">
+      <button class="tb-btn active" data-view="both">দুটোই</button>
+      <button class="tb-btn" data-view="phone">390×844</button>
+      <button class="tb-btn" data-view="compact">360×800</button>
+      <button class="tb-btn" data-view="tablet">Tablet 800×1280</button>
+    </div>
+    <div class="toolbar-divider"></div>
+    <div class="toolbar-group" role="group" aria-label="থিম">
+      <button class="tb-btn active" data-theme-set="light">Light</button>
+      <button class="tb-btn" data-theme-set="dark">Dark</button>
+    </div>
+    <div class="toolbar-divider"></div>
+    <div class="toolbar-group" role="group" aria-label="দিন ও রাতের আকাশ পরিক্রমা">
+      <button class="tb-btn" data-sky-set="morning">সকাল</button>
+      <button class="tb-btn" data-sky-set="day">দিন (যুহর)</button>
+      <button class="tb-btn" data-sky-set="dusk">মাগরিব</button>
+      <button class="tb-btn active" data-sky-set="night">রাত</button>
+    </div>
+    <div class="toolbar-divider"></div>
+    <div class="toolbar-group" role="group" aria-label="ইউজার প্ল্যান">
+      <button class="tb-btn active" data-plan-set="free">Free</button>
+      <button class="tb-btn" data-plan-set="premium">Premium</button>
+    </div>
+    <div class="toolbar-divider"></div>
+    <div class="toolbar-group" role="group" aria-label="টেক্সট সাইজ স্কেল">
+      <span class="toolbar-label">Text:</span>
+      <button class="tb-btn" data-scale-set="90">90%</button>
+      <button class="tb-btn active" data-scale-set="100">100%</button>
+      <button class="tb-btn" data-scale-set="150">150%</button>
+    </div>
+    <div class="toolbar-divider"></div>
+    <button class="tb-btn" id="open-modules-modal">মডিউল শো/হাইড</button>
+    <label class="token-picker-wrap" title="Brand Token পরিবর্তন করে পুরো স্ক্রিনে টেস্ট করুন">
+      <span>Token:</span>
+      <input type="color" id="brand-token-picker" value="#059669" aria-label="Primary Brand Color Token">
+    </label>
+  </div>
+
+  <div class="devices-stage">
+
+    <!-- ═══════════════════════════════════════════════════════════
+         MOBILE SHELL (390 × 844 & 360 × 800)
+    ═══════════════════════════════════════════════════════════ -->
+    <div class="device-wrapper" id="phone-wrapper">
+      <span class="device-caption" id="phone-caption">Mobile Home Screen (390 × 844 px)</span>
+      <div class="phone-shell" id="phone-shell">
+        <div class="phone-screen">
+
+          <!-- Dynamic High-Contrast Day/Night Mosque Header -->
+          <div class="hero-sky">
+            <div class="mosque-scene" aria-hidden="true">
+              <!-- Night Sky: Twinkling Stars & Crescent -->
+              <svg class="sky-celestial sky-night" width="100%" height="100%" viewBox="0 0 390 250" preserveAspectRatio="xMidYMid slice">
+                <g fill="#FFFFFF">
+                  <circle class="star-1" cx="34" cy="34" r="1.2"/>
+                  <circle class="star-2" cx="88" cy="24" r="1.0"/>
+                  <circle class="star-3" cx="142" cy="40" r="1.3"/>
+                  <circle class="star-1" cx="204" cy="22" r="1.1"/>
+                  <circle class="star-2" cx="256" cy="36" r="1.3"/>
+                  <circle class="star-3" cx="352" cy="48" r="1.1"/>
+                  <circle class="star-2" cx="56" cy="78" r="1.0"/>
+                  <path class="star-1" d="M116 58l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" opacity="0.55"/>
+                </g>
+                <path d="M292 26a13 13 0 1 1-11.8 18.8A10.4 10.4 0 0 0 292 26z" fill="#FDE68A" opacity="0.26"/>
+              </svg>
+
+              <!-- Day / Morning / Maghrib Animated Sun Arc (Left Golden Sunrise -> Center-Right Dhuhr -> Right Reddish Sunset) -->
+              <svg class="sky-celestial sky-day" width="100%" height="100%" viewBox="0 0 390 250" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <radialGradient id="morningGlowM" cx="16%" cy="54%" r="48%">
+                    <stop offset="0%" stop-color="#FDE047" stop-opacity="0.34"/>
+                    <stop offset="55%" stop-color="#FACC15" stop-opacity="0.10"/>
+                    <stop offset="100%" stop-color="#144033" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="dayGlowM" cx="61%" cy="18%" r="42%">
+                    <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.30"/>
+                    <stop offset="55%" stop-color="#FDE68A" stop-opacity="0.09"/>
+                    <stop offset="100%" stop-color="#0E4436" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="duskGlowM" cx="85%" cy="56%" r="50%">
+                    <stop offset="0%" stop-color="#FB923C" stop-opacity="0.38"/>
+                    <stop offset="50%" stop-color="#EF4444" stop-opacity="0.16"/>
+                    <stop offset="100%" stop-color="#2B242B" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect class="glow-morning" width="390" height="250" fill="url(#morningGlowM)"/>
+                <rect class="glow-day" width="390" height="250" fill="url(#dayGlowM)"/>
+                <rect class="glow-dusk" width="390" height="250" fill="url(#duskGlowM)"/>
+                <!-- Subtle dashed solar arc path -->
+                <path d="M 48 124 Q 210 -8 346 126" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1" stroke-dasharray="3 4"/>
+                <g class="sun-mover-m">
+                  <g class="day-sun-orb">
+                    <circle class="sun-halo" cx="0" cy="0" r="28"/>
+                    <circle class="sun-core" cx="0" cy="0" r="14"/>
+                  </g>
+                </g>
+              </svg>
+
+              <!-- Low-Contrast Architectural Mosque Horizon -->
+              <svg class="mosque-silhouette" viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice">
+                <path fill="#03120E" opacity="0.45" d="M0 140v-32h24l8-14 8 14h28c4-18 18-30 36-30s32 12 36 30h45c6-22 24-36 46-36s40 14 46 36h42l10-18 10 18h61v32H0z"/>
+                <path fill="#020B09" d="M0 140v-22h22v-10l4-6 4 6v10h14V70l3-10 3-18 3 18 3 10v48h16c4-20 18-35 38-39v-7l2-8 2 8v7c20 4 34 19 38 39h14V86c3-11 12-19 23-21v-5l1.5-6 1.5 6v5c11 2 20 10 23 21v32h18c5-28 25-48 52-52V46l2.5-10 2.5 10v18c27 4 47 24 52 52h16V58l3.5-11 3.5-20 3.5 20 3.5 11v60h14v-12l4-7 4 7v12h12v22H0z"/>
+              </svg>
+            </div>
+
+            <!-- 54px Empty Status Bar Safe Area -->
+            <div class="status-bar" aria-hidden="true"></div>
+
+            <!-- Module 1: Location, Date & Prayer Header -->
+            <header class="prayer-header">
+              <div class="date-row">
+                <div class="date-info">
+                  <strong>শনি, ১৭ জুমাদাল আখিরাহ ১৪৪৮</strong>
+                  <span>28 Nov · ১৩ অগ্রহায়ণ ১৪৩৩</span>
+                </div>
+                <div class="header-actions">
+                  <button class="icon-btn" aria-label="শেয়ার করুন"><svg width="19" height="19"><use href="#ico-share"/></svg></button>
+                  <button class="icon-btn" data-open-alarm aria-label="নোটিফিকেশন ও অ্যালার্ম"><svg width="19" height="19"><use href="#ico-bell"/></svg></button>
+                </div>
+              </div>
+
+              <div class="waqt-block">
+                <div class="waqt-name" data-waqt-title>ইশা</div>
+                <div class="countdown-clock" data-countdown>08:38:57</div>
+                <div class="waqt-sub">শেষ হতে বাকি</div>
+              </div>
+
+              <div class="header-meta-bar">
+                <div class="hm-loc-row">
+                  <div class="loc-name">
+                    <svg width="16" height="16"><use href="#ico-pin"/></svg>
+                    <span>Durgapur, Netrokona</span>
+                  </div>
+                  <span class="loc-badge">জিপিএস সক্রিয়</span>
+                </div>
+                <div class="hm-sun-grid">
+                  <span class="sun-time-item">
+                    <svg width="17" height="17"><use href="#ico-sunrise"/></svg>
+                    <span>সূর্যোদয়: <strong>০৬:১৫</strong></span>
+                  </span>
+                  <span class="sun-time-item">
+                    <svg width="17" height="17"><use href="#ico-sunset"/></svg>
+                    <span>সূর্যাস্ত: <strong>০৫:০৮</strong></span>
+                  </span>
+                </div>
+              </div>
+            </header>
+          </div>
+
+          <!-- Compact Prayer Strip (Expandable to all 5 Waqts + Alarm & Calendar Bar) -->
+          <section class="prayer-strip" aria-label="নামাজের সময়সূচী">
+            <div class="all-done-pill" data-all-done>
+              <svg width="14" height="14"><use href="#ico-check"/></svg>
+              <span>আলহামদুলিল্লাহ, আজকের সব ওয়াক্ত আদায় হয়েছে</span>
+            </div>
+
+            <button class="prayer-strip-row extra-waqt" data-waqt-row="fajr" aria-pressed="false">
+              <span class="p-left"><svg width="18" height="18"><use href="#ico-sunrise"/></svg>ফজর</span>
+              <span class="p-right"><span class="p-time">০৪:৫৬ – ০৬:১৪</span><span class="p-check"><svg width="12" height="12"><use href="#ico-check"/></svg></span></span>
+            </button>
+
+            <button class="prayer-strip-row extra-waqt" data-waqt-row="dhuhr" aria-pressed="false">
+              <span class="p-left"><svg width="18" height="18"><use href="#ico-sun-zenith"/></svg><span data-dhuhr-label>যুহর</span></span>
+              <span class="p-right"><span class="p-time">১১:৪৬ – ০৩:২৭</span><span class="p-check"><svg width="12" height="12"><use href="#ico-check"/></svg></span></span>
+            </button>
+
+            <button class="prayer-strip-row extra-waqt" data-waqt-row="asr" aria-pressed="false">
+              <span class="p-left"><svg width="18" height="18"><use href="#ico-sun-zenith"/></svg><span data-asr-label>আসর</span></span>
+              <span class="p-right"><span class="p-time">০৩:২৮ – ০৫:০৭</span><span class="p-check"><svg width="12" height="12"><use href="#ico-check"/></svg></span></span>
+            </button>
+
+            <button class="prayer-strip-row extra-waqt" data-waqt-row="maghrib" aria-pressed="false">
+              <span class="p-left"><svg width="18" height="18"><use href="#ico-sunset"/></svg>মাগরিব</span>
+              <span class="p-right"><span class="p-time">০৫:০৮ – ০৬:২৬</span><span class="p-check"><svg width="12" height="12"><use href="#ico-check"/></svg></span></span>
+            </button>
+
+            <button class="prayer-strip-row active" data-waqt-row="isha" aria-pressed="false">
+              <span class="p-left"><svg width="18" height="18"><use href="#ico-crescent"/></svg><span data-isha-label>ইশা (চলমান)</span></span>
+              <span class="p-right"><span class="p-time">০৬:২৭ – ০৪:৫৬</span><span class="p-check"><svg width="12" height="12"><use href="#ico-check"/></svg></span></span>
+            </button>
+
+            <button class="prayer-strip-row next-waqt" data-waqt-row="next-fajr" aria-pressed="false">
+              <span class="p-left"><svg width="18" height="18"><use href="#ico-sunrise"/></svg>ফজর (পরবর্তী)</span>
+              <span class="p-right"><span class="p-time">০৪:৫৬ – ০৬:১৪</span><span class="p-check"><svg width="12" height="12"><use href="#ico-check"/></svg></span></span>
+            </button>
+
+            <div class="strip-footer">
+              <button class="strip-action-btn" data-open-alarm>
+                <svg width="17" height="17"><use href="#ico-bell"/></svg>
+                <span>অ্যালার্ম</span>
+              </button>
+              <button class="strip-action-btn" data-open-calendar>
+                <svg width="17" height="17"><use href="#ico-calendar"/></svg>
+                <span>ক্যালেন্ডার</span>
+              </button>
+              <button class="strip-expand" data-strip-toggle aria-expanded="false">
+                <span>৫ ওয়াক্ত</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- Module 9: Mandatory Non-Dismissible Event Banner (Visible in First Viewport) -->
+          <section class="event-banner" aria-label="ইভেন্ট ব্যানার">
+            <div class="eb-left">
+              <span class="eb-icon-box"><svg width="20" height="20"><use href="#ico-amal-star"/></svg></span>
+              <div class="eb-text">
+                <span class="eb-title">'লা ইলাহা ইল্লাল্লাহ' ক্যাম্পেইন</span>
+                <span class="eb-sub">আজই যোগ দিন এবং সম্মিলিত জিকিরে অংশ নিন</span>
+              </div>
+            </div>
+            <button class="eb-cta">যুক্ত হোন</button>
+          </section>
+
+          <!-- Module 8: Dismissible General Banner (visible without scrolling, stacked under Event Banner) -->
+          <div class="general-banner first-fold-banner" data-dismissible data-module="banners">
+            <span class="gb-icon-wrap"><svg width="19" height="19"><use href="#ico-info"/></svg></span>
+            <span class="gb-text">সঠিক আজান ও সাহরি-ইফতারের সময়ের জন্য লোকেশন চালু রাখুন।</span>
+            <button class="gb-close" aria-label="ব্যানার বন্ধ করুন">✕</button>
+          </div>
+
+          <!-- Scrollable Content Flow (Zones B–F) -->
+          <main class="content-flow">
+
+            <!-- Module 5: Daily Amal Tracker -->
+            <section data-module="amal" aria-label="আজকের আমল">
+              <div class="section-header">
+                <h2 class="s-title">
+                  <svg width="18" height="18"><use href="#ico-amal-star"/></svg>
+                  <span>আজকের আমল · <span data-amal-fraction>২/৫</span></span>
+                </h2>
+                <button class="s-link" data-open-modules>কাস্টমাইজ</button>
+              </div>
+              <div class="card amal-tracker">
+                <div class="amal-congrats">
+                  <svg width="18" height="18"><use href="#ico-check"/></svg>
+                  <span>মাশাআল্লাহ! আজকের সব নেক আমল পূর্ণ হয়েছে।</span>
+                </div>
+                <div class="progress-row">
+                  <span class="progress-label" data-amal-status>২টি সম্পন্ন · ৩টি বাকি</span>
+                  <span class="progress-count" data-amal-percent>40%</span>
+                </div>
+                <div class="progress-bar-track"><div class="progress-bar-fill" data-amal-bar></div></div>
+                <div class="amal-headline">বাকি আমলগুলো এবার শেষ করা যাক!</div>
+                <div class="amal-sub">প্রতিদিনের ছোট আমলই আখিরাতের বড় সঞ্চয়। পরেরটি শুরু করি?</div>
+                <div class="amal-icons">
+                  <button class="amal-item done" aria-pressed="true" data-goal="০/১">
+                    <span class="amal-circle">
+                      <svg width="20" height="20"><use href="#ico-quran"/></svg>
+                      <span class="amal-check-badge"><svg width="10" height="10"><use href="#ico-check"/></svg></span>
+                    </span>
+                    <span class="amal-label">কুরআন</span>
+                    <span class="amal-count">শেষ</span>
+                  </button>
+                  <button class="amal-item done" aria-pressed="true" data-goal="০/১">
+                    <span class="amal-circle">
+                      <svg width="20" height="20"><use href="#ico-book-mark"/></svg>
+                      <span class="amal-check-badge"><svg width="10" height="10"><use href="#ico-check"/></svg></span>
+                    </span>
+                    <span class="amal-label">হাদিস</span>
+                    <span class="amal-count">শেষ</span>
+                  </button>
+                  <button class="amal-item" aria-pressed="false" data-goal="০/৫">
+                    <span class="amal-circle">
+                      <svg width="20" height="20"><use href="#ico-salawat"/></svg>
+                      <span class="amal-check-badge"><svg width="10" height="10"><use href="#ico-check"/></svg></span>
+                    </span>
+                    <span class="amal-label">দরূদ</span>
+                    <span class="amal-count">০/৫</span>
+                  </button>
+                  <button class="amal-item" aria-pressed="false" data-goal="০/১০০">
+                    <span class="amal-circle">
+                      <svg width="20" height="20"><use href="#ico-dua"/></svg>
+                      <span class="amal-check-badge"><svg width="10" height="10"><use href="#ico-check"/></svg></span>
+                    </span>
+                    <span class="amal-label">ইস্তেগফার</span>
+                    <span class="amal-count">০/১০০</span>
+                  </button>
+                  <button class="amal-item" aria-pressed="false" data-goal="০/৩৩">
+                    <span class="amal-circle">
+                      <svg width="20" height="20"><use href="#ico-tasbih"/></svg>
+                      <span class="amal-check-badge"><svg width="10" height="10"><use href="#ico-check"/></svg></span>
+                    </span>
+                    <span class="amal-label">জিকির</span>
+                    <span class="amal-count">০/৩৩</span>
+                  </button>
+                </div>
+                <button class="btn-primary" data-amal-next>পরবর্তী আমল সম্পন্ন করি</button>
+              </div>
+            </section>
+
+            <!-- Module 4: Continue Reading Quran (Surah Ibrahim 14:11 Rule Compliant) -->
+            <section data-module="quran" aria-label="কুরআন পড়া চালিয়ে যান">
+              <div class="section-header">
+                <h2 class="s-title">
+                  <svg width="18" height="18"><use href="#ico-quran"/></svg>
+                  <span>কুরআন পড়া চালিয়ে যান</span>
+                </h2>
+              </div>
+              <div class="card quran-card">
+                <div class="quran-icon">
+                  <svg width="24" height="24"><use href="#ico-quran"/></svg>
+                </div>
+                <div class="quran-info">
+                  <div class="quran-surah">সূরা ইব্রাহীম</div>
+                  <div class="quran-ayah">আয়াত ১১ (১৪:১১) · সর্বশেষ পঠিত</div>
+                  <div class="quran-progress">প্রগতি: ১১ / ৫২ আয়াত</div>
+                </div>
+                <button class="btn-sm-primary">পড়ুন</button>
+              </div>
+            </section>
+
+            <!-- Module 6: Daily Dua & Hadith (Verbatim Official Ibn Majah 807 from Brief) -->
+            <section data-module="dua" aria-label="আজকের হাদিস ও দোয়া">
+              <div class="section-header">
+                <h2 class="s-title">
+                  <svg width="19" height="19"><use href="#ico-dua"/></svg>
+                  <span>আজকের হাদিস ও দোয়া</span>
+                </h2>
+                <button class="s-link">সব দোয়া</button>
+              </div>
+              <div class="card">
+                <div class="dua-occasion">নামাজ শুরু করার দোয়া · সুনানে ইবনে মাজাহ ৮০৭</div>
+                <div class="dua-arabic" lang="ar" dir="rtl">حَدَّثَنَا مُحَمَّدُ بْنُ بَشَّارٍ، حَدَّثَنَا مُحَمَّدُ بْنُ جَعْفَرٍ، حَدَّثَنَا شُعْبَةُ، عَنْ عَمْرِو بْنِ مُرَّةَ، عَنْ عَاصِمٍ الْعَنَزِيِّ، عَنِ ابْنِ جُبَيْرِ بْنِ مُطْعِمٍ، عَنْ أَبِيهِ، قَالَ رَأَيْتُ رَسُولَ اللَّهِ ـ صلى الله عليه وسلم ـ حِينَ دَخَلَ فِي الصَّلاَةِ قَالَ ‏ "‏ اللَّهُ أَكْبَرُ كَبِيرًا اللَّهُ أَكْبَرُ كَبِيرًا - ثَلاَثًا - الْحَمْدُ لِلَّهِ كَثِيرًا الْحَمْدُ لِلَّهِ كَثِيرًا - ثَلاَثًا - سُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلاً - ثَلاَثَ مَرَّاتٍ - اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الشَّيْطَانِ الرَّجِيمِ مِنْ هَمْزِهِ وَنَفْخِهِ وَنَفْثِهِ ‏"‏ ‏.‏ قَالَ عَمْرٌو هَمْزُهُ الْمُوتَةُ وَنَفْثُهُ الشِّعْرُ وَنَفْخُهُ الْكِبْرُ ‏.‏</div>
+                <div class="dua-translation">ইবনু জুবাইর ইবনু মুতইম (রহ.) তাঁর পিতা থেকে বর্ণনা করেন, তিনি বলেন: আমি রাসূলুল্লাহ (ﷺ)-কে নামাজ শুরু করার সময় বলতে দেখেছি: ‘আল্লাহু আকবার কাবীরা, আল্লাহু আকবার কাবীরা’ (আল্লাহ সর্বশ্রেষ্ঠ, অতি মহান) তিনবার; ‘আলহামদু লিল্লাহি কাসীরা, আলহামদু লিল্লাহি কাসীরা’ (আল্লাহর জন্য অসংখ্য প্রশংসা) তিনবার; ‘সুবহানাল্লাহি বুকরাতান ওয়া আসীলা’ (সকাল ও সন্ধ্যায় আল্লাহর পবিত্রতা ঘোষণা করছি) তিনবার; ‘আল্লাহুম্মা ইন্নী আঊযুবিকা মিনাশ-শাইতানির রাজীম, মিন হামযিহী ওয়া নাফখিহী ওয়া নাফসিহী’ (হে আল্লাহ, আমি বিতাড়িত শয়তান থেকে আপনার আশ্রয় প্রার্থনা করছি; তার উন্মাদনা, তার অহংকার ও তার কাব্য-প্ররোচনা থেকে)।</div>
+                <div class="dua-source">মান: হাসান (দারুসসালাম); সূত্র: সুনানে ইবনে মাজাহ, হাদিস ৮০৭; গ্রন্থে উল্লেখ: অধ্যায় ৫, হাদিস ৫; ইংরেজি অনুবাদ: খণ্ড ১, অধ্যায় ৫, হাদিস ৮০৭।</div>
+              </div>
+            </section>
+
+            <div class="zone-divider"></div>
+
+            <!-- Module 2: Fasting, Modernized Prohibited Times & Nafl Schedule -->
+            <section data-module="fasting" aria-label="সাহরি, ইফতার ও নামাজের সময়সূচি">
+              <div class="section-header">
+                <h2 class="s-title">
+                  <svg width="18" height="18"><use href="#ico-crescent"/></svg>
+                  <span>সাহরি ও ইফতার</span>
+                </h2>
+                <button class="s-link" data-nafl-toggle>নফল সময় দেখুন</button>
+              </div>
+              <div class="fasting-row">
+                <div class="fasting-cell">
+                  <span class="fc-icon"><svg width="20" height="20"><use href="#ico-crescent"/></svg></span>
+                  <div class="fc-body">
+                    <div class="fc-label">সাহরির শেষ</div>
+                    <div class="fc-time">০৪:৫৬</div>
+                    <div class="fc-countdown">৮ ঘণ্টা ৩৮ মি. বাকি</div>
+                  </div>
+                </div>
+                <div class="fasting-cell">
+                  <span class="fc-icon"><svg width="20" height="20"><use href="#ico-sunset"/></svg></span>
+                  <div class="fc-body">
+                    <div class="fc-label">ইফতার শুরু</div>
+                    <div class="fc-time">০৫:০৮</div>
+                    <div class="fc-countdown">আগামীকাল সন্ধ্যা</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Redesigned Modern Prohibited Prayer Times Card -->
+              <div class="makruh-card">
+                <div class="makruh-head">
+                  <div class="makruh-title">
+                    <span class="makruh-title-icon"><svg width="16" height="16"><use href="#ico-prohibited-time"/></svg></span>
+                    <span>সালাতের নিষিদ্ধ সময়</span>
+                  </div>
+                  <span class="makruh-status-pill">
+                    <span class="makruh-status-dot"></span>
+                    এখন নামাজ পড়া যাবে
+                  </span>
+                </div>
+                <div class="makruh-slots">
+                  <div class="makruh-slot">
+                    <span class="ms-icon"><svg width="18" height="18"><use href="#ico-sunrise"/></svg></span>
+                    <span class="ms-label">সূর্যোদয়</span>
+                    <span class="ms-sub">সকাল (১৫ মি.)</span>
+                    <span class="ms-time">০৬:১৫–০৬:৩০</span>
+                  </div>
+                  <div class="makruh-slot">
+                    <span class="ms-icon"><svg width="18" height="18"><use href="#ico-sun-zenith"/></svg></span>
+                    <span class="ms-label">দ্বিপ্রহর</span>
+                    <span class="ms-sub">যুহরের পূর্বে</span>
+                    <span class="ms-time">১১:৩৭–১১:৪৫</span>
+                  </div>
+                  <div class="makruh-slot">
+                    <span class="ms-icon"><svg width="18" height="18"><use href="#ico-sunset"/></svg></span>
+                    <span class="ms-label">সূর্যাস্ত</span>
+                    <span class="ms-sub">মাগরিবের পূর্বে</span>
+                    <span class="ms-time">০৪:৫৩–০৫:০৭</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Nafl Prayer Schedule -->
+              <div class="card nafl-block" data-nafl-card>
+                <div class="section-header" style="margin-bottom:4px;">
+                  <span class="s-title" style="font-size:calc(14px * var(--ts));">
+                    <svg width="17" height="17"><use href="#ico-mosque"/></svg>
+                    <span>নফল নামাজের উত্তম সময়</span>
+                  </span>
+                </div>
+                <div class="nafl-row"><span class="nr-name">ইশরাক ও চাশত (দুহা)</span><span class="nr-time">০৬:৩১ – ১১:৩৬</span></div>
+                <div class="nafl-row"><span class="nr-name">জাওয়াল শেষ</span><span class="nr-time">১১:৪৬</span></div>
+                <div class="nafl-row"><span class="nr-name">আওয়াবিন</span><span class="nr-time">মাগরিবের পর</span></div>
+                <div class="nafl-row"><span class="nr-name">তাহাজ্জুদ</span><span class="nr-time">মধ্যরাত – ০৪:৫৫</span></div>
+              </div>
+            </section>
+
+            <!-- Module 3: Qaza Prayer Tracker -->
+            <section data-module="qaza" aria-label="কাযা নামাজের হিসাব">
+              <div class="section-header">
+                <h2 class="s-title">
+                  <svg width="18" height="18"><use href="#ico-qaza"/></svg>
+                  <span>কাযা নামাজের হিসাব</span>
+                </h2>
+              </div>
+              <div class="card qaza-card" data-qaza-widget>
+                <div class="qaza-summary">
+                  <span class="qs-total" data-qaza-total>মোট বাকি: ৬ ওয়াক্ত</span>
+                  <button class="qs-edit" data-qaza-edit-toggle>হিসাব এডিট</button>
+                </div>
+                <div class="qaza-edit-panel" data-qaza-edit-panel>
+                  <span>পূর্বের মোট কাযা সংখ্যা আপডেট বা ডিফল্ট অবস্থায় ফিরিয়ে আনুন:</span>
+                  <div style="display:flex;gap:8px;">
+                    <button class="qs-edit" data-qaza-reset>ডিফল্ট রিসেট (৬ ওয়াক্ত)</button>
+                  </div>
+                </div>
+                <div class="qaza-row" data-count="3">
+                  <div class="qr-info"><span class="qr-name">ফজর</span><span class="qr-status">৩টি বাকি</span></div>
+                  <button class="qr-mark">আদায় করুন</button>
+                  <span class="qr-done-badge">০ বাকি</span>
+                </div>
+                <div class="qaza-row clear" data-count="0">
+                  <div class="qr-info"><span class="qr-name">যুহর</span><span class="qr-status">কোনো কাযা বাকি নেই</span></div>
+                  <button class="qr-mark">আদায় করুন</button>
+                  <span class="qr-done-badge">০ বাকি</span>
+                </div>
+                <div class="qaza-row" data-count="1">
+                  <div class="qr-info"><span class="qr-name">আসর</span><span class="qr-status">১টি বাকি</span></div>
+                  <button class="qr-mark">আদায় করুন</button>
+                  <span class="qr-done-badge">০ বাকি</span>
+                </div>
+                <div class="qaza-row clear" data-count="0">
+                  <div class="qr-info"><span class="qr-name">মাগরিব</span><span class="qr-status">কোনো কাযা বাকি নেই</span></div>
+                  <button class="qr-mark">আদায় করুন</button>
+                  <span class="qr-done-badge">০ বাকি</span>
+                </div>
+                <div class="qaza-row" data-count="2">
+                  <div class="qr-info"><span class="qr-name">ইশা</span><span class="qr-status">২টি বাকি</span></div>
+                  <button class="qr-mark">আদায় করুন</button>
+                  <span class="qr-done-badge">০ বাকি</span>
+                </div>
+              </div>
+            </section>
+
+            <div class="zone-divider"></div>
+
+            <!-- Module 7: Quick Shortcuts + More Drawer + Tasbih Micro-Interaction -->
+            <section data-module="shortcuts" aria-label="শীর্ষ ফিচার">
+              <div class="section-header">
+                <h2 class="s-title">
+                  <svg width="18" height="18"><use href="#ico-apps"/></svg>
+                  <span>শীর্ষ ফিচার</span>
+                </h2>
+                <button class="s-link" data-open-more>আরও দেখুন</button>
+              </div>
+              <div class="shortcuts-card">
+                <div class="shortcuts-grid">
+                  <button class="shortcut-item"><span class="sc-icon"><svg width="24" height="24"><use href="#ico-tracker"/></svg></span><span class="sc-label">ট্র্যাকার</span></button>
+                  <button class="shortcut-item"><span class="sc-icon"><svg width="24" height="24"><use href="#ico-quran"/></svg></span><span class="sc-label">কুরআন</span></button>
+                  <button class="shortcut-item"><span class="sc-icon"><svg width="24" height="24"><use href="#ico-qibla"/></svg></span><span class="sc-label">ক্বিবলা</span></button>
+                  <button class="shortcut-item"><span class="sc-icon"><svg width="24" height="24"><use href="#ico-ruqyah"/></svg></span><span class="sc-label">রুকইয়াহ</span></button>
+                  <button class="shortcut-item"><span class="sc-icon"><svg width="24" height="24"><use href="#ico-tilawat"/></svg></span><span class="sc-label">তিলাওয়াত</span></button>
+                  <button class="shortcut-item"><span class="sc-icon"><svg width="24" height="24"><use href="#ico-book-mark"/></svg></span><span class="sc-label">তাফসীর</span></button>
+                  <button class="shortcut-item"><span class="sc-icon"><svg width="24" height="24"><use href="#ico-islamic-star"/></svg></span><span class="sc-label">৯৯ নাম</span></button>
+                  <button class="shortcut-item" data-open-tasbih><span class="sc-icon"><svg width="24" height="24"><use href="#ico-tasbih"/></svg></span><span class="sc-label">তাসবিহ</span></button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Module 10: Promotional Banner (Free users only) -->
+            <div class="banner-stack" data-module="promo">
+              <div class="promo-banner promo-surface">
+                <div class="pb-icon"><svg width="20" height="20"><use href="#ico-crown"/></svg></div>
+                <div class="pb-text">
+                  <div class="pb-title">প্রিমিয়ামে আপগ্রেড করুন</div>
+                  <div class="pb-sub">বিজ্ঞাপনমুক্ত শান্ত অভিজ্ঞতা · ৳৯৯/মাস</div>
+                </div>
+                <button class="pb-cta">আপগ্রেড</button>
+              </div>
+            </div>
+
+            <!-- Module 11: Featured Items & Announcements -->
+            <section data-module="featured" aria-label="বিশেষ ঘোষণা">
+              <div class="section-header">
+                <h2 class="s-title">
+                  <svg width="18" height="18"><use href="#ico-mosque"/></svg>
+                  <span>বিশেষ আয়োজন ও ঘোষণা</span>
+                </h2>
+              </div>
+              <div class="featured-grid">
+                <button class="featured-card" data-open-calendar>
+                  <div class="fc-head">
+                    <svg width="19" height="19"><use href="#ico-crescent"/></svg>
+                    <span class="fc-title">রমজান প্রস্তুতি প্ল্যান</span>
+                  </div>
+                  <span class="fc-desc">রমজানের আগেই ১৫টি সুন্নাহ অভ্যাসে যুক্ত হোন</span>
+                </button>
+                <button class="featured-card" data-open-tasbih>
+                  <div class="fc-head">
+                    <svg width="19" height="19"><use href="#ico-tasbih"/></svg>
+                    <span class="fc-title">দৈনিক তাসবিহ চ্যালেঞ্জ</span>
+                  </div>
+                  <span class="fc-desc">প্রতি ওয়াক্তের পর ৩৩ বার তাসবিহ গণনা করুন</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Ad Placement #2: In-Content Banner (320 × 100) -->
+            <div class="ad-block ad-surface" style="height:100px;" aria-label="বিজ্ঞাপন">
+              <span class="ad-tag">বিজ্ঞাপন</span>
+              <span>320 × 100 · In-Content Banner</span>
+            </div>
+
+            <div class="zone-divider"></div>
+
+            <!-- Module 12: Event Countdown -->
+            <section data-module="countdown" aria-label="রমজান কাউন্টডাউন">
+              <div class="section-header">
+                <h2 class="s-title">
+                  <svg width="18" height="18"><use href="#ico-calendar"/></svg>
+                  <span>পবিত্র রমজান ১৪৪৮</span>
+                </h2>
+              </div>
+              <div class="countdown-card">
+                <div class="cc-title">রমজানুল মোবারক শুরু হতে বাকি</div>
+                <div class="countdown-digits">
+                  <div class="countdown-unit"><div class="cd-num">৭১</div><div class="cd-label">দিন</div></div>
+                  <div class="countdown-unit"><div class="cd-num">২১</div><div class="cd-label">ঘণ্টা</div></div>
+                  <div class="countdown-unit"><div class="cd-num">২৭</div><div class="cd-label">মিনিট</div></div>
+                  <div class="countdown-unit"><div class="cd-num">৫৬</div><div class="cd-label">সেকেন্ড</div></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Module 13: Asmaul Husna (Tap to cycle names) -->
+            <section data-module="asmaul" aria-label="আসমাউল হুসনা">
+              <div class="section-header">
+                <h2 class="s-title">
+                  <svg width="18" height="18"><use href="#ico-islamic-star"/></svg>
+                  <span>আসমাউল হুসনা</span>
+                </h2>
+                <button class="s-link" data-asmaul-next>পরবর্তী নাম</button>
+              </div>
+              <div class="card asmaul-card" data-asmaul-card>
+                <div class="asmaul-arabic" data-asmaul-ar>الرَّحْمَٰنُ</div>
+                <div class="asmaul-en" data-asmaul-en>Ar-Rahman</div>
+                <div class="asmaul-bn" data-asmaul-bn>পরম করুণাময়, অসীম দয়ালু</div>
+                <div class="asmaul-num" data-asmaul-idx>১ / ৯৯ · ট্যাপ করে পরবর্তী নাম দেখুন</div>
+              </div>
+            </section>
+
+            <!-- Module 14: Image Card (Exact Official Surah Ibrahim 14:11 from muslimsday.com/bn/quran/14) -->
+            <section data-module="ayah" aria-label="আজকের আয়াত">
+              <div class="section-header">
+                <h2 class="s-title">
+                  <svg width="18" height="18"><use href="#ico-quran"/></svg>
+                  <span>আজকের আয়াত</span>
+                </h2>
+              </div>
+              <div class="image-card">
+                <div class="ic-top">
+                  <span class="ic-badge"><svg width="14" height="14"><use href="#ico-quran"/></svg>সূরা ইব্রাহীম · ১৪:১১</span>
+                  <span style="color:#CBE3D8;"><svg width="18" height="18"><use href="#ico-share"/></svg></span>
+                </div>
+                <p class="ic-arabic" lang="ar" dir="rtl">قَالَتْ لَهُمْ رُسُلُهُمْ اِنْ نَّحْنُ اِلَّا بَشَرٌ مِّثْلُكُمْ وَلٰكِنَّ اللّٰهَ یَمُنُّ عَلٰی مَنْ یَّشَآءُ مِنْ عِبَادِهٖ ؕ وَمَا كَانَ لَنَاۤ اَنْ نَّاْتِیَكُمْ بِسُلْطٰنٍ اِلَّا بِاِذْنِ اللّٰهِ ؕ وَعَلَی اللّٰهِ فَلْیَتَوَكَّلِ الْمُؤْمِنُوْنَ ۝١١</p>
+                <p class="ic-bn">এদের রাসূলগণ এদেরকে বলত, ‘সত্য বটে, আমরা তোমাদের মত মানুষই কিন্তু আল্লাহ্ তাঁর বান্দাদের মধ্যে যাকে ইচ্ছা অনুগ্রহ করেন। আল্লাহ্ র অনুমতি ব্যতীত তোমাদের নিকট প্রমাণ উপস্থিত করা আমাদের কাজ নয়। আল্লাহ্ র ওপরই মু’মিনগণের নির্ভর করা উচিত।’</p>
+                <div class="ic-footer">
+                  <span>তাফসীর ও পূর্ণ সূরা পড়ুন</span>
+                  <span>→</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Ad Placement #3: Large Banner (300 × 250) -->
+            <div class="ad-block ad-surface" style="height:250px;width:300px;max-width:100%;margin:0 auto;" aria-label="বিজ্ঞাপন">
+              <span class="ad-tag">বিজ্ঞাপন</span>
+              <span>300 × 250 · Large Banner</span>
+            </div>
+
+            <div class="zone-divider"></div>
+
+            <!-- Module 16: Tools & Growth (Referral Tracker) -->
+            <section data-module="referral" aria-label="মুসলিমস ডে ছড়িয়ে দিন">
+              <div class="section-header">
+                <h2 class="s-title">
+                  <svg width="18" height="18"><use href="#ico-share"/></svg>
+                  <span>মুসলিমস ডে ছড়িয়ে দিন</span>
+                </h2>
+              </div>
+              <div class="card referral-card">
+                <div class="rc-stats">
+                  <div class="rc-stat-box">
+                    <div class="rc-count" data-ref-clicks>১২</div>
+                    <div class="rc-label">লিংক ক্লিক</div>
+                  </div>
+                  <div class="rc-stat-box">
+                    <div class="rc-count">৪</div>
+                    <div class="rc-label">সফল ইনস্টল</div>
+                  </div>
+                </div>
+                <button class="btn-primary" data-ref-share>
+                  <svg width="18" height="18"><use href="#ico-share"/></svg>
+                  <span>রেফারেল লিংক শেয়ার করুন</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Module 15: Content Feed (Mahfil Video + Native Ad #4 + Blog) -->
+            <section data-module="feed" aria-label="ভিডিও ও নিবন্ধ" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="section-header" style="margin-bottom:0;">
+                <h2 class="s-title">
+                  <svg width="18" height="18"><use href="#ico-video"/></svg>
+                  <span>মাহফিল ভিডিও ও ব্লগ</span>
+                </h2>
+              </div>
+
+              <article class="feed-card">
+                <div class="feed-thumb">
+                  <button class="feed-play-btn" aria-label="ভিডিও চালান">
+                    <svg width="22" height="22"><use href="#ico-video"/></svg>
+                  </button>
+                  <span class="feed-duration">18:42</span>
+                </div>
+                <div class="feed-info">
+                  <div class="feed-channel">
+                    <span class="channel-avatar">M</span>
+                    <span class="channel-name">Mahfil · ১.২ হাজার বার দেখা হয়েছে</span>
+                  </div>
+                  <div class="feed-title">তাওয়াক্কুল ও মুমিনের ভরসা: সূরা ইব্রাহীম (১৪:১১)-এর আলোকে জীবনযাপন</div>
+                </div>
+              </article>
+
+              <!-- Ad Placement #4: Native Ad inside Content Feed -->
+              <div class="native-ad ad-surface">
+                <div class="na-header">
+                  <span class="ad-tag">বিজ্ঞাপন · স্পনসর্ড</span>
+                </div>
+                <div class="na-thumb">Native Ad · 16:9 Media</div>
+                <div class="na-info">
+                  <div class="na-title">মুসলিমস ডে প্রিমিয়াম: বিজ্ঞাপনমুক্ত কুরআন ও দোয়া</div>
+                  <button class="btn-sm-primary">জানুন</button>
+                </div>
+              </div>
+
+              <article class="article-card">
+                <div class="article-thumb">
+                  <svg width="26" height="26"><use href="#ico-book-mark"/></svg>
+                </div>
+                <div class="article-info">
+                  <span class="article-tag">মুসলিমস ডে ব্লগ · হিকমাহ</span>
+                  <div class="article-title">প্রতিদিন গতকালের চেয়ে উত্তম মুসলিম হওয়ার ৫টি সহজ পদক্ষেপ</div>
+                </div>
+              </article>
+            </section>
+
+          </main>
+
+          <!-- Ad Placement #1: Sticky Bottom Banner (320 × 50) directly above bottom nav -->
+          <div class="sticky-ad ad-surface" aria-label="বিজ্ঞাপন">
+            <span class="ad-tag">Ad</span>
+            <span>320 × 50 · Sticky Bottom Banner</span>
+          </div>
+
+          <!-- Bottom Navigation (Unified Modern Flaticon-grade Icons) -->
+          <nav class="bottom-nav" aria-label="প্রধান নেভিগেশন">
+            <button class="nav-item active" aria-current="page">
+              <svg width="22" height="22"><use href="#ico-home"/></svg>
+              <span>হোম</span>
+            </button>
+            <button class="nav-item" data-open-more>
+              <svg width="22" height="22"><use href="#ico-apps"/></svg>
+              <span>ফিচার্স</span>
+            </button>
+            <button class="nav-item">
+              <svg width="22" height="22"><use href="#ico-quran"/></svg>
+              <span>কুরআন</span>
+            </button>
+            <button class="nav-item">
+              <svg width="23" height="23"><use href="#ico-dua"/></svg>
+              <span>দোয়া</span>
+            </button>
+            <button class="nav-item" data-open-more>
+              <svg width="22" height="22"><use href="#ico-more"/></svg>
+              <span>আরও</span>
+            </button>
+          </nav>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         TABLET SHELL (800 × 1280 Portrait · 2-Column Dedicated Grid)
+    ═══════════════════════════════════════════════════════════ -->
+    <div class="device-wrapper" id="tablet-wrapper">
+      <span class="device-caption">Tablet Home Screen (800 × 1280 px Portrait · 2-Column Grid)</span>
+      <div class="tablet-shell">
+        <div class="tablet-screen">
+
+          <!-- Dynamic High-Contrast Day/Night Mosque Header (Tablet) -->
+          <div class="hero-sky">
+            <div class="mosque-scene" aria-hidden="true">
+              <svg class="sky-celestial sky-night" width="100%" height="100%" viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice">
+                <g fill="#FFFFFF">
+                  <circle class="star-1" cx="56" cy="34" r="1.3"/>
+                  <circle class="star-2" cx="148" cy="22" r="1.1"/>
+                  <circle class="star-3" cx="235" cy="46" r="1.4"/>
+                  <circle class="star-1" cx="320" cy="26" r="1.2"/>
+                  <circle class="star-2" cx="460" cy="30" r="1.3"/>
+                  <circle class="star-3" cx="620" cy="24" r="1.2"/>
+                  <circle class="star-1" cx="735" cy="44" r="1.3"/>
+                </g>
+                <path d="M372 24a14 14 0 1 1-12.6 20A11.2 11.2 0 0 0 372 24z" fill="#FDE68A" opacity="0.26"/>
+              </svg>
+
+              <svg class="sky-celestial sky-day" width="100%" height="100%" viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <radialGradient id="morningGlowT" cx="15%" cy="54%" r="42%">
+                    <stop offset="0%" stop-color="#FDE047" stop-opacity="0.34"/>
+                    <stop offset="55%" stop-color="#FACC15" stop-opacity="0.10"/>
+                    <stop offset="100%" stop-color="#144033" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="dayGlowT" cx="58.5%" cy="17%" r="36%">
+                    <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.28"/>
+                    <stop offset="55%" stop-color="#FDE68A" stop-opacity="0.08"/>
+                    <stop offset="100%" stop-color="#0E4436" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="duskGlowT" cx="86%" cy="56%" r="44%">
+                    <stop offset="0%" stop-color="#FB923C" stop-opacity="0.38"/>
+                    <stop offset="50%" stop-color="#EF4444" stop-opacity="0.16"/>
+                    <stop offset="100%" stop-color="#2B242B" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect class="glow-morning" width="800" height="260" fill="url(#morningGlowT)"/>
+                <rect class="glow-day" width="800" height="260" fill="url(#dayGlowT)"/>
+                <rect class="glow-dusk" width="800" height="260" fill="url(#duskGlowT)"/>
+                <path d="M 92 132 Q 430 -10 718 134" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1.2" stroke-dasharray="4 5"/>
+                <g class="sun-mover-t">
+                  <g class="day-sun-orb">
+                    <circle class="sun-halo" cx="0" cy="0" r="32"/>
+                    <circle class="sun-core" cx="0" cy="0" r="16"/>
+                  </g>
+                </g>
+              </svg>
+
+              <svg class="mosque-silhouette" viewBox="0 0 800 150" preserveAspectRatio="xMidYMax slice">
+                <path fill="#03120E" opacity="0.45" d="M0 150v-34h48l12-18 12 18h54c6-20 24-34 46-34s40 14 46 34h76c8-26 30-42 58-42s50 16 58 42h68c5-18 20-30 38-30s33 12 38 30h82l14-20 14 20h136v34H0z"/>
+                <path fill="#020B09" d="M0 150v-24h36v-12l5-8 5 8v12h24V72l4-11 4-20 4 20 4 11v54h26c6-24 24-40 48-44v-8l2.5-9 2.5 9v8c24 4 42 20 48 44h22V90c4-13 15-22 28-24v-6l2-7 2 7v6c13 2 24 11 28 24v36h28c7-32 32-54 64-58V48l3-12 3 12v20c32 4 57 26 64 58h24V60l4-12 4-22 4 22 4 12v66h28c5-20 21-34 42-37v-6l2-8 2 8v6c21 3 37 17 42 37h26V76l3.5-10 3.5-18 3.5 18 3.5 10v50h38v24H0z"/>
+              </svg>
+            </div>
+
+            <div class="status-bar" aria-hidden="true"></div>
+
+            <div class="tab-top-band">
+              <header class="prayer-header">
+                <div class="date-row">
+                  <div class="date-info">
+                    <strong>শনি, ১৭ জুমাদাল আখিরাহ ১৪৪৮</strong>
+                    <span>28 Nov · ১৩ অগ্রহায়ণ ১৪৩৩</span>
+                  </div>
+                  <div class="header-actions">
+                    <button class="icon-btn" aria-label="শেয়ার করুন"><svg width="19" height="19"><use href="#ico-share"/></svg></button>
+                    <button class="icon-btn" data-open-alarm aria-label="নোটিফিকেশন ও অ্যালার্ম"><svg width="19" height="19"><use href="#ico-bell"/></svg></button>
+                  </div>
+                </div>
+                <div class="waqt-block">
+                  <div class="waqt-name" data-waqt-title>ইশা</div>
+                  <div class="countdown-clock" data-countdown>08:38:57</div>
+                  <div class="waqt-sub">শেষ হতে বাকি</div>
+                </div>
+                <div class="header-meta-bar">
+                  <div class="hm-loc-row">
+                    <div class="loc-name">
+                      <svg width="16" height="16"><use href="#ico-pin"/></svg>
+                      <span>Durgapur, Netrokona</span>
+                    </div>
+                    <span class="loc-badge">জিপিএস সক্রিয়</span>
+                  </div>
+                  <div class="hm-sun-grid">
+                    <span class="sun-time-item">
+                      <svg width="17" height="17"><use href="#ico-sunrise"/></svg>
+                      <span>সূর্যোদয়: <strong>০৬:১৫</strong></span>
+                    </span>
+                    <span class="sun-time-item">
+                      <svg width="17" height="17"><use href="#ico-sunset"/></svg>
+                      <span>সূর্যাস্ত: <strong>০৫:০৮</strong></span>
+                    </span>
+                  </div>
+                </div>
+              </header>
+
+              <section class="prayer-strip" aria-label="নামাজের সময়সূচী">
+                <div class="all-done-pill" data-all-done>
+                  <svg width="14" height="14"><use href="#ico-check"/></svg>
+                  <span>আলহামদুলিল্লাহ, আজকের সব ওয়াক্ত আদায় হয়েছে</span>
+                </div>
+                <button class="prayer-strip-row extra-waqt" data-waqt-row="fajr" aria-pressed="false">
+                  <span class="p-left"><svg width="18" height="18"><use href="#ico-sunrise"/></svg>ফজর</span>
+                  <span class="p-right"><span class="p-time">০৪:৫৬ – ০৬:১৪</span><span class="p-check"><svg width="12" height="12"><use href="#ico-check"/></svg></span></span>
+                </button>
+                <button class="prayer-strip-row extra-waqt" data-waqt-row="dhuhr" aria-pressed="false">
+                  <span class="p-left"><svg width="18" height="18"><use href="#ico-sun-zenith"/></svg><span data-dhuhr-label>যুহর</span></span>
+                  <span class="p-right"><span class="p-time">১১:৪৬ – ০৩:২৭</span><span class="p-check"><svg width="12" height="12"><use href="#ico-check"/></svg></span></span>
+                </button>
+                <button class="prayer-strip-row extra-waqt" data-waqt-row="asr" aria-pressed="false">
+                  <span class="p-left"><svg width="18" height="18"><use href="#ico-sun-zenith"/></svg><span data-asr-label>আসর</span></span>
+                  <span class="p-right"><span class="p-time">০৩:২৮ – ০৫:০৭</span><span class="p-check"><svg width="12" height="12"><use href="#ico-check"/></svg></span></span>
+                </button>
+                <button class="prayer-strip-row extra-waqt" data-waqt-row="maghrib" aria-pressed="false">
+                  <span class="p-left"><svg width="18" height="18"><use href="#ico-sunset"/></svg>মাগরিব</span>
+                  <span class="p-right"><span class="p-time">০৫:০৮ – ০৬:২৬</span><span class="p-check"><svg width="12" height="12"><use href="#ico-check"/></svg></span></span>
+                </button>
+                <button class="prayer-strip-row active" data-waqt-row="isha" aria-pressed="false">
+                  <span class="p-left"><svg width="18" height="18"><use href="#ico-crescent"/></svg><span data-isha-label>ইশা (চলমান)</span></span>
+                  <span class="p-right"><span class="p-time">০৬:২৭ – ০৪:৫৬</span><span class="p-check"><svg width="12" height="12"><use href="#ico-check"/></svg></span></span>
+                </button>
+                <button class="prayer-strip-row next-waqt" data-waqt-row="next-fajr" aria-pressed="false">
+                  <span class="p-left"><svg width="18" height="18"><use href="#ico-sunrise"/></svg>ফজর (পরবর্তী)</span>
+                  <span class="p-right"><span class="p-time">০৪:৫৬ – ০৬:১৪</span><span class="p-check"><svg width="12" height="12"><use href="#ico-check"/></svg></span></span>
+                </button>
+                <div class="strip-footer">
+                  <button class="strip-action-btn" data-open-alarm>
+                    <svg width="17" height="17"><use href="#ico-bell"/></svg>
+                    <span>অ্যালার্ম</span>
+                  </button>
+                  <button class="strip-action-btn" data-open-calendar>
+                    <svg width="17" height="17"><use href="#ico-calendar"/></svg>
+                    <span>ক্যালেন্ডার</span>
+                  </button>
+                  <button class="strip-expand" data-strip-toggle aria-expanded="false">
+                    <span>৫ ওয়াক্ত</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- Tablet Upper-Only Curved Sheet (Mirrors Mobile Curve + First-Fold Event & General Banners) -->
+          <div class="tab-surface-sheet">
+            <div class="tab-top-banners">
+              <section class="event-banner" aria-label="ইভেন্ট ব্যানার">
+                <div class="eb-left">
+                  <span class="eb-icon-box"><svg width="20" height="20"><use href="#ico-amal-star"/></svg></span>
+                  <div class="eb-text">
+                    <span class="eb-title">'লা ইলাহা ইল্লাল্লাহ' ক্যাম্পেইন</span>
+                    <span class="eb-sub">আজই যোগ দিন এবং সম্মিলিত জিকিরে অংশ নিন</span>
+                  </div>
+                </div>
+                <button class="eb-cta">যুক্ত হোন</button>
+              </section>
+
+              <div class="general-banner" data-dismissible data-module="banners">
+                <span class="gb-icon-wrap"><svg width="19" height="19"><use href="#ico-info"/></svg></span>
+                <span class="gb-text">সঠিক আজান ও সাহরি-ইফতারের সময়ের জন্য লোকেশন চালু রাখুন।</span>
+                <button class="gb-close" aria-label="ব্যানার বন্ধ করুন">✕</button>
+              </div>
+            </div>
+
+            <main class="tab-content-flow">
+            <!-- Row 1: Amal Tracker + Quran/Dua -->
+            <div class="tab-grid-2">
+              <section data-module="amal">
+                <div class="section-header">
+                  <h2 class="s-title"><svg width="18" height="18"><use href="#ico-amal-star"/></svg><span>আজকের আমল · <span data-amal-fraction>২/৫</span></span></h2>
+                  <button class="s-link" data-open-modules>কাস্টমাইজ</button>
+                </div>
+                <div class="card amal-tracker">
+                  <div class="amal-congrats"><svg width="18" height="18"><use href="#ico-check"/></svg><span>মাশাআল্লাহ! আজকের সব নেক আমল পূর্ণ হয়েছে।</span></div>
+                  <div class="progress-row"><span class="progress-label" data-amal-status>২টি সম্পন্ন · ৩টি বাকি</span><span class="progress-count" data-amal-percent>40%</span></div>
+                  <div class="progress-bar-track"><div class="progress-bar-fill" data-amal-bar></div></div>
+                  <div class="amal-headline">বাকি আমলগুলো এবার শেষ করা যাক!</div>
+                  <div class="amal-sub">প্রতিদিনের ছোট আমলই আখিরাতের বড় সঞ্চয়। পরেরটি শুরু করি?</div>
+                  <div class="amal-icons">
+                    <button class="amal-item done" aria-pressed="true" data-goal="০/১">
+                      <span class="amal-circle"><svg width="20" height="20"><use href="#ico-quran"/></svg><span class="amal-check-badge"><svg width="10" height="10"><use href="#ico-check"/></svg></span></span>
+                      <span class="amal-label">কুরআন</span><span class="amal-count">শেষ</span>
+                    </button>
+                    <button class="amal-item done" aria-pressed="true" data-goal="০/১">
+                      <span class="amal-circle"><svg width="20" height="20"><use href="#ico-book-mark"/></svg><span class="amal-check-badge"><svg width="10" height="10"><use href="#ico-check"/></svg></span></span>
+                      <span class="amal-label">হাদিস</span><span class="amal-count">শেষ</span>
+                    </button>
+                    <button class="amal-item" aria-pressed="false" data-goal="০/৫">
+                      <span class="amal-circle"><svg width="20" height="20"><use href="#ico-salawat"/></svg><span class="amal-check-badge"><svg width="10" height="10"><use href="#ico-check"/></svg></span></span>
+                      <span class="amal-label">দরূদ</span><span class="amal-count">০/৫</span>
+                    </button>
+                    <button class="amal-item" aria-pressed="false" data-goal="০/১০০">
+                      <span class="amal-circle"><svg width="20" height="20"><use href="#ico-dua"/></svg><span class="amal-check-badge"><svg width="10" height="10"><use href="#ico-check"/></svg></span></span>
+                      <span class="amal-label">ইস্তেগফার</span><span class="amal-count">০/১০০</span>
+                    </button>
+                    <button class="amal-item" aria-pressed="false" data-goal="০/৩৩">
+                      <span class="amal-circle"><svg width="20" height="20"><use href="#ico-tasbih"/></svg><span class="amal-check-badge"><svg width="10" height="10"><use href="#ico-check"/></svg></span></span>
+                      <span class="amal-label">জিকির</span><span class="amal-count">০/৩৩</span>
+                    </button>
+                  </div>
+                  <button class="btn-primary" data-amal-next>পরবর্তী আমল সম্পন্ন করি</button>
+                </div>
+              </section>
+
+              <div style="display:flex;flex-direction:column;gap:16px;">
+                <section data-module="quran">
+                  <div class="section-header"><h2 class="s-title"><svg width="18" height="18"><use href="#ico-quran"/></svg><span>কুরআন পড়া চালিয়ে যান</span></h2></div>
+                  <div class="card quran-card">
+                    <div class="quran-icon"><svg width="24" height="24"><use href="#ico-quran"/></svg></div>
+                    <div class="quran-info">
+                      <div class="quran-surah">সূরা ইব্রাহীম</div>
+                      <div class="quran-ayah">আয়াত ১১ (১৪:১১) · সর্বশেষ পঠিত</div>
+                      <div class="quran-progress">প্রগতি: ১১ / ৫২ আয়াত</div>
+                    </div>
+                    <button class="btn-sm-primary">পড়ুন</button>
+                  </div>
+                </section>
+
+                <section data-module="dua">
+                  <div class="section-header"><h2 class="s-title"><svg width="19" height="19"><use href="#ico-dua"/></svg><span>আজকের হাদিস ও দোয়া</span></h2><button class="s-link">সব দোয়া</button></div>
+                  <div class="card">
+                    <div class="dua-occasion">নামাজ শুরু করার দোয়া · সুনানে ইবনে মাজাহ ৮০৭</div>
+                    <div class="dua-arabic" lang="ar" dir="rtl" style="font-size:calc(18px * var(--ts));">حَدَّثَنَا مُحَمَّدُ بْنُ بَشَّارٍ، حَدَّثَنَا مُحَمَّدُ بْنُ جَعْفَرٍ، حَدَّثَنَا شُعْبَةُ، عَنْ عَمْرِو بْنِ مُرَّةَ، عَنْ عَاصِمٍ الْعَنَزِيِّ، عَنِ ابْنِ جُبَيْرِ بْنِ مُطْعِمٍ، عَنْ أَبِيهِ، قَالَ رَأَيْتُ رَسُولَ اللَّهِ ـ صلى الله عليه وسلم ـ حِينَ دَخَلَ فِي الصَّلاَةِ قَالَ ‏ "‏ اللَّهُ أَكْبَرُ كَبِيرًا اللَّهُ أَكْبَرُ كَبِيرًا - ثَلاَثًا - الْحَمْدُ لِلَّهِ كَثِيرًا الْحَمْدُ لِلَّهِ كَثِيرًا - ثَلاَثًا - سُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلاً - ثَلاَثَ مَرَّاتٍ - اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الشَّيْطَانِ الرَّجِيمِ مِنْ هَمْزِهِ وَنَفْخِهِ وَنَفْثِهِ ‏"‏ ‏.‏ قَالَ عَمْرٌو هَمْزُهُ الْمُوتَةُ وَنَفْثُهُ الشِّعْرُ وَنَفْخُهُ الْكِبْرُ ‏.‏</div>
+                    <div class="dua-translation" style="font-size:calc(13px * var(--ts));">ইবনু জুবাইর ইবনু মুতইম (রহ.) তাঁর পিতা থেকে বর্ণনা করেন: রাসূলুল্লাহ (ﷺ) নামাজ শুরু করার সময় তিনবার ‘আল্লাহু আকবার কাবীরা’, তিনবার ‘আলহামদু লিল্লাহি কাসীরা’, তিনবার ‘সুবহানাল্লাহি বুকরাতান ওয়া আসীলা’ এবং বিতাড়িত শয়তানের উন্মাদনা, অহংকার ও কাব্য-প্ররোচনা থেকে আশ্রয় প্রার্থনা করতেন।</div>
+                    <div class="dua-source">মান: হাসান (দারুসসালাম); সূত্র: সুনানে ইবনে মাজাহ, হাদিস ৮০৭; গ্রন্থে উল্লেখ: অধ্যায় ৫, হাদিস ৫; ইংরেজি অনুবাদ: খণ্ড ১, অধ্যায় ৫, হাদিস ৮০৭।</div>
+                  </div>
+                </section>
+              </div>
+            </div>
+
+            <!-- Row 2: Modernized Fasting/Makruh + Qaza -->
+            <div class="tab-grid-2">
+              <section data-module="fasting">
+                <div class="section-header">
+                  <h2 class="s-title"><svg width="18" height="18"><use href="#ico-crescent"/></svg><span>সাহরি, ইফতার ও নিষিদ্ধ সময়</span></h2>
+                  <button class="s-link" data-nafl-toggle>নফল সময় লুকান</button>
+                </div>
+                <div class="fasting-row">
+                  <div class="fasting-cell">
+                    <span class="fc-icon"><svg width="20" height="20"><use href="#ico-crescent"/></svg></span>
+                    <div class="fc-body"><div class="fc-label">সাহরির শেষ</div><div class="fc-time">০৪:৫৬</div><div class="fc-countdown">৮ ঘণ্টা ৩৮ মি.</div></div>
+                  </div>
+                  <div class="fasting-cell">
+                    <span class="fc-icon"><svg width="20" height="20"><use href="#ico-sunset"/></svg></span>
+                    <div class="fc-body"><div class="fc-label">ইফতার শুরু</div><div class="fc-time">০৫:০৮</div><div class="fc-countdown">আগামীকাল সন্ধ্যা</div></div>
+                  </div>
+                </div>
+                <div class="makruh-card">
+                  <div class="makruh-head">
+                    <div class="makruh-title"><span class="makruh-title-icon"><svg width="16" height="16"><use href="#ico-prohibited-time"/></svg></span><span>সালাতের নিষিদ্ধ সময়</span></div>
+                    <span class="makruh-status-pill"><span class="makruh-status-dot"></span>এখন নামাজ পড়া যাবে</span>
+                  </div>
+                  <div class="makruh-slots">
+                    <div class="makruh-slot"><span class="ms-icon"><svg width="18" height="18"><use href="#ico-sunrise"/></svg></span><span class="ms-label">সূর্যোদয়</span><span class="ms-sub">সকাল (১৫ মি.)</span><span class="ms-time">০৬:১৫–০৬:৩০</span></div>
+                    <div class="makruh-slot"><span class="ms-icon"><svg width="18" height="18"><use href="#ico-sun-zenith"/></svg></span><span class="ms-label">দ্বিপ্রহর</span><span class="ms-sub">যুহরের পূর্বে</span><span class="ms-time">১১:৩৭–১১:৪৫</span></div>
+                    <div class="makruh-slot"><span class="ms-icon"><svg width="18" height="18"><use href="#ico-sunset"/></svg></span><span class="ms-label">সূর্যাস্ত</span><span class="ms-sub">মাগরিবের পূর্বে</span><span class="ms-time">০৪:৫৩–০৫:০৭</span></div>
+                  </div>
+                </div>
+                <div class="card nafl-block" data-nafl-card>
+                  <div class="section-header" style="margin-bottom:4px;">
+                    <span class="s-title" style="font-size:calc(14px * var(--ts));"><svg width="17" height="17"><use href="#ico-mosque"/></svg><span>নফল নামাজের উত্তম সময়</span></span>
+                  </div>
+                  <div class="nafl-row"><span class="nr-name">ইশরাক ও চাশত (দুহা)</span><span class="nr-time">০৬:৩১ – ১১:৩৬</span></div>
+                  <div class="nafl-row"><span class="nr-name">জাওয়াল শেষ</span><span class="nr-time">১১:৪৬</span></div>
+                  <div class="nafl-row"><span class="nr-name">আওয়াবিন</span><span class="nr-time">মাগরিবের পর</span></div>
+                  <div class="nafl-row"><span class="nr-name">তাহাজ্জুদ</span><span class="nr-time">মধ্যরাত – ০৪:৫৫</span></div>
+                </div>
+              </section>
+
+              <section data-module="qaza">
+                <div class="section-header"><h2 class="s-title"><svg width="18" height="18"><use href="#ico-qaza"/></svg><span>কাযা নামাজের হিসাব</span></h2></div>
+                <div class="card qaza-card" data-qaza-widget>
+                  <div class="qaza-summary">
+                    <span class="qs-total" data-qaza-total>মোট বাকি: ৬ ওয়াক্ত</span>
+                    <button class="qs-edit" data-qaza-edit-toggle>হিসাব এডিট</button>
+                  </div>
+                  <div class="qaza-edit-panel" data-qaza-edit-panel>
+                    <button class="qs-edit" data-qaza-reset>ডিফল্ট রিসেট (৬ ওয়াক্ত)</button>
+                  </div>
+                  <div class="qaza-row" data-count="3"><div class="qr-info"><span class="qr-name">ফজর</span><span class="qr-status">৩টি বাকি</span></div><button class="qr-mark">আদায় করুন</button><span class="qr-done-badge">০ বাকি</span></div>
+                  <div class="qaza-row clear" data-count="0"><div class="qr-info"><span class="qr-name">যুহর</span><span class="qr-status">কোনো কাযা বাকি নেই</span></div><button class="qr-mark">আদায় করুন</button><span class="qr-done-badge">০ বাকি</span></div>
+                  <div class="qaza-row" data-count="1"><div class="qr-info"><span class="qr-name">আসর</span><span class="qr-status">১টি বাকি</span></div><button class="qr-mark">আদায় করুন</button><span class="qr-done-badge">০ বাকি</span></div>
+                  <div class="qaza-row clear" data-count="0"><div class="qr-info"><span class="qr-name">মাগরিব</span><span class="qr-status">কোনো কাযা বাকি নেই</span></div><button class="qr-mark">আদায় করুন</button><span class="qr-done-badge">০ বাকি</span></div>
+                  <div class="qaza-row" data-count="2"><div class="qr-info"><span class="qr-name">ইশা</span><span class="qr-status">২টি বাকি</span></div><button class="qr-mark">আদায় করুন</button><span class="qr-done-badge">০ বাকি</span></div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Row 3: 8 Quick Shortcuts -->
+            <section data-module="shortcuts">
+              <div class="section-header"><h2 class="s-title"><svg width="18" height="18"><use href="#ico-apps"/></svg><span>সকল ইবাদত ফিচার</span></h2><button class="s-link" data-open-more>আরও দেখুন</button></div>
+              <div class="tab-shortcuts-8">
+                <button class="shortcut-item"><span class="sc-icon"><svg width="23" height="23"><use href="#ico-tracker"/></svg></span><span class="sc-label">ট্র্যাকার</span></button>
+                <button class="shortcut-item"><span class="sc-icon"><svg width="23" height="23"><use href="#ico-quran"/></svg></span><span class="sc-label">কুরআন</span></button>
+                <button class="shortcut-item"><span class="sc-icon"><svg width="23" height="23"><use href="#ico-qibla"/></svg></span><span class="sc-label">কিবলা</span></button>
+                <button class="shortcut-item"><span class="sc-icon"><svg width="23" height="23"><use href="#ico-ruqyah"/></svg></span><span class="sc-label">রুকইয়াহ</span></button>
+                <button class="shortcut-item"><span class="sc-icon"><svg width="23" height="23"><use href="#ico-tilawat"/></svg></span><span class="sc-label">তিলাওয়াত</span></button>
+                <button class="shortcut-item"><span class="sc-icon"><svg width="23" height="23"><use href="#ico-book-mark"/></svg></span><span class="sc-label">তাফসীর</span></button>
+                <button class="shortcut-item"><span class="sc-icon"><svg width="23" height="23"><use href="#ico-islamic-star"/></svg></span><span class="sc-label">৯৯ নাম</span></button>
+                <button class="shortcut-item" data-open-tasbih><span class="sc-icon"><svg width="23" height="23"><use href="#ico-tasbih"/></svg></span><span class="sc-label">তাসবিহ</span></button>
+              </div>
+            </section>
+
+            <!-- Row 4: Countdown + Ayah 14:11 -->
+            <div class="tab-grid-2">
+              <div class="countdown-card" data-module="countdown">
+                <div class="cc-title">রমজানুল মোবারক শুরু হতে বাকি</div>
+                <div class="countdown-digits">
+                  <div class="countdown-unit"><div class="cd-num">৭১</div><div class="cd-label">দিন</div></div>
+                  <div class="countdown-unit"><div class="cd-num">২১</div><div class="cd-label">ঘণ্টা</div></div>
+                  <div class="countdown-unit"><div class="cd-num">২৭</div><div class="cd-label">মিনিট</div></div>
+                  <div class="countdown-unit"><div class="cd-num">৫৬</div><div class="cd-label">সেকেন্ড</div></div>
+                </div>
+              </div>
+              <div class="image-card" data-module="ayah">
+                <div class="ic-top">
+                  <span class="ic-badge"><svg width="14" height="14"><use href="#ico-quran"/></svg>সূরা ইব্রাহীম · ১৪:১১</span>
+                  <span style="color:#CBE3D8;"><svg width="18" height="18"><use href="#ico-share"/></svg></span>
+                </div>
+                <p class="ic-arabic" lang="ar" dir="rtl" style="font-size:calc(18px * var(--ts));">قَالَتْ لَهُمْ رُسُلُهُمْ اِنْ نَّحْنُ اِلَّا بَشَرٌ مِّثْلُكُمْ وَلٰكِنَّ اللّٰهَ یَمُنُّ عَلٰی مَنْ یَّشَآءُ مِنْ عِبَادِهٖ ؕ وَمَا كَانَ لَنَاۤ اَنْ نَّاْتِیَكُمْ بِسُلْطٰنٍ اِلَّا بِاِذْنِ اللّٰهِ ؕ وَعَلَی اللّٰهِ فَلْیَتَوَكَّلِ الْمُؤْمِنُوْنَ ۝١١</p>
+                <p class="ic-bn">এদের রাসূলগণ এদেরকে বলত, ‘সত্য বটে, আমরা তোমাদের মত মানুষই কিন্তু আল্লাহ্ তাঁর বান্দাদের মধ্যে যাকে ইচ্ছা অনুগ্রহ করেন। আল্লাহ্ র অনুমতি ব্যতীত তোমাদের নিকট প্রমাণ উপস্থিত করা আমাদের কাজ নয়। আল্লাহ্ র ওপরই মু’মিনগণের নির্ভর করা উচিত।’</p>
+                <div class="ic-footer">
+                  <span>তাফসীর ও পূর্ণ সূরা পড়ুন</span>
+                  <span>→</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 5: Promo + Featured & Asmaul Husna + Growth/Ads (Full 17-Module Tablet Parity) -->
+            <div class="tab-grid-2">
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div class="banner-stack" data-module="promo">
+                  <div class="promo-banner promo-surface">
+                    <div class="pb-icon"><svg width="20" height="20"><use href="#ico-crown"/></svg></div>
+                    <div class="pb-text">
+                      <div class="pb-title">প্রিমিয়ামে আপগ্রেড করুন</div>
+                      <div class="pb-sub">বিজ্ঞাপনমুক্ত শান্ত অভিজ্ঞতা · ৳৯৯/মাস</div>
+                    </div>
+                    <button class="pb-cta">আপগ্রেড</button>
+                  </div>
+                </div>
+                <section data-module="featured">
+                  <div class="section-header"><h2 class="s-title"><svg width="18" height="18"><use href="#ico-mosque"/></svg><span>বিশেষ আয়োজন ও ঘোষণা</span></h2></div>
+                  <div class="featured-grid">
+                    <button class="featured-card" data-open-calendar>
+                      <div class="fc-head"><svg width="19" height="19"><use href="#ico-crescent"/></svg><span class="fc-title">রমজান প্রস্তুতি প্ল্যান</span></div>
+                      <span class="fc-desc">রমজানের আগেই ১৫টি সুন্নাহ অভ্যাসে যুক্ত হোন</span>
+                    </button>
+                    <button class="featured-card" data-open-tasbih>
+                      <div class="fc-head"><svg width="19" height="19"><use href="#ico-tasbih"/></svg><span class="fc-title">দৈনিক তাসবিহ চ্যালেঞ্জ</span></div>
+                      <span class="fc-desc">প্রতি ওয়াক্তের পর ৩৩ বার তাসবিহ গণনা করুন</span>
+                    </button>
+                  </div>
+                </section>
+                <div class="ad-block ad-surface" style="height:100px;" aria-label="বিজ্ঞাপন">
+                  <span class="ad-tag">বিজ্ঞাপন</span>
+                  <span>320 × 100 · In-Content Banner</span>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <section data-module="asmaul">
+                  <div class="section-header"><h2 class="s-title"><svg width="18" height="18"><use href="#ico-islamic-star"/></svg><span>আসমাউল হুসনা</span></h2><button class="s-link" data-asmaul-next>পরবর্তী নাম</button></div>
+                  <div class="card asmaul-card" data-asmaul-card>
+                    <div class="asmaul-arabic" data-asmaul-ar>الرَّحْمَٰنُ</div>
+                    <div class="asmaul-en" data-asmaul-en>Ar-Rahman</div>
+                    <div class="asmaul-bn" data-asmaul-bn>পরম করুণাময়, অসীম দয়ালু</div>
+                    <div class="asmaul-num" data-asmaul-idx>১ / ৯৯ · ট্যাপ করে পরবর্তী নাম দেখুন</div>
+                  </div>
+                </section>
+                <section data-module="referral">
+                  <div class="card referral-card">
+                    <div class="rc-stats">
+                      <div class="rc-stat-box"><div class="rc-count" data-ref-clicks>১২</div><div class="rc-label">লিংক ক্লিক</div></div>
+                      <div class="rc-stat-box"><div class="rc-count">৪</div><div class="rc-label">সফল ইনস্টল</div></div>
+                    </div>
+                    <button class="btn-primary" data-ref-share><svg width="18" height="18"><use href="#ico-share"/></svg><span>রেফারেল লিংক শেয়ার করুন</span></button>
+                  </div>
+                </section>
+                <div class="ad-block ad-surface" style="height:250px;width:300px;max-width:100%;margin:0 auto;" aria-label="বিজ্ঞাপন">
+                  <span class="ad-tag">বিজ্ঞাপন</span>
+                  <span>300 × 250 · Large Banner</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 6: Content Feed (Mahfil Video + Native Ad #4 + Blog · Starts after all modules) -->
+            <section data-module="feed" aria-label="ভিডিও ও নিবন্ধ" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="section-header" style="margin-bottom:0;">
+                <h2 class="s-title"><svg width="18" height="18"><use href="#ico-video"/></svg><span>মাহফিল ভিডিও ও ব্লগ</span></h2>
+              </div>
+              <div class="tab-grid-2">
+                <article class="feed-card">
+                  <div class="feed-thumb">
+                    <button class="feed-play-btn" aria-label="ভিডিও চালান"><svg width="22" height="22"><use href="#ico-video"/></svg></button>
+                    <span class="feed-duration">18:42</span>
+                  </div>
+                  <div class="feed-info">
+                    <div class="feed-channel"><span class="channel-avatar">M</span><span class="channel-name">Mahfil · ১.২ হাজার বার দেখা হয়েছে</span></div>
+                    <div class="feed-title">তাওয়াক্কুল ও মুমিনের ভরসা: সূরা ইব্রাহীম (১৪:১১)-এর আলোকে জীবনযাপন</div>
+                  </div>
+                </article>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                  <div class="native-ad ad-surface">
+                    <div class="na-header"><span class="ad-tag">বিজ্ঞাপন · স্পনসর্ড</span></div>
+                    <div class="na-thumb">Native Ad · 16:9 Media</div>
+                    <div class="na-info">
+                      <div class="na-title">মুসলিমস ডে প্রিমিয়াম: বিজ্ঞাপনমুক্ত কুরআন ও দোয়া</div>
+                      <button class="btn-sm-primary">জানুন</button>
+                    </div>
+                  </div>
+                  <article class="article-card">
+                    <div class="article-thumb"><svg width="26" height="26"><use href="#ico-book-mark"/></svg></div>
+                    <div class="article-info">
+                      <span class="article-tag">মুসলিমস ডে ব্লগ · হিকমাহ</span>
+                      <div class="article-title">প্রতিদিন গতকালের চেয়ে উত্তম মুসলিম হওয়ার ৫টি সহজ পদক্ষেপ</div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+          </main>
+          </div>
+
+          <div class="sticky-ad ad-surface">
+            <span class="ad-tag">Ad</span>
+            <span>320 × 50 · Sticky Bottom Banner</span>
+          </div>
+
+          <nav class="bottom-nav" aria-label="প্রধান নেভিগেশন">
+            <button class="nav-item active" aria-current="page"><svg width="22" height="22"><use href="#ico-home"/></svg><span>হোম</span></button>
+            <button class="nav-item" data-open-more><svg width="22" height="22"><use href="#ico-apps"/></svg><span>ফিচার্স</span></button>
+            <button class="nav-item"><svg width="22" height="22"><use href="#ico-quran"/></svg><span>কুরআন</span></button>
+            <button class="nav-item"><svg width="23" height="23"><use href="#ico-dua"/></svg><span>দোয়া</span></button>
+            <button class="nav-item" data-open-more><svg width="22" height="22"><use href="#ico-more"/></svg><span>আরও</span></button>
+          </nav>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       MODAL 1: MODULE SHOW/HIDE CUSTOMIZER (Hackathon Deliverable)
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="modules-modal" role="dialog" aria-modal="true" aria-labelledby="mod-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="mod-title">হোম স্ক্রিন মডিউল শো / হাইড</h3>
+        <button class="modal-close" data-close-modal aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.45;">যেকোনো মডিউল বন্ধ করলে লেআউট ভাঙবে না বরং পরিপাটিভাবে নিজেকে গুছিয়ে নেবে:</p>
+      <div class="module-toggle-list">
+        <label class="module-toggle-item"><span>আজকের আমল ট্র্যাকার</span><input type="checkbox" data-mod-check="amal" checked></label>
+        <label class="module-toggle-item"><span>কুরআন পড়া চালিয়ে যান</span><input type="checkbox" data-mod-check="quran" checked></label>
+        <label class="module-toggle-item"><span>আজকের হাদিস ও দোয়া</span><input type="checkbox" data-mod-check="dua" checked></label>
+        <label class="module-toggle-item"><span>সাহরি, ইফতার ও নিষিদ্ধ সময়</span><input type="checkbox" data-mod-check="fasting" checked></label>
+        <label class="module-toggle-item"><span>লোকেশন সতর্কবার্তা (General Banner)</span><input type="checkbox" data-mod-check="banners" checked></label>
+        <label class="module-toggle-item"><span>প্রিমিয়াম অফার (Promo Banner)</span><input type="checkbox" data-mod-check="promo" checked></label>
+        <label class="module-toggle-item"><span>কাযা নামাজের হিসাব</span><input type="checkbox" data-mod-check="qaza" checked></label>
+        <label class="module-toggle-item"><span>সকল ইবাদত ফিচার (Shortcuts)</span><input type="checkbox" data-mod-check="shortcuts" checked></label>
+        <label class="module-toggle-item"><span>রমজান কাউন্টডাউন</span><input type="checkbox" data-mod-check="countdown" checked></label>
+        <label class="module-toggle-item"><span>আসমাউল হুসনা ও আজকের আয়াত</span><input type="checkbox" data-mod-check="ayah" checked></label>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="qs-edit" style="flex:1;" id="preset-minimal">ফোকাস মোড (কিছু মডিউল হিডেন)</button>
+        <button class="btn-sm-primary" style="flex:1;justify-content:center;" id="preset-all">সব চালু করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       MODAL 2: TASBIH COUNTER MICRO-INTERACTION (Bonus Deliverable)
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="tasbih-modal" role="dialog" aria-modal="true" aria-labelledby="tasbih-title">
+    <div class="modal-sheet" style="text-align:center;">
+      <div class="modal-head">
+        <h3 class="modal-title" id="tasbih-title">ডিজিটাল তাসবিহ গণনা</h3>
+        <button class="modal-close" data-close-modal aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <div class="dua-arabic" style="text-align:center;margin-bottom:0;font-size:26px;">سُبْحَانَ اللَّهِ</div>
+      <div style="font-size:13px;color:var(--color-text-secondary);">সুবহানাল্লাহ · লক্ষ্য: ৩৩ বার</div>
+      <button class="tasbih-ring-btn" id="tasbih-tap-btn" aria-label="তাসবিহ গণনা করতে ট্যাপ করুন">
+        <span class="tasbih-num" id="tasbih-count">০</span>
+        <span style="font-size:12px;opacity:0.9;">ট্যাপ করুন</span>
+      </button>
+      <div style="display:flex;justify-content:center;gap:10px;">
+        <button class="qs-edit" id="tasbih-reset">রিসেট (০)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       MODAL 3: MORE FEATURES DRAWER (Quick Shortcuts Drawer)
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="more-modal" role="dialog" aria-modal="true" aria-labelledby="more-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="more-title">সকল ফিচার (More Drawer)</h3>
+        <button class="modal-close" data-close-modal aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <div class="shortcuts-grid">
+        <button class="shortcut-item"><span class="sc-icon"><svg width="23" height="23"><use href="#ico-quran"/></svg></span><span class="sc-label">আল-কুরআন</span></button>
+        <button class="shortcut-item"><span class="sc-icon"><svg width="23" height="23"><use href="#ico-qibla"/></svg></span><span class="sc-label">কিবলা কম্পাস</span></button>
+        <button class="shortcut-item" data-open-tasbih><span class="sc-icon"><svg width="23" height="23"><use href="#ico-tasbih"/></svg></span><span class="sc-label">তাসবিহ</span></button>
+        <button class="shortcut-item"><span class="sc-icon"><svg width="23" height="23"><use href="#ico-tracker"/></svg></span><span class="sc-label">হ্যাবিট ট্র্যাকার</span></button>
+        <button class="shortcut-item"><span class="sc-icon"><svg width="23" height="23"><use href="#ico-ruqyah"/></svg></span><span class="sc-label">রুকইয়াহ</span></button>
+        <button class="shortcut-item"><span class="sc-icon"><svg width="23" height="23"><use href="#ico-tilawat"/></svg></span><span class="sc-label">তিলাওয়াত</span></button>
+        <button class="shortcut-item"><span class="sc-icon"><svg width="23" height="23"><use href="#ico-book-mark"/></svg></span><span class="sc-label">তাফসীর</span></button>
+        <button class="shortcut-item"><span class="sc-icon"><svg width="23" height="23"><use href="#ico-islamic-star"/></svg></span><span class="sc-label">আসমাউল হুসনা</span></button>
+        <button class="shortcut-item"><span class="sc-icon"><svg width="23" height="23"><use href="#ico-dua"/></svg></span><span class="sc-label">মাসনূন দোয়া</span></button>
+        <button class="shortcut-item"><span class="sc-icon"><svg width="23" height="23"><use href="#ico-mosque"/></svg></span><span class="sc-label">নিকটস্থ মসজিদ</span></button>
+        <button class="shortcut-item" data-open-calendar><span class="sc-icon"><svg width="23" height="23"><use href="#ico-calendar"/></svg></span><span class="sc-label">হিজরি ক্যালেন্ডার</span></button>
+        <button class="shortcut-item"><span class="sc-icon"><svg width="23" height="23"><use href="#ico-qaza"/></svg></span><span class="sc-label">কাযা হিসাব</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       MODAL 4: PRAYER ALARM & ADHAN SETTINGS
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="alarm-modal" role="dialog" aria-modal="true" aria-labelledby="alarm-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="alarm-title">নামাজের অ্যালার্ম ও আজান</h3>
+        <button class="modal-close" data-close-modal aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <p style="font-size:13.5px;color:var(--color-text-secondary);line-height:1.45;">প্রতি ওয়াক্তের শুরুতে আজান বা নীরব নোটিফিকেশন চালু/বন্ধ করুন:</p>
+      <div class="alarm-list">
+        <div class="alarm-row">
+          <div class="alarm-meta"><strong>ফজর</strong><span>০৪:৫৬ · আজান চালু</span></div>
+          <button class="alarm-switch" data-alarm-toggle aria-pressed="true">চালু ✓</button>
+        </div>
+        <div class="alarm-row">
+          <div class="alarm-meta"><strong>যুহর</strong><span>১১:৪৬ · আজান চালু</span></div>
+          <button class="alarm-switch" data-alarm-toggle aria-pressed="true">চালু ✓</button>
+        </div>
+        <div class="alarm-row">
+          <div class="alarm-meta"><strong>আসর</strong><span>০৩:২৮ · আজান চালু</span></div>
+          <button class="alarm-switch" data-alarm-toggle aria-pressed="true">চালু ✓</button>
+        </div>
+        <div class="alarm-row">
+          <div class="alarm-meta"><strong>মাগরিব</strong><span>০৫:০৮ · আজান চালু</span></div>
+          <button class="alarm-switch" data-alarm-toggle aria-pressed="true">চালু ✓</button>
+        </div>
+        <div class="alarm-row">
+          <div class="alarm-meta"><strong>ইশা</strong><span>০৬:২৭ · নোটিফিকেশন</span></div>
+          <button class="alarm-switch" data-alarm-toggle aria-pressed="true">চালু ✓</button>
+        </div>
+        <div class="alarm-row">
+          <div class="alarm-meta"><strong>সাহরি সতর্কতা</strong><span>০৪:৩০ · সাহরির ২৬ মি. পূর্বে</span></div>
+          <button class="alarm-switch" data-alarm-toggle aria-pressed="false">বন্ধ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       MODAL 5: HIJRI, BANGLA & GREGORIAN CALENDAR
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="calendar-modal" role="dialog" aria-modal="true" aria-labelledby="calendar-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="calendar-title">হিজরি, বাংলা ও ইংরেজি ক্যালেন্ডার</h3>
+        <button class="modal-close" data-close-modal aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <div class="cal-today-card">
+        <strong>১৭ জুমাদাল আখিরাহ ১৪৪৮ হিজরি</strong>
+        <span>শনিবার · ২৮ নভেম্বর ২০২৬ · ১৩ অগ্রহায়ণ ১৪৩৩ বঙ্গাব্দ</span>
+      </div>
+      <div style="font-size:14px;font-weight:700;color:var(--color-text-primary);">আসন্ন ইসলামিক দিবসসমূহ</div>
+      <div class="cal-event-list">
+        <div class="cal-event-row">
+          <div><strong>পবিত্র রজব মাস শুরু</strong><span>১ রজব ১৪৪৮ · ১২ ডিসেম্বর</span></div>
+          <span class="cal-badge">১৪ দিন বাকি</span>
+        </div>
+        <div class="cal-event-row">
+          <div><strong>পবিত্র শবে মেরাজ</strong><span>২৭ রজব ১৪৪৮ · ৭ জানুয়ারি</span></div>
+          <span class="cal-badge">৪০ দিন বাকি</span>
+        </div>
+        <div class="cal-event-row">
+          <div><strong>পবিত্র শবে বরাত</strong><span>১৫ শাবান ১৪৪৮ · ২৫ জানুয়ারি</span></div>
+          <span class="cal-badge">৫৮ দিন বাকি</span>
+        </div>
+        <div class="cal-event-row">
+          <div><strong>পবিত্র রমজান ১৪৪৮ শুরু</strong><span>১ রমজান ১৪৪৮ · ৮ ফেব্রুয়ারি</span></div>
+          <span class="cal-badge">৭১ দিন বাকি</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const root = document.documentElement;
+      const toBn = (n) => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+
+      // 1. Device View Switcher (Both, 390×844, 360×800 Compact, Tablet 800×1280)
+      const phoneWrap = document.getElementById('phone-wrapper');
+      const phoneShell = document.getElementById('phone-shell');
+      const phoneCap = document.getElementById('phone-caption');
+      const tabletWrap = document.getElementById('tablet-wrapper');
+
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-view]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const v = btn.dataset.view;
+          phoneWrap.classList.toggle('hidden', v === 'tablet');
+          tabletWrap.classList.toggle('hidden', v === 'phone' || v === 'compact');
+          phoneShell.classList.toggle('compact-360', v === 'compact');
+          phoneCap.textContent = v === 'compact'
+            ? 'Compact First-Screen Check (360 × 800 px)'
+            : 'Mobile Home Screen (390 × 844 px)';
+        });
+      });
+
+      // 2. Theme, Plan & Accessibility Text Scale (90%–150%)
+      document.querySelectorAll('[data-theme-set]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-theme-set]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          root.setAttribute('data-theme', btn.dataset.themeSet);
+        });
+      });
+
+      document.querySelectorAll('[data-plan-set]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-plan-set]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          root.setAttribute('data-plan', btn.dataset.planSet);
+        });
+      });
+
+      document.querySelectorAll('[data-scale-set]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-scale-set]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          root.setAttribute('data-scale', btn.dataset.scaleSet);
+        });
+      });
+
+      // 3. 4-Phase Sky Switcher (Morning Golden Left -> Day/Dhuhr Center-Right -> Maghrib Reddish Right -> Night Moon)
+      let totalSeconds = 8 * 3600 + 38 * 60 + 57;
+      const clocks = document.querySelectorAll('[data-countdown]');
+      const skyConfig = {
+        morning: { title: 'ফজর', secs: 1 * 3600 + 18 * 60 + 24, cur: 'fajr', next: 'dhuhr' },
+        day:     { title: 'যুহর', secs: 3 * 3600 + 41 * 60 + 12, cur: 'dhuhr', next: 'asr' },
+        dusk:    { title: 'মাগরিব', secs: 0 * 3600 + 54 * 60 + 10, cur: 'maghrib', next: 'isha' },
+        night:   { title: 'ইশা', secs: 8 * 3600 + 38 * 60 + 57, cur: 'isha', next: 'next-fajr' }
+      };
+      const baseWaqtNames = { fajr: 'ফজর', dhuhr: 'যুহর', asr: 'আসর', maghrib: 'মাগরিব', isha: 'ইশা', 'next-fajr': 'ফজর (পরবর্তী)' };
+
+      const applySkyPhase = (sky) => {
+        const cfg = skyConfig[sky] || skyConfig.night;
+        root.setAttribute('data-sky', sky);
+        totalSeconds = cfg.secs;
+        const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+        const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+        const s = String(totalSeconds % 60).padStart(2, '0');
+        clocks.forEach(c => { c.textContent = `${h}:${m}:${s}`; });
+        document.querySelectorAll('[data-waqt-title]').forEach(el => { el.textContent = cfg.title; });
+
+        document.querySelectorAll('.prayer-strip').forEach(strip => {
+          strip.querySelectorAll('.prayer-strip-row').forEach(row => {
+            const key = row.dataset.waqtRow;
+            row.classList.remove('active');
+            if (key === 'next-fajr') {
+              row.style.display = sky === 'night' ? '' : 'none';
+              return;
+            }
+            const isCur = key === cfg.cur;
+            const isNext = key === cfg.next;
+            row.classList.toggle('extra-waqt', !(isCur || isNext));
+            if (isCur) row.classList.add('active');
+            const base = baseWaqtNames[key] || '';
+            const suffix = isCur ? ' (চলমান)' : (isNext ? ' (পরবর্তী)' : '');
+            const labelSpan = row.querySelector('[data-dhuhr-label], [data-asr-label], [data-isha-label]');
+            if (labelSpan) {
+              labelSpan.textContent = base + suffix;
+            } else {
+              const pLeft = row.querySelector('.p-left');
+              const svg = pLeft && pLeft.querySelector('svg');
+              if (pLeft && svg) {
+                pLeft.innerHTML = '';
+                pLeft.appendChild(svg);
+                pLeft.append(base + suffix);
+              }
+            }
+          });
+        });
+      };
+
+      document.querySelectorAll('[data-sky-set]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-sky-set]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          applySkyPhase(btn.dataset.skySet);
+        });
+      });
+
+      // 4. Live Brand Color Token Picker (Judges' Token Test)
+      const picker = document.getElementById('brand-token-picker');
+      if (picker) {
+        picker.addEventListener('input', (e) => {
+          const hex = e.target.value;
+          root.style.setProperty('--color-brand-primary', hex);
+          root.style.setProperty('--color-brand-primary-hover', hex);
+          root.style.setProperty('--color-text-brand', hex);
+        });
+      }
+
+      // 5. Live Countdown Clock (uses totalSeconds managed by Sky Switcher)
+      setInterval(() => {
+        if (totalSeconds > 0) totalSeconds--;
+        const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+        const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+        const s = String(totalSeconds % 60).padStart(2, '0');
+        clocks.forEach(c => { c.textContent = `${h}:${m}:${s}`; });
+      }, 1000);
+
+      // 6. Prayer Strip Expand/Collapse & Check-off
+      document.querySelectorAll('.prayer-strip').forEach(strip => {
+        const toggleBtn = strip.querySelector('[data-strip-toggle]');
+        const allDoneBanner = strip.querySelector('[data-all-done]');
+        const rows = strip.querySelectorAll('.prayer-strip-row');
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            const expanded = strip.classList.toggle('expanded');
+            toggleBtn.setAttribute('aria-expanded', expanded);
+            toggleBtn.querySelector('span').textContent = expanded
+              ? 'সংক্ষিপ্ত'
+              : '৫ ওয়াক্ত';
+          });
+        }
+
+        rows.forEach(row => {
+          row.addEventListener('click', () => {
+            const isDone = row.classList.toggle('done');
+            row.setAttribute('aria-pressed', isDone);
+            if (allDoneBanner) {
+              const waqtRows = [...rows].filter(r => !r.classList.contains('next-waqt'));
+              const allDone = waqtRows.every(r => r.classList.contains('done'));
+              allDoneBanner.classList.toggle('show', allDone);
+            }
+          });
+        });
+      });
+
+      // 7. Daily Amal Tracker + Completed Congratulatory State (Dynamic Headline, Subcopy & CTA)
+      document.querySelectorAll('.amal-tracker').forEach(tracker => {
+        const items = tracker.querySelectorAll('.amal-item');
+        const bar = tracker.querySelector('[data-amal-bar]');
+        const pctEl = tracker.querySelector('[data-amal-percent]');
+        const statusEl = tracker.querySelector('[data-amal-status]');
+        const headEl = tracker.querySelector('.amal-headline');
+        const subEl = tracker.querySelector('.amal-sub');
+        const fracEl = tracker.closest('section').querySelector('[data-amal-fraction]');
+        const nextBtn = tracker.querySelector('[data-amal-next]');
+
+        const updateAmal = () => {
+          const doneCount = [...items].filter(i => i.classList.contains('done')).length;
+          const total = items.length;
+          const pct = Math.round((doneCount / total) * 100);
+          const isAllDone = doneCount === total;
+          if (bar) bar.style.width = `${pct}%`;
+          if (pctEl) pctEl.textContent = `${pct}%`;
+          if (statusEl) statusEl.textContent = `${toBn(doneCount)}টি সম্পন্ন · ${toBn(total - doneCount)}টি বাকি`;
+          if (fracEl) fracEl.textContent = `${toBn(doneCount)}/${toBn(total)}`;
+          tracker.classList.toggle('all-complete', isAllDone);
+
+          if (isAllDone) {
+            if (headEl) headEl.textContent = 'আলহামদুলিল্লাহ! আজকের লক্ষ্য পূরণ হয়েছে';
+            if (subEl) subEl.textContent = 'আল্লাহ আপনার আজকের সব নেক আমল কবুল করুন। আগামীকালও এই ধারাবাহিকতা বজায় রাখুন।';
+            if (nextBtn) nextBtn.textContent = 'আজকের সব আমল সম্পন্ন হয়েছে ✓';
+          } else if (doneCount === 0) {
+            if (headEl) headEl.textContent = 'আজকের নেক আমল শুরু করা যাক!';
+            if (subEl) subEl.textContent = 'প্রতিদিনের ছোট আমলই আখিরাতের বড় সঞ্চয়। প্রথমটি দিয়ে শুরু করি?';
+            if (nextBtn) nextBtn.textContent = 'প্রথম আমল শুরু করি';
+          } else {
+            if (headEl) headEl.textContent = 'বাকি আমলগুলো এবার শেষ করা যাক!';
+            if (subEl) subEl.textContent = 'প্রতিদিনের ছোট আমলই আখিরাতের বড় সঞ্চয়। পরেরটি শুরু করি?';
+            if (nextBtn) nextBtn.textContent = 'পরবর্তী আমল সম্পন্ন করি';
+          }
+        };
+
+        items.forEach(item => {
+          item.addEventListener('click', () => {
+            const isDone = item.classList.toggle('done');
+            item.setAttribute('aria-pressed', isDone);
+            const count = item.querySelector('.amal-count');
+            if (count) {
+              count.textContent = isDone ? 'শেষ' : (item.dataset.goal === 'শেষ' ? 'বাকি' : item.dataset.goal);
+            }
+            updateAmal();
+          });
+        });
+
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            const nextPending = [...items].find(i => !i.classList.contains('done'));
+            if (nextPending) nextPending.click();
+          });
+        }
+      });
+
+      // 8. Qaza Tracker Decrement + Reset
+      document.querySelectorAll('[data-qaza-widget]').forEach(widget => {
+        const totalEl = widget.querySelector('[data-qaza-total]');
+        const editToggle = widget.querySelector('[data-qaza-edit-toggle]');
+        const editPanel = widget.querySelector('[data-qaza-edit-panel]');
+        const resetBtn = widget.querySelector('[data-qaza-reset]');
+        const rows = widget.querySelectorAll('.qaza-row');
+
+        const refreshQaza = () => {
+          let sum = 0;
+          rows.forEach(r => {
+            const c = Number(r.dataset.count || 0);
+            sum += c;
+            const status = r.querySelector('.qr-status');
+            if (c <= 0) {
+              r.classList.add('clear');
+              status.textContent = 'কোনো কাযা বাকি নেই';
+            } else {
+              r.classList.remove('clear');
+              status.textContent = `${toBn(c)}টি বাকি`;
+            }
+          });
+          totalEl.textContent = sum === 0
+            ? 'কোনো কাযা বাকি নেই · মাশাআল্লাহ'
+            : `মোট বাকি: ${toBn(sum)} ওয়াক্ত`;
+        };
+
+        rows.forEach(r => {
+          const btn = r.querySelector('.qr-mark');
+          if (btn) {
+            btn.addEventListener('click', () => {
+              const cur = Number(r.dataset.count || 0);
+              if (cur > 0) {
+                r.dataset.count = cur - 1;
+                refreshQaza();
+              }
+            });
+          }
+        });
+
+        if (editToggle && editPanel) {
+          editToggle.addEventListener('click', () => editPanel.classList.toggle('open'));
+        }
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            const defaults = [3, 0, 1, 0, 2];
+            rows.forEach((r, idx) => { r.dataset.count = defaults[idx] ?? 0; });
+            refreshQaza();
+          });
+        }
+      });
+
+      // 9. Asmaul Husna Rotation
+      const names = [
+        { ar: 'الرَّحْمَٰنُ', en: 'Ar-Rahman', bn: 'পরম করুণাময়, অসীম দয়ালু', idx: '১ / ৯৯' },
+        { ar: 'الرَّحِيمُ', en: 'Ar-Rahim', bn: 'অতিশয় মেহেরবান', idx: '২ / ৯৯' },
+        { ar: 'الْمَلِكُ', en: 'Al-Malik', bn: 'সর্বময় ক্ষমতার অধিকারী বাদশাহ', idx: '৩ / ৯৯' },
+        { ar: 'الْقُدُّوسُ', en: 'Al-Quddus', bn: 'পরম পবিত্র', idx: '৪ / ৯৯' },
+        { ar: 'السَّلَامُ', en: 'As-Salam', bn: 'শান্তি ও নিরাপত্তার উৎস', idx: '৫ / ৯৯' }
+      ];
+      let nameIdx = 0;
+      const cycleName = () => {
+        nameIdx = (nameIdx + 1) % names.length;
+        const n = names[nameIdx];
+        document.querySelectorAll('[data-asmaul-ar]').forEach(el => el.textContent = n.ar);
+        document.querySelectorAll('[data-asmaul-en]').forEach(el => el.textContent = n.en);
+        document.querySelectorAll('[data-asmaul-bn]').forEach(el => el.textContent = n.bn);
+        document.querySelectorAll('[data-asmaul-idx]').forEach(el => el.textContent = `${n.idx} · ট্যাপ করে পরবর্তী নাম দেখুন`);
+      };
+      document.querySelectorAll('[data-asmaul-card], [data-asmaul-next]').forEach(el => {
+        el.addEventListener('click', cycleName);
+      });
+      // Brief Module 13: name rotates automatically
+      setInterval(cycleName, 6000);
+
+      // 10. Dismissible Banner & Referral Share Counter
+      document.querySelectorAll('[data-dismissible]').forEach(banner => {
+        const close = banner.querySelector('.gb-close');
+        if (close) close.addEventListener('click', () => banner.classList.add('dismissed'));
+      });
+
+      const refShare = document.querySelector('[data-ref-share]');
+      const refClicks = document.querySelector('[data-ref-clicks]');
+      let clicks = 12;
+      if (refShare && refClicks) {
+        refShare.addEventListener('click', () => {
+          clicks++;
+          refClicks.textContent = toBn(clicks);
+        });
+      }
+
+      // 11. Modals: Module Customizer, Tasbih Counter, More Drawer, Alarm & Calendar
+      const modModal = document.getElementById('modules-modal');
+      const tasbihModal = document.getElementById('tasbih-modal');
+      const moreModal = document.getElementById('more-modal');
+      const alarmModal = document.getElementById('alarm-modal');
+      const calendarModal = document.getElementById('calendar-modal');
+      const allModals = [modModal, tasbihModal, moreModal, alarmModal, calendarModal];
+
+      const closeAllModals = () => {
+        allModals.forEach(m => m && m.classList.remove('open'));
+      };
+
+      document.querySelectorAll('#open-modules-modal, [data-open-modules]').forEach(b => {
+        b.addEventListener('click', () => { closeAllModals(); modModal.classList.add('open'); });
+      });
+      document.querySelectorAll('[data-open-tasbih]').forEach(b => {
+        b.addEventListener('click', () => { closeAllModals(); tasbihModal.classList.add('open'); });
+      });
+      document.querySelectorAll('[data-open-more]').forEach(b => {
+        b.addEventListener('click', () => { closeAllModals(); moreModal.classList.add('open'); });
+      });
+      document.querySelectorAll('[data-open-alarm]').forEach(b => {
+        b.addEventListener('click', () => { closeAllModals(); alarmModal.classList.add('open'); });
+      });
+      document.querySelectorAll('[data-open-calendar]').forEach(b => {
+        b.addEventListener('click', () => { closeAllModals(); calendarModal.classList.add('open'); });
+      });
+      document.querySelectorAll('[data-close-modal]').forEach(b => {
+        b.addEventListener('click', closeAllModals);
+      });
+      allModals.forEach(m => {
+        if (m) m.addEventListener('click', (e) => { if (e.target === m) closeAllModals(); });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllModals();
+      });
+
+      // Alarm Modal Switches & Nafl Toggle
+      document.querySelectorAll('[data-alarm-toggle]').forEach(sw => {
+        sw.addEventListener('click', () => {
+          const next = sw.getAttribute('aria-pressed') !== 'true';
+          sw.setAttribute('aria-pressed', String(next));
+          sw.textContent = next ? 'চালু ✓' : 'বন্ধ';
+        });
+      });
+
+      document.querySelectorAll('[data-nafl-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('section').querySelector('[data-nafl-card]');
+          if (card) {
+            const hidden = card.classList.toggle('module-hidden');
+            btn.textContent = hidden ? 'নফল সময় দেখুন' : 'নফল সময় লুকান';
+          }
+        });
+      });
+
+      // Module Toggle Checkboxes + Presets
+      const syncModules = () => {
+        document.querySelectorAll('[data-mod-check]').forEach(chk => {
+          const key = chk.dataset.modCheck;
+          document.querySelectorAll(`[data-module="${key}"]`).forEach(sec => {
+            sec.classList.toggle('module-hidden', !chk.checked);
+          });
+        });
+      };
+      document.querySelectorAll('[data-mod-check]').forEach(chk => chk.addEventListener('change', syncModules));
+
+      document.getElementById('preset-minimal').addEventListener('click', () => {
+        const keep = ['amal', 'quran', 'dua'];
+        document.querySelectorAll('[data-mod-check]').forEach(chk => {
+          chk.checked = keep.includes(chk.dataset.modCheck);
+        });
+        syncModules();
+        closeAllModals();
+      });
+
+      document.getElementById('preset-all').addEventListener('click', () => {
+        document.querySelectorAll('[data-mod-check]').forEach(chk => { chk.checked = true; });
+        syncModules();
+        closeAllModals();
+      });
+
+      // Tasbih Counter Logic
+      let tasbihVal = 0;
+      const tasbihDisplay = document.getElementById('tasbih-count');
+      document.getElementById('tasbih-tap-btn').addEventListener('click', () => {
+        tasbihVal = (tasbihVal + 1) % 34;
+        tasbihDisplay.textContent = toBn(tasbihVal);
+      });
+      document.getElementById('tasbih-reset').addEventListener('click', () => {
+        tasbihVal = 0;
+        tasbihDisplay.textContent = '০';
+      });
+
+      // Bottom Nav Active State
+      document.querySelectorAll('.bottom-nav').forEach(nav => {
+        const items = nav.querySelectorAll('.nav-item');
+        items.forEach(item => {
+          item.addEventListener('click', () => {
+            items.forEach(i => { i.classList.remove('active'); i.removeAttribute('aria-current'); });
+            item.classList.add('active');
+            item.setAttribute('aria-current', 'page');
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

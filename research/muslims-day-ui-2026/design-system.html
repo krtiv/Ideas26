@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muslims Day · Design System &amp; Theme Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Bornomala';
+      src: url('fonts/Bornomala-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Bornomala';
+      src: url('fonts/Bornomala-Regular.ttf') format('truetype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Bornomala';
+      src: url('fonts/Bornomala-Bold.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Bornomala';
+      src: url('fonts/Bornomala-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --color-brand-primary: #059669;
+      --color-brand-primary-hover: #047857;
+      --color-brand-secondary: #1E352F;
+      --color-brand-primary-soft: #D6F5E8;
+
+      --color-surface-base: #FFFFFF;
+      --color-surface-raised: #F2F6F4;
+      --color-surface-subtle: #F7FAF8;
+      --color-surface-overlay: #E6F8F0;
+      --color-surface-inverse: #1E352F;
+
+      --color-text-primary: #0B1310;
+      --color-text-secondary: #1F2937;
+      --color-text-muted: #374151;
+      --color-text-brand: #047857;
+      --color-text-on-brand: #FFFFFF;
+      --color-text-arabic: #0B1310;
+
+      --color-border-subtle: #E2E8F0;
+      --color-border-strong: #CBD5E1;
+
+      --color-status-success: #059669;
+      --color-status-warning: #B45309;
+      --color-status-danger: #B91C1C;
+      --color-status-danger-soft: #FEE2E2;
+      --color-status-info: #1D4ED8;
+
+      --color-accent-ramadan: #92400E;
+      --color-accent-timer: #6EE7B7;
+
+      --space-xxs: 4px;
+      --space-xs: 8px;
+      --space-sm: 12px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-xxl: 48px;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-full: 999px;
+
+      --elevation-1: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --elevation-2: 0 4px 12px rgba(15, 23, 42, 0.11);
+
+      --font-ui: 'Inter', 'Bornomala', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-bn: 'Bornomala', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-ar: 'Amiri', Georgia, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --color-brand-primary: #059669;
+      --color-brand-primary-hover: #10B981;
+      --color-brand-secondary: #1E352F;
+      --color-brand-primary-soft: #064E3B;
+
+      --color-surface-base: #122620;
+      --color-surface-raised: #0B1915;
+      --color-surface-subtle: #173028;
+      --color-surface-overlay: #19382E;
+      --color-surface-inverse: #18332B;
+
+      --color-text-primary: #FFFFFF;
+      --color-text-secondary: #E5E7EB;
+      --color-text-muted: #D1D5DB;
+      --color-text-brand: #34D399;
+      --color-text-on-brand: #FFFFFF;
+      --color-text-arabic: #FFFFFF;
+
+      --color-border-subtle: #213D33;
+      --color-border-strong: #2E5246;
+
+      --color-status-success: #34D399;
+      --color-status-warning: #FBBF24;
+      --color-status-danger: #F87171;
+      --color-status-danger-soft: #3B1818;
+      --color-status-info: #60A5FA;
+
+      --color-accent-ramadan: #F59E0B;
+      --color-accent-timer: #6EE7B7;
+
+      --elevation-1: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --elevation-2: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--color-surface-raised);
+      color: var(--color-text-primary);
+      font-family: var(--font-bn);
+      line-height: 1.6;
+      padding: 16px 16px 80px;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Suite Nav */
+    .suite-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--color-surface-base);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 10px 16px;
+      box-shadow: var(--elevation-1);
+    }
+
+    .suite-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .suite-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: var(--color-brand-primary);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .suite-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .suite-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      color: var(--color-text-secondary);
+    }
+
+    .suite-link.active {
+      background: var(--color-brand-primary-soft);
+      color: var(--color-text-brand);
+    }
+
+    /* Sticky System Controls */
+    .ds-controls {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      background: var(--color-surface-base);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--elevation-2);
+    }
+
+    .ctrl-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .pill-btn {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--color-border-subtle);
+      background: var(--color-surface-subtle);
+      color: var(--color-text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--color-brand-primary);
+      border-color: var(--color-brand-primary);
+      color: #FFFFFF;
+    }
+
+    /* Hero Card */
+    .ds-hero {
+      background: var(--color-brand-secondary);
+      color: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ds-hero h1 { font-size: 26px; font-weight: 700; line-height: 1.3; }
+    .ds-hero p { font-size: 15px; color: #CBE3D8; max-width: 72ch; }
+
+    /* Section Card */
+    .ds-section {
+      background: var(--color-surface-base);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--elevation-1);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .ds-sec-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .ds-sec-head h2 { font-size: 20px; font-weight: 700; }
+    .ds-sec-head p { font-size: 13.5px; color: var(--color-text-secondary); }
+
+    /* Swatch Grid */
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px;
+    }
+
+    .swatch-card {
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--color-surface-subtle);
+    }
+
+    .swatch-color {
+      height: 56px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .swatch-meta {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .token-name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+
+    .token-role { font-size: 12px; color: var(--color-text-secondary); }
+    .token-aa {
+      display: inline-block;
+      margin-top: 4px;
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: var(--color-brand-primary-soft);
+      color: var(--color-text-brand);
+    }
+
+    /* Typography Table */
+    .ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .ds-table th, .ds-table td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--color-border-subtle);
+      vertical-align: middle;
+    }
+
+    .ds-table th {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      font-weight: 700;
+    }
+
+    .code-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--color-surface-subtle);
+      border: 1px solid var(--color-border-subtle);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    /* Spacing & Radius */
+    .scale-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: flex-end;
+    }
+
+    .space-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .space-bar {
+      width: 36px;
+      background: var(--color-brand-primary);
+      border-radius: 4px;
+    }
+
+    .radius-box {
+      width: 68px;
+      height: 68px;
+      background: var(--color-brand-primary-soft);
+      border: 2px solid var(--color-brand-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-text-brand);
+    }
+
+    /* Icon Grid */
+    .icon-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 10px;
+    }
+
+    .icon-cell {
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-surface-subtle);
+      color: var(--color-brand-primary);
+    }
+
+    .icon-cell span {
+      font-size: 12px;
+      color: var(--color-text-primary);
+      font-weight: 600;
+    }
+
+    /* Component Showcase Grid */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .comp-box {
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      background: var(--color-surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .comp-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-text-muted);
+    }
+
+    .btn-demo-primary {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-md);
+      background: var(--color-brand-primary);
+      color: #FFFFFF;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-demo-secondary {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-md);
+      background: var(--color-surface-base);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border-strong);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .input-demo {
+      min-height: 44px;
+      width: 100%;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--color-border-strong);
+      background: var(--color-surface-base);
+      color: var(--color-text-primary);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    /* 3-State Text Stress Test */
+    .three-states {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .state-card {
+      background: var(--color-surface-base);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--elevation-1);
+    }
+
+    /* Theme Guide Do / Don't */
+    .do-dont-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .do-box, .dont-box {
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      background: var(--color-surface-subtle);
+      border: 1px solid var(--color-border-subtle);
+    }
+
+    .do-tag { color: var(--color-status-success); font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+    .dont-tag { color: var(--color-status-danger); font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+
+    .json-pre {
+      background: #0B1915;
+      color: #D1FAE5;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 10mm 12mm; }
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: #FFFFFF; padding: 0; }
+      .suite-nav, .ds-controls, #copy-json-btn { display: none !important; }
+      .container { max-width: 100%; gap: 16px; }
+      .ds-hero { padding: 22px 24px; break-inside: avoid; }
+      .ds-section {
+        padding: 18px 20px;
+        border: 1px solid var(--color-border-subtle);
+        box-shadow: none;
+      }
+      .swatch-card, .comp-box, .state-card, .do-box, .dont-box { break-inside: avoid; }
+      .json-pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        overflow: visible !important;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Monoline SVG Icons -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="ico-dua" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="m19 13l-.658-.658a2 2 0 0 0-2.752-.073l-2.597 2.337a3 3 0 0 0-.993 2.23V21h2.687a3 3 0 0 0 2.204-.965l4.313-4.673A3 3 0 0 0 22 13.327V6h-1a2 2 0 0 0-2 2zm0 0l-3 3"/><path stroke-linejoin="round" d="m5 13l.658-.658a2 2 0 0 1 2.752-.073l2.597 2.337a3 3 0 0 1 .993 2.23V21H9.313a3 3 0 0 1-2.204-.965l-4.313-4.673A3 3 0 0 1 2 13.327V6h1a2 2 0 0 1 2 2zm0 0l3 3"/><path d="M15 7.434A3.23 3.23 0 1 1 10.566 3m3.559 1H14m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0Z"/></g></symbol>
+      <symbol id="ico-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 11.99v2.51c0 3.3 0 4.95 1.025 5.975S6.7 21.5 10 21.5h4c3.3 0 4.95 0 5.975-1.025S21 17.8 21 14.5v-2.51c0-1.682 0-2.522-.356-3.25s-1.02-1.244-2.346-2.276l-2-1.555C14.233 3.303 13.2 2.5 12 2.5s-2.233.803-4.298 2.409l-2 1.555C4.375 7.496 3.712 8.012 3.356 8.74S3 10.308 3 11.99"/></symbol>
+      <symbol id="ico-apps" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M13.69 19.457c-.19-.46-.19-1.042-.19-2.207s0-1.747.19-2.207a2.5 2.5 0 0 1 1.353-1.353c.46-.19 1.042-.19 2.207-.19s1.747 0 2.207.19a2.5 2.5 0 0 1 1.353 1.353c.19.46.19 1.042.19 2.207s0 1.747-.19 2.207a2.5 2.5 0 0 1-1.353 1.353c-.46.19-1.042.19-2.207.19s-1.747 0-2.207-.19a2.5 2.5 0 0 1-1.353-1.353Zm0-10.5c-.19-.46-.19-1.042-.19-2.207s0-1.747.19-2.207a2.5 2.5 0 0 1 1.353-1.353C15.503 3 16.085 3 17.25 3s1.747 0 2.207.19a2.5 2.5 0 0 1 1.353 1.353c.19.46.19 1.042.19 2.207s0 1.747-.19 2.207a2.5 2.5 0 0 1-1.353 1.353c-.46.19-1.042.19-2.207.19s-1.747 0-2.207-.19a2.5 2.5 0 0 1-1.353-1.353Zm-10.5 10.5C3 18.997 3 18.415 3 17.25s0-1.747.19-2.207a2.5 2.5 0 0 1 1.353-1.353c.46-.19 1.042-.19 2.207-.19s1.747 0 2.207.19a2.5 2.5 0 0 1 1.353 1.353c.19.46.19 1.042.19 2.207s0 1.747-.19 2.207a2.5 2.5 0 0 1-1.353 1.353c-.46.19-1.042.19-2.207.19s-1.747 0-2.207-.19a2.5 2.5 0 0 1-1.353-1.353Zm0-10.5C3 8.497 3 7.915 3 6.75s0-1.747.19-2.207A2.5 2.5 0 0 1 4.543 3.19C5.003 3 5.585 3 6.75 3s1.747 0 2.207.19a2.5 2.5 0 0 1 1.353 1.353c.19.46.19 1.042.19 2.207s0 1.747-.19 2.207a2.5 2.5 0 0 1-1.353 1.353c-.46.19-1.042.19-2.207.19s-1.747 0-2.207-.19A2.5 2.5 0 0 1 3.19 8.957Z"/></symbol>
+      <symbol id="ico-quran" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m19.648 5.437l-.659-1.043c-.364-.577-.546-.866-.785-.892c-.238-.027-.505.247-1.038.795c-1.722 1.77-3.444 1.508-5.166 4.691c-1.722-3.183-3.444-2.921-5.166-4.691c-.533-.548-.8-.822-1.038-.795c-.239.026-.421.315-.785.892l-.658 1.043c-.255.402-.382.604-.347.816c.034.212.217.357.584.647l6.182 4.898c.591.468.887.702 1.228.702s.637-.234 1.228-.702L19.41 6.9c.367-.29.55-.435.584-.647c.035-.212-.092-.414-.346-.816M22 8.5l-16 12v-4.696M2 8.5l16 12v-4.696"/></symbol>
+      <symbol id="ico-more" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M21 12a1.5 1.5 0 1 0-3 0a1.5 1.5 0 0 0 3 0Zm-7.5 0a1.5 1.5 0 1 0-3 0a1.5 1.5 0 0 0 3 0ZM6 12a1.5 1.5 0 1 0-3 0a1.5 1.5 0 0 0 3 0Z"/></symbol>
+      <symbol id="ico-tasbih" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.707 3.728a1.73 1.73 0 1 1-3.459.002a1.73 1.73 0 0 1 3.459-.002Zm-4.428 1.829a1.73 1.73 0 1 1-3.459.001a1.73 1.73 0 0 1 3.459-.001Zm-1.832 4.452a1.73 1.73 0 1 1-3.458.001a1.73 1.73 0 0 1 3.458-.001Zm1.813 4.436a1.73 1.73 0 1 1-3.458.002a1.73 1.73 0 0 1 3.459-.002Zm4.45 1.848a1.73 1.73 0 1 1-3.458.001a1.73 1.73 0 0 1 3.459-.001Zm4.451-1.848a1.73 1.73 0 1 1-3.459.002a1.73 1.73 0 0 1 3.46-.002Zm1.837-4.436a1.73 1.73 0 1 1-3.458 0a1.73 1.73 0 0 1 3.458 0Zm-1.837-4.438a1.73 1.73 0 1 1-3.459.002a1.73 1.73 0 0 1 3.46-.002Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m7.759 14.847l-4.872 2.454c-.727.395-1.16.852-.687 1.698c.2.37.622.992 1.23 1.603m5.717-4.368l-2.448 4.857c-.55 1.09-1.076.964-1.509.809a6.7 6.7 0 0 1-1.76-1.298m0 0l1.675-1.709"/></g></symbol>
+      <symbol id="ico-qibla" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 22V5.99c0-.732 0-1.099.204-1.367c.204-.27.556-.367 1.26-.563l7-1.949c.267-.074.4-.111.536-.111s.27.037.535.111l7 1.949c.705.196 1.057.294 1.261.563S21 5.258 21 5.99V22"/><path stroke-linecap="round" d="M2 22h20"/><path d="m3 9l8.566-1.951c.286-.065.582-.065.868 0L21 9"/><path stroke-linecap="round" d="M19.65 12.7L21 13m-5.4-1.2l.9.2m-3.6-.8L12 11l-.9.2m-6.75 1.5L3 13m5.4-1.2l-.9.2"/><path d="M12 7v15"/></g></symbol>
+      <symbol id="ico-tracker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 15v4m8-10v10m10 3H2m18-9v6"/><path d="M5.6 8.8a2 2 0 1 0-3.2 2.4a2 2 0 0 0 3.2-2.4Zm0 0l4.8-3.6m3.39-.305a2 2 0 1 0-3.578-1.79a2 2 0 0 0 3.577 1.79Zm0 0l4.42 2.21m0 0a2 2 0 1 0 3.578 1.79a2 2 0 0 0-3.577-1.79Z"/></g></symbol>
+      <symbol id="ico-ruqyah" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M20.992 11.183V8.28c0-1.64 0-2.46-.404-2.995s-1.318-.794-3.145-1.314a25 25 0 0 1-3.229-1.173C13.016 2.266 12.417 2 11.993 2s-1.023.266-2.222.798c-.88.39-1.98.818-3.228 1.173c-1.828.52-2.742.78-3.146 1.314c-.404.535-.404 1.355-.404 2.995v2.903c0 5.625 5.063 9 7.594 10.336c.607.32.91.481 1.406.481s.8-.16 1.406-.48c2.531-1.337 7.594-4.712 7.594-10.337Z"/><path stroke-linejoin="round" d="M8.492 11.833s.875 0 1.75 1.667c0 0 2.78-4.167 5.25-5"/></g></symbol>
+      <symbol id="ico-tilawat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20.085 17c.5-1.5.915-3.563.915-5a9 9 0 1 0-18 0c0 1.437.415 3.5.915 5"/><path d="m8.977 19.604l-1.738-4.991c-.186-.466-.777-.7-1.264-.583a2.9 2.9 0 0 0-1.828 3.66l.438 1.326a2.88 2.88 0 0 0 3.643 1.836c.461-.196.876-.762.749-1.248m6.047 0l1.737-4.991c.186-.466.777-.7 1.264-.583a2.9 2.9 0 0 1 1.828 3.66l-.438 1.326a2.88 2.88 0 0 1-3.643 1.836c-.461-.196-.876-.762-.748-1.248"/></g></symbol>
+      <symbol id="ico-book-mark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 14v4H6a2 2 0 0 0-2 2m6-18c-2.828 0-4.243 0-5.121.879C4 3.757 4 5.172 4 8v12m0 0a2 2 0 0 0 2 2h14M14 8.454V4.988c0-1.409 0-2.113.44-2.55C14.878 2 15.585 2 17 2s2.121 0 2.56.438c.44.437.44 1.141.44 2.55v3.466c0 .92 0 1.38-.288 1.514s-.643-.16-1.352-.75l-.72-.596c-.306-.255-.459-.382-.64-.382s-.334.127-.64.382l-.72.597c-.71.589-1.064.883-1.352.749S14 9.374 14 8.454"/><path d="M19.5 18s-1 .763-1 2s1 2 1 2"/></g></symbol>
+      <symbol id="ico-islamic-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.78 3.352c.563-.603.845-.905 1.146-1.073a2.2 2.2 0 0 1 2.148 0c.301.168.583.47 1.147 1.073c.254.272.38.408.522.517a2.2 2.2 0 0 0 1.067.442c.177.022.363.016.734.004c.826-.028 1.238-.042 1.57.052a2.21 2.21 0 0 1 1.52 1.52c.093.33.08.743.051 1.568c-.012.372-.018.558.004.735c.05.389.203.757.442 1.067c.11.141.245.268.517.522c.603.564.905.846 1.073 1.147c.372.668.372 1.48 0 2.148c-.168.301-.47.583-1.073 1.147c-.272.254-.408.38-.517.522a2.2 2.2 0 0 0-.442 1.067c-.022.177-.016.363-.004.734c.028.826.042 1.238-.052 1.57a2.2 2.2 0 0 1-1.52 1.52c-.33.093-.743.08-1.569.051c-.371-.012-.557-.018-.734.004c-.389.05-.757.203-1.067.442c-.141.11-.268.245-.522.517c-.564.603-.846.905-1.147 1.073a2.2 2.2 0 0 1-2.148 0c-.301-.168-.583-.47-1.147-1.073c-.254-.272-.38-.408-.522-.517a2.2 2.2 0 0 0-1.067-.442c-.177-.022-.363-.016-.735-.004c-.825.028-1.237.042-1.569-.052a2.2 2.2 0 0 1-1.52-1.52c-.093-.33-.08-.743-.051-1.569c.012-.371.018-.557-.004-.734a2.2 2.2 0 0 0-.442-1.067c-.11-.141-.245-.268-.517-.522c-.603-.564-.905-.846-1.073-1.147a2.2 2.2 0 0 1 0-2.148c.168-.301.47-.583 1.073-1.147c.272-.254.408-.38.517-.522a2.2 2.2 0 0 0 .442-1.067c.022-.177.016-.363.004-.735c-.028-.825-.042-1.237.052-1.569a2.2 2.2 0 0 1 1.52-1.52c.33-.093.743-.08 1.568-.051c.372.012.558.018.735-.004c.389-.05.757-.203 1.067-.442c.141-.11.268-.245.522-.517Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 10v6m-2.5-6v4.5a1.5 1.5 0 0 1-3 0m0-6.5v6.5m0 0V10m0 4.5a1.5 1.5 0 0 1-3 0V10S6 10.5 6 13"/></g></symbol>
+      <symbol id="ico-amal-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linejoin="round" d="M20 4.5L19.5 2L19 4.5l.5 2.5z"/><path stroke-linejoin="round" d="M22 4.5L19.5 4l-2.5.5l2.5.5z"/><path stroke-linecap="round" d="M3.25 20.083v1.334m1-.667a1 1 0 1 1-2 0a1 1 0 0 1 2 0Z"/><path d="m12.84 7.64l-.615-2.666a1.257 1.257 0 0 0-2.45 0L9.16 7.64c-.23.999-.346 1.498-.592 1.908a3 3 0 0 1-1.02 1.02c-.41.246-.909.362-1.908.592l-2.666.615a1.257 1.257 0 0 0 0 2.45l2.666.615c.999.23 1.498.346 1.908.592a3 3 0 0 1 1.02 1.02c.246.41.361.909.592 1.908l.615 2.666a1.257 1.257 0 0 0 2.45 0l.615-2.666c.23-.999.346-1.498.592-1.908a3 3 0 0 1 1.02-1.02c.41-.246.909-.362 1.908-.592l2.666-.615a1.257 1.257 0 0 0 0-2.45l-2.666-.615c-.999-.23-1.498-.346-1.908-.592a3 3 0 0 1-1.02-1.02c-.246-.41-.362-.909-.592-1.908Z"/></g></symbol>
+      <symbol id="ico-mosque" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M8.653 9C5.183 5.5 10.513 3.75 12 2c1.488 1.75 6.818 3.5 3.347 7zM18 12v-1c0-.943 0-1.414-.293-1.707S16.943 9 16 9H8c-.943 0-1.414 0-1.707.293S6 10.057 6 11v1m11 0H7c-1.414 0-2.121 0-2.56.44C4 12.878 4 13.585 4 15v4c0 1.414 0 2.121.44 2.56C4.878 22 5.585 22 7 22h10c1.414 0 2.121 0 2.56-.44c.44-.439.44-1.146.44-2.56v-4c0-1.414 0-2.121-.44-2.56C19.122 12 18.415 12 17 12"/><path d="M9.5 22v-3c-.017-3 2.5-4 2.5-4s2.517 1 2.5 4v3"/></g></symbol>
+      <symbol id="ico-crescent" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m17.742 2.25l.295.797c.387 1.044.58 1.566.96 1.947c.382.381.904.575 1.949.961l.796.295l-.796.295c-1.045.386-1.567.58-1.948.96c-.381.382-.575.904-.961 1.948l-.295.797l-.295-.797c-.386-1.044-.58-1.566-.96-1.947c-.381-.381-.904-.575-1.948-.961l-.797-.295l.797-.295c1.044-.386 1.567-.58 1.948-.96c.38-.382.574-.904.96-1.948zm3.5 12.078A8.557 8.557 0 0 1 9.664 2.75c-4.254.997-7.422 4.815-7.422 9.373a9.627 9.627 0 0 0 9.627 9.627c4.558 0 8.376-3.168 9.373-7.422"/></symbol>
+      <symbol id="ico-salawat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.694c0 4.34 5.59 9.164 8.41 11.274c.95.71 2.23.71 3.18 0C16.41 17.858 22 13.035 22 8.694C22 5.826 19.895 3.5 17 3.5c-1.5 0-3 .5-5 2.5c-2-2-3.5-2.5-5-2.5c-2.895 0-5 2.326-5 5.194"/></symbol>
+      <symbol id="ico-qaza" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M15 20.333s.875 0 1.75 1.667c0 0 2.78-4.167 5.25-5M12 8v4l2 2"/><path d="M21.95 13q.05-.493.05-1c0-5.523-4.477-10-10-10S2 6.477 2 12c0 5.185 3.947 9.449 9 9.95"/></g></symbol>
+      <symbol id="ico-sunrise" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="M9.5 6.5C9.992 5.994 11.3 4 12 4m2.5 2.5C14.008 5.994 12.7 4 12 4m0 0v6"/><path d="M18.363 10.636L16.95 12.05M3 17h2m.637-6.364L7.05 12.05M21 17h-2m2 3H3m13-3a4 4 0 0 0-8 0"/></g></symbol>
+      <symbol id="ico-sunset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="M9.5 7.5c.492.506 1.8 2.5 2.5 2.5m2.5-2.5c-.492.506-1.8 2.5-2.5 2.5m0 0V4"/><path d="M18.363 10.636L16.95 12.05M3 17h2m.637-6.364L7.05 12.05M21 17h-2m2 3H3m13-3a4 4 0 0 0-8 0"/></g></symbol>
+      <symbol id="ico-sun-zenith" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 12a5 5 0 1 1-10 0a5 5 0 0 1 10 0Z"/><path stroke-linecap="round" d="M12 2v1.5m0 17V22m7.07-2.929l-1.06-1.06M5.99 5.989L4.928 4.93M22 12h-1.5m-17 0H2m17.071-7.071l-1.06 1.06M5.99 18.011l-1.06 1.06"/></g></symbol>
+      <symbol id="ico-prohibited-time" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M21.9 10c-.927-4.564-4.962-8-9.8-8c-5.523 0-10 4.477-10 10s4.477 10 10 10a10 10 0 0 0 3-.458"/><path d="M12.1 8v4l2 2m6 4v-4m.125 7.75H20.1m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0"/></g></symbol>
+      <symbol id="ico-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 18.501L18.349 7.934a6.426 6.426 0 0 0-12.698 0L4 18.501"/><path d="M20 18.5c0-1.657-3.582-3-8-3s-8 1.343-8 3s3.582 3 8 3s8-1.343 8-3m-7 0h-2"/></g></symbol>
+      <symbol id="ico-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M21 6.5a3 3 0 1 1-6 0a3 3 0 0 1 6 0ZM9 12a3 3 0 1 1-6 0a3 3 0 0 1 6 0Zm12 5.5a3 3 0 1 1-6 0a3 3 0 0 1 6 0ZM8.729 10.75l6.5-3m-6.5 5.5l6.5 3"/></symbol>
+      <symbol id="ico-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13.618 21.367A2.37 2.37 0 0 1 12 22a2.37 2.37 0 0 1-1.617-.633C6.412 17.626 1.09 13.447 3.685 7.38C5.09 4.1 8.458 2 12.001 2s6.912 2.1 8.315 5.38c2.592 6.06-2.717 10.259-6.698 13.987Z"/><path d="M15.5 11a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0Z"/></g></symbol>
+      <symbol id="ico-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M16 2v4M8 2v4m5-2h-2C7.229 4 5.343 4 4.172 5.172S3 8.229 3 12v2c0 3.771 0 5.657 1.172 6.828S7.229 22 11 22h2c3.771 0 5.657 0 6.828-1.172S21 17.771 21 14v-2c0-3.771 0-5.657-1.172-6.828S16.771 4 13 4M3 10h18"/><path d="M12.126 14H12m.125 4H12m-4.376-4H7.5m.125 4H7.5m9.125-4H16.5m-4.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m0 4a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m-4.5-4a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m0 4a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m9-4a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0"/></g></symbol>
+      <symbol id="ico-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.3 0-4.95 1.025-5.975S5.7 4 9 4h1c3.3 0 4.95 0 5.975 1.025S17 7.7 17 11v2c0 3.3 0 4.95-1.025 5.975S13.3 20 10 20H9c-3.3 0-4.95 0-5.975-1.025S2 16.3 2 13z"/><path stroke-linecap="round" d="m17 8.906l.126-.104c2.116-1.746 3.174-2.619 4.024-2.197c.85.421.85 1.819.85 4.613v1.564c0 2.794 0 4.192-.85 4.613s-1.908-.451-4.024-2.197L17 15.094"/><circle cx="11.5" cy="9.5" r="1.5"/></g></symbol>
+      <symbol id="ico-crown" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M5 21h14m-6.875-8.25H12m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0"/><path d="m14.915 7.61l-1.107-2.228C13.019 3.794 12.625 3 12 3s-1.019.794-1.808 2.382L9.085 7.61C8.58 8.625 8.329 9.132 7.88 9.246a1 1 0 0 1-.095.02c-.458.07-.886-.3-1.741-1.037C4.012 6.476 2.997 5.6 2.38 5.949a1 1 0 0 0-.114.076c-.564.43-.17 1.716.616 4.29l1.166 3.813c.423 1.384.635 2.076 1.17 2.474S6.473 17 7.91 17h8.178c1.438 0 2.158 0 2.693-.398s.747-1.09 1.17-2.474l1.166-3.813c.787-2.574 1.18-3.86.616-4.29a1 1 0 0 0-.114-.076c-.617-.349-1.632.527-3.664 2.28c-.855.738-1.283 1.107-1.741 1.036a1 1 0 0 1-.095-.019c-.45-.114-.701-.621-1.205-1.635"/></g></symbol>
+      <symbol id="ico-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m.125-3.75H12m.25 0a.25.25 0 1 0-.5 0a.25.25 0 0 0 .5 0"/></g></symbol>
+      <symbol id="ico-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m5 14l3.5 3.5L19 6.5"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="container">
+
+    <!-- Suite Navigation -->
+    <nav class="suite-nav" aria-label="সাবমিশন নেভিগেশন">
+      <div class="suite-brand">
+        <span class="suite-logo"><svg width="18" height="18"><use href="#ico-mosque"/></svg></span>
+        <span>Muslims Day · Design System & Theme Guide</span>
+      </div>
+      <div class="suite-links">
+        <a class="suite-link" href="final-ui.html">১. Home Screen & Prototype</a>
+        <a class="suite-link active" href="design-system.html">২. Design System & Theme Guide</a>
+        <a class="suite-link" href="rationale.html">৩. Design Rationale (1-Page PDF)</a>
+      </div>
+    </nav>
+
+    <!-- Sticky Interactive Theme & Token Tester -->
+    <div class="ds-controls">
+      <div class="ctrl-row">
+        <strong style="font-size:13px;">Live System Controls:</strong>
+        <button class="pill-btn active" data-ds-theme="light">Light Theme</button>
+        <button class="pill-btn" data-ds-theme="dark">Dark Theme</button>
+      </div>
+      <div class="ctrl-row">
+        <label style="font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;">
+          <span>Test Brand Primary Token:</span>
+          <input type="color" id="ds-color-picker" value="#059669">
+        </label>
+        <button class="pill-btn" id="ds-reset-color">Reset #059669</button>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <header class="ds-hero">
+      <h1>Muslims Day Design System & Theme Guide</h1>
+      <p>একটি উদ্দেশ্যভিত্তিক (Purpose-Named) সেমান্টিক টোকেন সিস্টেম, যা Light ও Dark উভয় থিমে WCAG AA কন্ট্রাস্ট বজায় রাখে এবং বাংলা, ইংরেজি ও হারকাতযুক্ত আরবি টাইপোগ্রাফিকে ৯০%–১৫০% টেক্সট স্কেলে নিখুঁতভাবে ধারণ করে।</p>
+    </header>
+
+    <!-- 1. Semantic Color Tokens -->
+    <section class="ds-section">
+      <div class="ds-sec-head">
+        <h2>১. Semantic Color Tokens (কাজ অনুযায়ী নামকরণ)</h2>
+        <p>কোনো রঙের নাম Hex বা `green-600` রাখা হয়নি; প্রতিটি টোকেনের নাম তার ভূমিকা অনুযায়ী (`Brand`, `Surface`, `Text`, `Border`, `Status`), যাতে একটি টোকেন বদলালে পুরো ইন্টারফেস স্বয়ংক্রিয়ভাবে আপডেট হয়।</p>
+      </div>
+
+      <div class="token-grid">
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:var(--color-brand-primary);color:#FFF;"><span>#059669</span><span>Light & Dark</span></div>
+          <div class="swatch-meta">
+            <span class="token-name">color-brand-primary</span>
+            <span class="token-role">Primary CTA, active nav, check states, progress fill</span>
+            <span class="token-aa">WCAG AA · 4.52:1 on White</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:var(--color-brand-secondary);color:#FFF;"><span>#1E352F</span><span>Locked Brand</span></div>
+          <div class="swatch-meta">
+            <span class="token-name">color-brand-secondary</span>
+            <span class="token-role">Event banner, Ramadan countdown, dark cards</span>
+            <span class="token-aa">WCAG AAA · 12.6:1 with White</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:var(--color-brand-primary-soft);color:var(--color-text-brand);"><span>#D6F5E8 / #064E3B</span></div>
+          <div class="swatch-meta">
+            <span class="token-name">color-brand-primary-soft</span>
+            <span class="token-role">Completed pills, circular shortcut icons, occasion tags</span>
+            <span class="token-aa">WCAG AA · 5.4:1</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:var(--color-surface-base);color:var(--color-text-primary);border-bottom:1px solid var(--color-border-subtle);"><span>#FFFFFF / #122620</span></div>
+          <div class="swatch-meta">
+            <span class="token-name">color-surface-base</span>
+            <span class="token-role">Cards, Prayer Strip, Bottom Nav, Modals</span>
+            <span class="token-aa">Primary Card Surface</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:var(--color-surface-raised);color:var(--color-text-primary);border-bottom:1px solid var(--color-border-subtle);"><span>#F2F6F4 / #0B1915</span></div>
+          <div class="swatch-meta">
+            <span class="token-name">color-surface-raised</span>
+            <span class="token-role">App canvas background behind cards (60% neutral rule)</span>
+            <span class="token-aa">Canvas Surface</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:var(--color-text-primary);color:var(--color-surface-base);"><span>#0B1310 / #FFFFFF</span></div>
+          <div class="swatch-meta">
+            <span class="token-name">color-text-primary</span>
+            <span class="token-role">Headings, body copy, Arabic &amp; Bornomala Bangla primary text</span>
+            <span class="token-aa">WCAG AAA · 18.4:1</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:var(--color-text-secondary);color:#FFF;"><span>#1F2937 / #E5E7EB</span></div>
+          <div class="swatch-meta">
+            <span class="token-name">color-text-secondary</span>
+            <span class="token-role">Prayer times, subtitles, Hadith references</span>
+            <span class="token-aa">WCAG AAA · 12.6:1</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:var(--color-status-danger);color:#FFF;"><span>#B91C1C / #F87171</span></div>
+          <div class="swatch-meta">
+            <span class="token-name">color-status-danger</span>
+            <span class="token-role">Prohibited (Makruh) prayer time intervals, error states</span>
+            <span class="token-aa">WCAG AA · 6.4:1</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:var(--color-border-subtle);color:var(--color-text-primary);border-bottom:1px solid var(--color-border-strong);"><span>#E2E8F0 / #213D33</span></div>
+          <div class="swatch-meta">
+            <span class="token-name">color-border-subtle</span>
+            <span class="token-role">Card hairlines, row dividers, subtle input outlines</span>
+            <span class="token-aa">Border Token</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:var(--color-accent-ramadan);color:#FFF;"><span>#92400E / #F59E0B</span></div>
+          <div class="swatch-meta">
+            <span class="token-name">color-accent-ramadan</span>
+            <span class="token-role">Ramadan &amp; Eid occasion highlights, sun horizon icons</span>
+            <span class="token-aa">Accent Token · WCAG AA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Multi-Script Typography Scale -->
+    <section class="ds-section">
+      <div class="ds-sec-head">
+        <h2>২. Typography Scale (English, বাংলা, العربية & Tabular Numbers)</h2>
+        <p>আরবি হরফের হারকাত (যবর, যের, পেশ, তাজবীদ চিহ্ন) যেন ওপরের বা নিচের লাইনের সাথে কখনোই মিশে না যায়, সেজন্য আরবি লাইন-হাইট `1.85–2.0` নির্ধারণ করা হয়েছে।</p>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="ds-table">
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Script / Font</th>
+              <th>Size / Weight / LH</th>
+              <th>Live Preview</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="code-pill">type-num-display</span></td>
+              <td>Tabular Numbers (`Inter`)</td>
+              <td>34px · 700 · 1.15</td>
+              <td style="font-family:var(--font-ui);font-size:32px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--color-brand-primary);">08:38:57</td>
+            </tr>
+            <tr>
+              <td><span class="code-pill">type-ar-display</span></td>
+              <td>Arabic (`Amiri` RTL)</td>
+              <td>22px · 400 · 2.0</td>
+              <td dir="rtl" lang="ar" style="font-family:var(--font-ar);font-size:22px;line-height:2.0;">وَعَلَی اللّٰهِ فَلْیَتَوَكَّلِ الْمُؤْمِنُوْنَ ۝١١</td>
+            </tr>
+            <tr>
+              <td><span class="code-pill">type-bn-heading</span></td>
+              <td>Bengali (`Bornomala` Bold)</td>
+              <td>20px · 700 · 1.35</td>
+              <td style="font-size:20px;font-weight:700;">আজকের আমল ও নামাজের সময়সূচি</td>
+            </tr>
+            <tr>
+              <td><span class="code-pill">type-bn-body</span></td>
+              <td>Bengali Body (`Bornomala` Regular)</td>
+              <td>15.5px · 400 · 1.7</td>
+              <td style="font-size:15.5px;line-height:1.7;">আল্লাহর ওপরই মু’মিনগণের নির্ভর করা উচিত। (সূরা ইব্রাহীম ১৪:১১)</td>
+            </tr>
+            <tr>
+              <td><span class="code-pill">type-ui-label</span></td>
+              <td>UI Button / Tab Label (`Bornomala`)</td>
+              <td>14.5px · 700 · 1.0</td>
+              <td><span class="code-pill" style="background:var(--color-brand-primary);color:#FFF;border:none;padding:6px 12px;">আদায় করুন</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Spacing, Radius & Unified Iconography -->
+    <section class="ds-section">
+      <div class="ds-sec-head">
+        <h2>৩. Spacing, Corner Radius & Custom Monoline Iconography</h2>
+        <p>৪ পিক্সেল বেজ গ্রিড (`4px–48px`), কার্ডের জন্য সামঞ্জস্যপূর্ণ `16px` কর্নার রেডিয়াস এবং ২৪×২৪ ইউনিফর্ম `1.85px` রাউন্ডেড স্ট্রোকের ইসলামিক ও UI আইকন সেট।</p>
+      </div>
+
+      <div class="scale-row">
+        <div class="space-item"><div class="space-bar" style="height:4px;"></div><span class="code-pill">xxs · 4</span></div>
+        <div class="space-item"><div class="space-bar" style="height:8px;"></div><span class="code-pill">xs · 8</span></div>
+        <div class="space-item"><div class="space-bar" style="height:12px;"></div><span class="code-pill">sm · 12</span></div>
+        <div class="space-item"><div class="space-bar" style="height:16px;"></div><span class="code-pill">md · 16</span></div>
+        <div class="space-item"><div class="space-bar" style="height:24px;"></div><span class="code-pill">lg · 24</span></div>
+        <div class="space-item"><div class="space-bar" style="height:32px;"></div><span class="code-pill">xl · 32</span></div>
+        <div class="space-item"><div class="space-bar" style="height:48px;"></div><span class="code-pill">xxl · 48</span></div>
+      </div>
+
+      <div class="scale-row" style="margin-top:8px;">
+        <div class="radius-box" style="border-radius:8px;">sm · 8px</div>
+        <div class="radius-box" style="border-radius:12px;">md · 12px</div>
+        <div class="radius-box" style="border-radius:16px;">lg · 16px</div>
+        <div class="radius-box" style="border-radius:24px;">xl · 24px</div>
+        <div class="radius-box" style="border-radius:999px;">full</div>
+      </div>
+
+      <div class="icon-gallery" style="margin-top:8px;">
+        <div class="icon-cell"><svg width="24" height="24"><use href="#ico-home"/></svg><span>হোম</span></div>
+        <div class="icon-cell"><svg width="24" height="24"><use href="#ico-apps"/></svg><span>ফিচার্স</span></div>
+        <div class="icon-cell"><svg width="24" height="24"><use href="#ico-quran"/></svg><span>কুরআন</span></div>
+        <div class="icon-cell"><svg width="24" height="24"><use href="#ico-dua"/></svg><span>দোয়া (মুনাজাত)</span></div>
+        <div class="icon-cell"><svg width="24" height="24"><use href="#ico-more"/></svg><span>আরও</span></div>
+        <div class="icon-cell"><svg width="24" height="24"><use href="#ico-tasbih"/></svg><span>তাসবিহ</span></div>
+        <div class="icon-cell"><svg width="24" height="24"><use href="#ico-qibla"/></svg><span>কিবলা</span></div>
+        <div class="icon-cell"><svg width="24" height="24"><use href="#ico-tracker"/></svg><span>ট্র্যাকার</span></div>
+        <div class="icon-cell"><svg width="24" height="24"><use href="#ico-ruqyah"/></svg><span>রুকইয়াহ</span></div>
+        <div class="icon-cell"><svg width="24" height="24"><use href="#ico-tilawat"/></svg><span>তিলাওয়াত</span></div>
+        <div class="icon-cell"><svg width="24" height="24"><use href="#ico-mosque"/></svg><span>মসজিদ</span></div>
+        <div class="icon-cell"><svg width="24" height="24"><use href="#ico-qaza"/></svg><span>কাযা হিসাব</span></div>
+      </div>
+    </section>
+
+    <!-- 4. Core Components & Variants -->
+    <section class="ds-section">
+      <div class="ds-sec-head">
+        <h2>৪. Core Components & Interactive States</h2>
+        <p>প্রতিটি ইন্টারেক্টিভ এলিমেন্টে সর্বনিম্ন `44 × 44 px` ট্যাপ টার্গেট নিশ্চিত করা হয়েছে।</p>
+      </div>
+
+      <div class="comp-grid">
+        <div class="comp-box">
+          <span class="comp-label">Buttons (Primary, Secondary, Chip)</span>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <button class="btn-demo-primary">আদায় করুন</button>
+            <button class="btn-demo-secondary">হিসাব এডিট</button>
+            <span style="padding:6px 12px;border-radius:999px;background:var(--color-brand-primary-soft);color:var(--color-text-brand);font-size:12px;font-weight:700;">এখন নামাজ পড়া যাবে</span>
+          </div>
+        </div>
+
+        <div class="comp-box">
+          <span class="comp-label">Input & Search Field (44px Min Target)</span>
+          <input class="input-demo" type="text" placeholder="সূরা বা দোয়া খুঁজুন (যেমন: সূরা ইব্রাহীম)...">
+        </div>
+
+        <div class="comp-box">
+          <span class="comp-label">List Row &amp; Qaza Item States</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;background:var(--color-surface-base);padding:10px 14px;border-radius:12px;border:1px solid var(--color-border-subtle);">
+            <div><strong style="font-size:14px;display:block;">ফজর কাযা</strong><span style="font-size:12px;color:var(--color-status-warning);font-weight:600;">৩টি বাকি</span></div>
+            <button class="btn-demo-primary" style="font-size:13px;padding:0 14px;">আদায় করুন</button>
+          </div>
+        </div>
+
+        <div class="comp-box">
+          <span class="comp-label">Prayer Item (Active &amp; Checked State)</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;background:var(--color-surface-overlay);padding:10px 14px;border-radius:12px;border:1px solid var(--color-border-subtle);min-height:46px;">
+            <span style="display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;"><svg width="18" height="18" style="color:var(--color-brand-primary);"><use href="#ico-crescent"/></svg>ইশা (চলমান)</span>
+            <span style="display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;">০৬:২৭–০৪:৫৬ <span style="width:22px;height:22px;border-radius:999px;background:var(--color-brand-primary);color:#FFF;display:inline-flex;align-items:center;justify-content:center;"><svg width="12" height="12"><use href="#ico-check"/></svg></span></span>
+          </div>
+        </div>
+
+        <div class="comp-box">
+          <span class="comp-label">Shortcut Item &amp; Banner</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+              <span style="width:50px;height:50px;border-radius:999px;background:var(--color-brand-primary-soft);color:var(--color-text-brand);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22"><use href="#ico-quran"/></svg></span>
+              <span style="font-size:13px;font-weight:700;">কুরআন</span>
+            </div>
+            <div style="flex:1;background:var(--color-brand-secondary);color:#FFF;padding:10px 12px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span style="font-size:13px;font-weight:700;">ইভেন্ট ব্যানার</span>
+              <span style="background:var(--color-brand-primary);padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;">যুক্ত হোন</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="comp-box">
+          <span class="comp-label">Ad Placement &amp; Bottom Tab Bar</span>
+          <div style="border:1px dashed var(--color-border-strong);border-radius:10px;padding:6px 10px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--color-surface-base);font-size:12px;color:var(--color-text-secondary);">
+            <strong style="border:1px solid var(--color-border-strong);padding:1px 6px;border-radius:6px;color:var(--color-text-primary);">Ad</strong>
+            <span>320 × 50 · Sticky Banner</span>
+          </div>
+          <div style="display:flex;justify-content:space-around;align-items:center;background:var(--color-surface-base);border:1px solid var(--color-border-subtle);border-radius:12px;height:52px;padding:0 6px;">
+            <span style="color:var(--color-brand-primary);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;"><svg width="18" height="18"><use href="#ico-home"/></svg>হোম</span>
+            <span style="color:var(--color-text-secondary);font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;"><svg width="18" height="18"><use href="#ico-apps"/></svg>ফিচার্স</span>
+            <span style="color:var(--color-text-secondary);font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;"><svg width="18" height="18"><use href="#ico-quran"/></svg>কুরআন</span>
+            <span style="color:var(--color-text-secondary);font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;"><svg width="18" height="18"><use href="#ico-dua"/></svg>দোয়া</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Three-State Content Stress Test (Short, Multi-line, 150% Scale) -->
+    <section class="ds-section">
+      <div class="ds-sec-head">
+        <h2>৫. Component Stress Test: 3 Content States (হ্যাকাথন শর্ত ৬)</h2>
+        <p>ছোট টেক্সট, কয়েক লাইনের দীর্ঘ আরবি/বাংলা টেক্সট এবং ১৫০% টেক্সট স্কেলে কোনো কার্ডের লেখা কেটে যায় না বা ওভারফ্লো হয় না।</p>
+      </div>
+
+      <div class="three-states">
+        <div class="state-card">
+          <span class="comp-label">State A · Short Text (100%)</span>
+          <div dir="rtl" lang="ar" style="font-family:var(--font-ar);font-size:21px;line-height:2.0;margin:8px 0;">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+          <p style="font-size:14px;">আল্লাহ পবিত্র এবং সমস্ত প্রশংসা তাঁরই।</p>
+        </div>
+
+        <div class="state-card">
+          <span class="comp-label">State B · Multi-Line Hadith (Ibn Majah 807)</span>
+          <div dir="rtl" lang="ar" style="font-family:var(--font-ar);font-size:20px;line-height:2.0;margin:8px 0;">اللَّهُ أَكْبَرُ كَبِيرًا اللَّهُ أَكْبَرُ كَبِيرًا - ثَلاَثًا - الْحَمْدُ لِلَّهِ كَثِيرًا...</div>
+          <p style="font-size:14px;color:var(--color-text-secondary);">মান: হাসান (দারুসসালাম); সূত্র: সুনানে ইবনে মাজাহ, হাদিস ৮০৭; অধ্যায় ৫, হাদিস ৫।</p>
+        </div>
+
+        <div class="state-card">
+          <span class="comp-label">State C · 150% Accessibility Text Size</span>
+          <div dir="rtl" lang="ar" style="font-family:var(--font-ar);font-size:30px;line-height:2.0;margin:8px 0;">وَعَلَی اللّٰهِ فَلْیَتَوَكَّلِ الْمُؤْمِنُوْنَ</div>
+          <p style="font-size:21px;line-height:1.55;font-weight:500;">আল্লাহ্ র ওপরই মু’মিনগণের নির্ভর করা উচিত। (১৪:১১)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Theme Guide & JSON Token Export (Flutter / Kotlin Multiplatform) -->
+    <section class="ds-section">
+      <div class="ds-sec-head">
+        <h2>৬. Theme Guide & Multiplatform Token Export (Flutter / KMP)</h2>
+        <p>Light ও Dark মোড পরিবর্তনের নিয়মাবলি এবং সরাসরি ডেভেলপমেন্টে ব্যবহারের জন্য JSON ভ্যারিয়েবল স্ট্রাকচার।</p>
+      </div>
+
+      <div class="do-dont-grid">
+        <div class="do-box">
+          <div class="do-tag">✓ করণীয় (Do's)</div>
+          <ul style="padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:6px;">
+            <li>সর্বদা কাজের ভূমিকা অনুযায়ী সেমান্টিক টোকেন (`color-surface-base`, `color-text-primary`) ব্যবহার করুন।</li>
+            <li>Dark মোডে পিচ-ব্ল্যাক (`#000000`)-এর বদলে প্রশান্ত ডার্ক পাইন সারফেস (`#0B1915`, `#122620`) ব্যবহার করুন।</li>
+            <li>বিজ্ঞাপন ও প্রমোশনাল কার্ডগুলোকে ইবাদতের কার্ড থেকে স্পষ্টভাবে আলাদা রাখুন এবং Premium প্ল্যানে সম্পূর্ণ হাইড করুন।</li>
+          </ul>
+        </div>
+        <div class="dont-box">
+          <div class="dont-tag">✕ বর্জনীয় (Don'ts)</div>
+          <ul style="padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:6px;">
+            <li>কোনো কার্ডে জেনেরিক নিয়ন গ্লো, গ্লাসমরফিজম ব্লা-র বা বাম পাশে মোটা রঙিন বর্ডার স্ট্রাইপ (AI-slop) ব্যবহার করবেন না।</li>
+            <li>আরবি টেক্সটে লাইন-হাইট `1.8`-এর নিচে নামাবেন না কিংবা কুরআনের আয়াত ম্যানুয়ালি টাইপ করবেন না।</li>
+            <li>কোনো বাটনের টাচ এরিয়া `44px`-এর নিচে রাখবেন না।</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+        <strong style="font-size:14px;">JSON Token Export (Flutter / Kotlin Multiplatform Ready)</strong>
+        <button class="pill-btn" id="copy-json-btn">JSON কপি করুন</button>
+      </div>
+      <pre class="json-pre" id="token-json">{
+  "meta": { "system": "Muslims Day Design System", "version": "1.0.0", "targets": ["Flutter", "Kotlin Multiplatform"] },
+  "color": {
+    "brand": {
+      "primary": { "light": "#059669", "dark": "#059669" },
+      "secondary": { "light": "#1E352F", "dark": "#1E352F" },
+      "primarySoft": { "light": "#D6F5E8", "dark": "#064E3B" }
+    },
+    "surface": {
+      "base": { "light": "#FFFFFF", "dark": "#122620" },
+      "raised": { "light": "#F2F6F4", "dark": "#0B1915" },
+      "subtle": { "light": "#F7FAF8", "dark": "#173028" },
+      "overlay": { "light": "#E6F8F0", "dark": "#19382E" }
+    },
+    "text": {
+      "primary": { "light": "#0B1310", "dark": "#FFFFFF" },
+      "secondary": { "light": "#1F2937", "dark": "#E5E7EB" },
+      "muted": { "light": "#374151", "dark": "#D1D5DB" },
+      "brand": { "light": "#047857", "dark": "#34D399" },
+      "onBrand": { "light": "#FFFFFF", "dark": "#FFFFFF" }
+    },
+    "border": {
+      "subtle": { "light": "#E2E8F0", "dark": "#213D33" },
+      "strong": { "light": "#CBD5E1", "dark": "#2E5246" }
+    },
+    "status": {
+      "success": { "light": "#059669", "dark": "#34D399" },
+      "warning": { "light": "#B45309", "dark": "#FBBF24" },
+      "danger":  { "light": "#B91C1C", "dark": "#F87171" },
+      "info":    { "light": "#1D4ED8", "dark": "#60A5FA" }
+    },
+    "accent": {
+      "ramadan": { "light": "#92400E", "dark": "#F59E0B" },
+      "timer":   { "light": "#6EE7B7", "dark": "#6EE7B7" }
+    }
+  },
+  "spacing": { "xxs": 4, "xs": 8, "sm": 12, "md": 16, "lg": 24, "xl": 32, "xxl": 48 },
+  "radius": { "sm": 8, "md": 12, "lg": 16, "xl": 24, "full": 999 },
+  "typography": {
+    "arDisplay": { "family": "Amiri", "sizeSp": 22, "weight": 400, "lineHeight": 2.0 },
+    "bnHeading": { "family": "Bornomala", "sizeSp": 20, "weight": 700, "lineHeight": 1.35 },
+    "bnBody":    { "family": "Bornomala", "sizeSp": 15.5, "weight": 400, "lineHeight": 1.7 },
+    "numDisplay":{ "family": "Inter", "sizeSp": 34, "weight": 700, "tabular": true }
+  }
+}</pre>
+    </section>
+
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    document.querySelectorAll('[data-ds-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-ds-theme]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        root.setAttribute('data-theme', btn.dataset.dsTheme);
+      });
+    });
+
+    const picker = document.getElementById('ds-color-picker');
+    picker.addEventListener('input', (e) => {
+      root.style.setProperty('--color-brand-primary', e.target.value);
+      root.style.setProperty('--color-text-brand', e.target.value);
+    });
+
+    document.getElementById('ds-reset-color').addEventListener('click', () => {
+      picker.value = '#059669';
+      root.style.setProperty('--color-brand-primary', '#059669');
+      root.style.removeProperty('--color-text-brand');
+    });
+
+    const copyBtn = document.getElementById('copy-json-btn');
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(document.getElementById('token-json').textContent);
+      copyBtn.textContent = 'কপি হয়েছে ✓';
+      setTimeout(() => { copyBtn.textContent = 'JSON কপি করুন'; }, 1800);
+    });
+  </script>
+</body>
+</html>

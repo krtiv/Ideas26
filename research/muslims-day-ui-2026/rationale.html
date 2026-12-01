@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muslims Day · 1-Page Design Rationale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Bornomala';
+      src: url('fonts/Bornomala-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Bornomala';
+      src: url('fonts/Bornomala-Regular.ttf') format('truetype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Bornomala';
+      src: url('fonts/Bornomala-Bold.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Bornomala';
+      src: url('fonts/Bornomala-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --brand: #059669;
+      --brand-dark: #1E352F;
+      --brand-soft: #ECFDF5;
+      --text: #0B1310;
+      --muted: #374151;
+      --border: #E2E8F0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #F2F6F4;
+      color: var(--text);
+      font-family: 'Bornomala', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.58;
+      padding: 16px 16px 60px;
+    }
+
+    .top-bar {
+      max-width: 900px;
+      margin: 0 auto 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      color: var(--muted);
+    }
+
+    .nav-link.active {
+      background: var(--brand-soft);
+      color: #047857;
+    }
+
+    .print-btn {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--brand);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 1-Page A4 Sheet */
+    .page-sheet {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 40px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--brand);
+    }
+
+    .doc-header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      line-height: 1.3;
+    }
+
+    .doc-header p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .badge {
+      background: var(--brand-soft);
+      color: #047857;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .sec-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #FAFCFB;
+    }
+
+    .sec-box h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      margin-bottom: 6px;
+    }
+
+    .sec-box p, .sec-box li {
+      font-size: 13px;
+      color: #374151;
+    }
+
+    .sec-box ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .zones-flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .zone-card {
+      background: var(--brand-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .zone-card strong {
+      display: block;
+      font-size: 12.5px;
+      color: #047857;
+      margin-bottom: 3px;
+    }
+
+    .zone-card span {
+      font-size: 12px;
+      color: #1F2937;
+      display: block;
+      line-height: 1.4;
+    }
+
+    .disclosure-bar {
+      background: #F8FAF9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 680px) {
+      .grid-2, .zones-flow { grid-template-columns: 1fr; }
+      .page-sheet { padding: 24px 20px; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 8mm 10mm; }
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: #FFFFFF; padding: 0; line-height: 1.42; }
+      .top-bar { display: none !important; }
+      .page-sheet {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+        gap: 12px;
+      }
+      .doc-header { padding-bottom: 10px; }
+      .doc-header h1 { font-size: 19px; }
+      .grid-2 { gap: 12px; }
+      .sec-box { padding: 10px 12px; }
+      .sec-box h2 { font-size: 13.5px; margin-bottom: 4px; }
+      .sec-box p, .sec-box li { font-size: 11.5px; }
+      .zones-flow { gap: 8px; }
+      .zone-card { padding: 8px 10px; }
+      .zone-card strong { font-size: 11.5px; }
+      .zone-card span { font-size: 11px; }
+      .disclosure-bar { padding: 9px 12px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="nav-links">
+      <a class="nav-link" href="final-ui.html">১. Home Screen & Prototype</a>
+      <a class="nav-link" href="design-system.html">২. Design System & Theme Guide</a>
+      <a class="nav-link active" href="rationale.html">৩. Design Rationale (1-Page PDF)</a>
+    </div>
+    <button class="print-btn" onclick="window.print()">PDF হিসেবে সেভ করুন (Print / Save PDF)</button>
+  </div>
+
+  <article class="page-sheet">
+    <header class="doc-header">
+      <div>
+        <h1>Muslims Day Home Screen Redesign · Design Rationale</h1>
+        <p>লক্ষ্য: নামাজের সময়সূচির গণ্ডি পেরিয়ে প্রতিদিনের ইবাদত, কুরআন, দোয়া ও আত্মোন্নয়নের শান্তিপূর্ণ সঙ্গী (Ibadah Companion)</p>
+      </div>
+      <span class="badge">UI/UX Hackathon 2026</span>
+    </header>
+
+    <div class="grid-2">
+      <section class="sec-box">
+        <h2>১. মূল সমস্যা ও ডিজাইন সিদ্ধান্ত (Progressive Disclosure)</h2>
+        <p>হোম স্ক্রিনে ১৭টি মডিউল, বাধ্যতামূলক Event Banner এবং ৪টি বিজ্ঞাপন একসাথে খোলা রাখলে প্রথম স্ক্রিনেই তথ্য-জট তৈরি হয় এবং ব্যবহারকারী কুরআন বা আমল ট্র্যাকার খুঁজে পান না। এই সমস্যার সমাধানে আমরা <strong>Progressive Disclosure</strong> নীতি নিয়েছি: পুরো ৫ ওয়াক্তের দীর্ঘ তালিকার বদলে <strong>চলমান ও পরবর্তী ওয়াক্তের কমপ্যাক্ট স্ট্রিপ</strong> রাখা হয়েছে (যা এক ট্যাপে ৫ ওয়াক্তে প্রসারিত হয়)। ফলে প্রথম ভিউপোর্টেই (390×844 ও 360×800 উভয় সাইজে) নামাজের কাউন্টডাউন, Event Banner, আজকের আমল ও স্টিকি ব্যানার এক নজরে দেখা যায়।</p>
+      </section>
+
+      <section class="sec-box">
+        <h2>২. ব্যবহারকারী যেভাবে ফিচার খুঁজে পাবেন (Feature Discovery)</h2>
+        <ul>
+          <li><strong>প্রথম পলকেই ইবাদত সংকেত:</strong> স্ক্রল না করেই ব্যবহারকারী নামাজের পাশাপাশি ‘আজকের আমল’ প্রগ্রেস বার দেখেন, যা অ্যাপটিকে দৈনন্দিন ইবাদতের সঙ্গী হিসেবে তুলে ধরে।</li>
+          <li><strong>তিন স্তরের নেভিগেশন:</strong> (১) নিচে ৫-ট্যাবের স্থায়ী বটম ন্যাভবার (হোম, ফিচার্স, কুরআন, দোয়া, আরও), (২) মধ্যভাগে ৮টি Quick Shortcuts এবং (৩) ১২+ ফিচারসহ ইন্টারেক্টিভ More Drawer।</li>
+          <li><strong>স্পষ্ট কাযা ও নিষিদ্ধ সময়:</strong> কাযা নামাজে দ্ব্যর্থহীন ‘আদায় করুন’ প্রাইমারি বাটন এবং নিষিদ্ধ সময়ের জন্য স্ট্যাটাস ব্যাজসহ ৩-স্লট কার্ড রাখা হয়েছে।</li>
+        </ul>
+      </section>
+    </div>
+
+    <section>
+      <h2 style="font-size:15px;font-weight:700;color:var(--brand-dark);margin-bottom:8px;">৩. হোম স্ক্রিনের ৬-জোন আর্কিটেকচার (Information Hierarchy)</h2>
+      <div class="zones-flow">
+        <div class="zone-card">
+          <strong>Zone A · First Viewport</strong>
+          <span>দিন/রাতের মসজিদ হেডার (স্পষ্ট সূর্যোদয় ও সূর্যাস্তসহ), চলমান ওয়াক্ত কাউন্টডাউন, অ্যালার্ম-ক্যালেন্ডারযুক্ত কমপ্যাক্ট স্ট্রিপ ও বাধ্যতামূলক Event Banner।</span>
+        </div>
+        <div class="zone-card">
+          <strong>Zone B · Daily Ibadah Core</strong>
+          <span>আজকের আমল ট্র্যাকার (৫/৫ অভিনন্দন স্টেটসহ), কুরআন রিজিউম (সূরা ইব্রাহীম ১৪:১১) ও আজকের দোয়া (ইবনে মাজাহ ৮০৭)।</span>
+        </div>
+        <div class="zone-card">
+          <strong>Zone C · Schedule & Qaza</strong>
+          <span>সাহরি-ইফতার কাউন্টডাউন, আধুনিক ৩-স্লট নিষিদ্ধ সময়, নফল সময়সূচি ও কাযা নামাজের হিসাব।</span>
+        </div>
+        <div class="zone-card">
+          <strong>Zone D · Feature Hub & Notices</strong>
+          <span>৮টি শীর্ষ ফিচার শর্টকাট, তাসবিহ কাউন্টার শিট, More Drawer এবং ডিসমিসযোগ্য General ও Promo ব্যানার।</span>
+        </div>
+        <div class="zone-card">
+          <strong>Zone E · Spiritual Reflection</strong>
+          <span>রমজান ১৪৪৮ কাউন্টডাউন, ট্যাপ-টু-রোটেট আসমাউল হুসনা এবং আজকের আয়াত ইমেজ কার্ড।</span>
+        </div>
+        <div class="zone-card">
+          <strong>Zone F · Growth & Feed</strong>
+          <span>রেফারেল ট্র্যাকার এবং মাহফিল ভিডিও, ব্লগ ও নেটিভ অ্যাডসহ ইনফিনিট কন্টেন্ট ফিড।</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="sec-box">
+        <h2>৪. অ্যাক্সেসিবিলিটি, ১৫০% স্কেলিং ও ট্যাবলেট গ্রিড</h2>
+        <ul>
+          <li><strong>৯০%–১৫০% Text Scaling:</strong> CSS স্কেলিং ভ্যারিয়েবল ও ফ্লেক্সিবল কন্টেইনার হাইটের কারণে ১৫০% টেক্সট সাইজেও দীর্ঘ আরবি দোয়া বা বাংলা অনুবাদ ভাঙে না।</li>
+          <li><strong>Tablet (800×1280):</strong> কার্ড শুধু চওড়া না করে ডেডিকেটেড ২-কলাম পোর্ট্রেট গ্রিড এবং ৮-কলাম শর্টকাট রো ব্যবহার করা হয়েছে।</li>
+          <li><strong>WCAG AA ও 44px টাচ এরিয়া:</strong> Light ও Dark উভয় থিমে কমপক্ষে 4.5:1 কন্ট্রাস্ট এবং সব বাটনে 44px উচ্চতা নিশ্চিত করা হয়েছে।</li>
+        </ul>
+      </section>
+
+      <section class="sec-box">
+        <h2>৫. রেভিনিউ মডেল ও মডিউলার কাস্টমাইজেশন</h2>
+        <ul>
+          <li><strong>Free বনাম Premium:</strong> Free প্ল্যানে ৪টি নির্ধারিত বিজ্ঞাপন (320×50 স্টিকি, 320×100, 300×250 ও 16:9 Native Ad) ইবাদত কার্ড থেকে আলাদা বর্ডার ও ট্যাগে দেখানো হয়েছে; Premium প্ল্যানে সব বিজ্ঞাপন ও আপগ্রেড ব্যানার সম্পূর্ণ অদৃশ্য হয়।</li>
+          <li><strong>মডিউল শো/হাইড:</strong> ব্যবহারকারী যেকোনো সেকশন লুকালেও ফ্লেক্স-গ্যাপ আর্কিটেকচারের কারণে কোনো ফাঁকা জায়গা থাকে না।</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="disclosure-bar">
+      <strong>টুল নির্বাচন ও AI ব্যবহারের স্বচ্ছ বিবরণী (Rule 9 Disclosure):</strong> ২৮ নভেম্বর হ্যাকাথনটি নজরে আসায় মাত্র ২ দিনের সময়সীমার মধ্যে স্ট্যাটিক ফ্রেমের বদলে সরাসরি কোড-বেজড ইন্টারেক্টিভ HTML/CSS/JS স্যুটে ডিজাইনটি তৈরি করা হয়েছে, যাতে বিচারকগণ ব্রাউজারেই লাইভ Light/Dark থিম, অ্যানিমেশন, ১৫০% স্কেলিং ও কালার টোকেন পরিবর্তন পরীক্ষা করতে পারেন। ইনফরমেশন আর্কিটেকচার, কন্ট্রাডিকশন সমাধান, ইউজার ফ্লো ও প্রতিটি ইউএক্স সংশোধন সম্পূর্ণ নিজস্ব সিদ্ধান্তে নির্ধারিত; শুধু দ্রুত কোড ইমপ্লিমেন্টেশনে AI অ্যাসিস্ট্যান্ট ব্যবহৃত হয়েছে (`Bornomala` বাংলা ফন্ট, `Hugeicons` এবং অফিশিয়াল সোর্স থেকে সূরা ইব্রাহীম ১৪:১১ ও ইবনে মাজাহ ৮০৭ সংযোজিত)।
+    </footer>
+  </article>
+
+</body>
+</html>
